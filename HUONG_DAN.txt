@@ -26,14 +26,12 @@ KHI KHÔNG CÓ MẠNG
 Nghe giọng nói và trò chuyện AI thường cần mạng.
 
 SỬA FILE VỀ SAU
-Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v15" thành "robot-v16" (và mọi số 15 đó trong index.html: "Bản 15", "?v=15") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
+Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v16" thành "robot-v17" (và mọi số 16 đó trong index.html: "Bản 16", "?v=16") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
 
 LỆNH GỬI XUỐNG YOLO UNO (dùng khi viết chương trình mạch)
 x,<bánh trái -99..99>,<bánh phải -99..99>,<servo xoay 20..160>,<servo gật 80..115>
 Khoảng 7 lệnh mỗi giây. Mạch phải tự dừng bánh nếu quá 0,8 giây không nhận được lệnh.
 
 Phần nhận diện dùng thư viện mã nguồn mở face-api (giấy phép trong thư mục lib).
-
-HỌC TIẾNG ANH: nút Cô giáo, hoặc nói "học tiếng Anh". Bấm Chọn bài để chọn trình độ, cách học, chủ đề, rồi bấm Vào lớp. Từ đã học nằm trong Sổ từ, lưu trong máy và tự nhắc ôn. Số sao là nhận xét của AI, chỉ để tham khảo. Điều khoản Gemini API không cho dùng trong ứng dụng hướng tới người dưới 18 tuổi.
 
 ĐÃ ĐƯA BẢN 1 LÊN GITHUB? Tải đè index.html, app.js, sw.js và thêm tructiep.js, micro.js. Mở lại trang hai lần để nhận bản mới.

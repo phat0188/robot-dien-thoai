@@ -11,7 +11,6 @@ const LENH_AI = [{ functionDeclarations: [
     parameters: { type: 'OBJECT', properties: { huong: { type: 'STRING', enum: ['tien', 'lui', 'trai', 'phai'], description: 'tien: đi tới, lui: đi lùi, trai: quay trái, phai: quay phải' } }, required: ['huong'] } },
   { name: 'doi_cam_xuc', description: 'Đổi nét mặt cho hợp với câu chuyện.',
     parameters: { type: 'OBJECT', properties: { cam_xuc: { type: 'STRING', enum: ['vui', 'la'], description: 'vui: vui vẻ, la: ngạc nhiên' } }, required: ['cam_xuc'] } },
-  { name: 'hoc_tieng_anh', description: 'Mở lớp học tiếng Anh với cô giáo. Gọi khi người dùng muốn học hoặc luyện tiếng Anh.' },
   { name: 'be_ca', description: 'Đại dương ảo trên màn hình của bạn: nhiều loài sinh vật biển, tàu thủy, đàn cá bạn và người chơi cùng nuôi, trò câu cá. Gọi khi nói về cá, nuôi cá, biển, câu cá. Kết quả trả về tình trạng thật, hãy kể theo đúng kết quả đó.',
     parameters: { type: 'OBJECT', properties: { viec: { type: 'STRING', enum: ['mo', 'dong', 'cau', 'cho_an', 'lau', 'den', 'them', 'dat_ten', 'hoi'], description: 'mo: mở đại dương; dong: đóng; cau: chơi câu cá; cho_an: rắc mồi; lau: dọn rác biển; den: đổi ngày và đêm; them: thả thêm cá; dat_ten: đổi tên cá; hoi: hỏi tình trạng' }, ten: { type: 'STRING', description: 'tên cá hiện tại, khi đổi tên' }, ten_moi: { type: 'STRING', description: 'tên mới, khi đổi tên' } }, required: ['viec'] } }] }];
 
@@ -38,13 +37,12 @@ function moKenh() {
   const ws = live.ws = new WebSocket(`${MAY_CHU_LIVE}?key=${encodeURIComponent(cd.khoa.trim())}`);
   ws.binaryType = 'arraybuffer'; live.san = false;
   const cho = setTimeout(() => { if (!live.san) ws.close(); }, 10000);
-  const bai = tiengAnh.dang;                                  // đang học tiếng Anh thì đổi giọng, lời dặn và công cụ
   ws.onopen = () => ws.send(JSON.stringify({ setup: {
     model: 'models/' + cd.mohinhlive.trim(),
-    generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: bai ? cd.giongco : cd.giong } } } },
-    systemInstruction: { parts: [{ text: bai ? tiengAnh.loiDan() : loiDan() + ' Khi được bảo đi theo, dừng, tới, lùi hoặc quay thì gọi đúng công cụ, đừng chỉ nói. Tin bắt đầu bằng [Robot] là thông tin từ camera, không phải lời người dùng.' }] },
-    tools: bai ? tiengAnh.CONG_CU : LENH_AI,
-    realtimeInputConfig: { automaticActivityDetection: { silenceDurationMs: bai ? Math.max(cd.imlang, 1200) : cd.imlang } },
+    generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: cd.giong } } } },
+    systemInstruction: { parts: [{ text: loiDan() + ' Khi được bảo đi theo, dừng, tới, lùi hoặc quay thì gọi đúng công cụ, đừng chỉ nói. Tin bắt đầu bằng [Robot] là thông tin từ camera, không phải lời người dùng.' }] },
+    tools: LENH_AI,
+    realtimeInputConfig: { automaticActivityDetection: { silenceDurationMs: cd.imlang } },
     inputAudioTranscription: {}, outputAudioTranscription: {},
     sessionResumption: live.phien ? { handle: live.phien } : {},
     contextWindowCompression: { slidingWindow: {} } } }));
@@ -61,7 +59,7 @@ function moKenh() {
   };
 }
 function nhanLive(m) {
-  if (m.setupComplete) { live.san = true; live.moLuc = live.hoatDong = performance.now(); bieuCam('nghe'); if (tiengAnh.dang) { if (!live.phien) { bao('Cô giáo đang vào lớp…', 4000); guiChu(tiengAnh.moDau()); } } else bao('Mình nghe đây!', 2500); return; }
+  if (m.setupComplete) { live.san = true; live.moLuc = live.hoatDong = performance.now(); bieuCam('nghe'); bao('Mình nghe đây!', 2500); return; }
   if (m.sessionResumptionUpdate?.resumable) live.phien = m.sessionResumptionUpdate.newHandle;
   if (m.goAway) { const cu = live.ws; live.ws = null; cu.close(); moKenh(); return; }     // máy chủ sắp đóng: nối lại, giữ cuộc trò chuyện
   if (m.toolCall) lamLenh(m.toolCall.functionCalls || []);
@@ -92,7 +90,7 @@ function phatTieng(b64) {
     const tb = live.tre.reduce((a, x) => a + x, 0) / live.tre.length;
     $('ttre').textContent = `Lần gần nhất: ${live.tre.at(-1).toFixed(2)} giây. Trung bình ${live.tre.length} lần: ${tb.toFixed(2)} giây.`;
   }
-  const src = live.ra.createBufferSource(); src.buffer = buf; src.connect(coGiao.loa(live.ra));
+  const src = live.ra.createBufferSource(); src.buffer = buf; src.connect(live.ra.destination);
   const nay = live.ra.currentTime; if (live.den < nay) live.den = nay + .04;
   src.start(live.den); live.den += buf.duration;
   live.nguon.add(src); live.hoatDong = performance.now(); dangNoi = true; if (camXuc !== 'noi') bieuCam('noi');
@@ -103,8 +101,6 @@ function lamLenh(ds) {
   const tra = ds.map(f => {
     let kq = 'Đã làm.';
     if (f.name === 'dung_lai') dungHan();
-    else if (['bang_tu', 'nhan_xet', 'ket_thuc_buoi'].includes(f.name)) kq = tiengAnh.lam(f.name, f.args);
-    else if (f.name === 'hoc_tieng_anh') { kq = 'Đang mở lớp học trên màn hình.'; setTimeout(() => tiengAnh.mo(), 1200); }
     else if (f.name === 'di_theo_chu') { if (nguoi.some(n => n.chu)) { cheDoTheo = true; tay = null; veNut(); } else kq = 'Chưa làm được: chưa ghi nhớ khuôn mặt chủ nhân.'; }
     else if (f.name === 'di_chuyen' && ['tien', 'lui', 'trai', 'phai'].includes(f.args?.huong)) chayNgan(f.args.huong, 800, '');
     else if (f.name === 'be_ca') kq = beCa.lenh(f.args?.viec, f.args?.ten, f.args?.ten_moi);
@@ -122,6 +118,6 @@ function tatLive(chu = '') {
   live.mic?.getTracks().forEach(t => t.stop()); live.mic = null; live.vao?.close().catch(() => {}); live.vao = null;
   bieuCam('thuong'); bao(chu, 6000); veNutNoi();
 }
-function veNutNoi() { $('tanoi').textContent = live.bat ? 'Tạm nghỉ' : tiengAnh.dang ? 'Nói tiếp' : 'Bắt đầu'; $('bnoi').textContent = live.bat ? 'Kết thúc' : 'Nói'; $('noi').textContent = live.bat ? 'Kết thúc' : dungLive() ? 'Trò chuyện' : 'Nói'; $('noi').setAttribute('aria-pressed', live.bat); }
+function veNutNoi() { $('bnoi').textContent = live.bat ? 'Kết thúc' : 'Nói'; $('noi').textContent = live.bat ? 'Kết thúc' : dungLive() ? 'Trò chuyện' : 'Nói'; $('noi').setAttribute('aria-pressed', live.bat); }
 // Im lặng 2 phút thì tự ngắt để khỏi tốn lượt dùng và không thu tiếng mãi
 setInterval(() => { if (live.san && !dangPhat() && performance.now() - live.hoatDong > 120000) tatLive('Mình nghỉ một chút. Chạm vào mặt mình để nói tiếp.'); }, 5000);

@@ -1,12 +1,11 @@
 // Lưu sẵn mọi file để robot mở được khi không có mạng.
 // Sửa index.html hoặc app.js thì tăng số phiên bản này.
-const BO_NHO = 'robot-v15';
-const FILES = ['./', 'index.html', 'app.js', 'tructiep.js', 'micro.js', 'beca.js', 'bien_hinh.js', 'tienganh.js', 'cogiao.js', 'manifest.webmanifest', 'icon.svg', 'lib/face-api.js',
-  'lop/phong.webp', 'lop/bang.webp', 'lop/mieng.webp', 'lop/chi.webp',
+const BO_NHO = 'robot-v16';
+const FILES = ['./', 'index.html', 'app.js', 'tructiep.js', 'micro.js', 'beca.js', 'bien_hinh.js', 'manifest.webmanifest', 'icon.svg', 'lib/face-api.js',
   ...['tiny_face_detector_model', 'face_landmark_68_tiny_model', 'face_recognition_model']
     .flatMap(m => [`model/${m}.bin`, `model/${m}-weights_manifest.json`])];
 // File nặng ít đổi thì chép lại từ bản cũ cho nhanh. Nếu thay nội dung của chúng, hãy đổi luôn tên file.
-const NANG = /^(lib|model|lop)\//;
+const NANG = /^(lib|model)\//;
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(BO_NHO);
   await Promise.all(FILES.map(async f => {

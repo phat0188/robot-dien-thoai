@@ -104,31 +104,6 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
 #banmoi{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:8;background:#ffd65c;color:#1b1500}
 #banmoi[hidden]{display:none}
 @media(max-height:430px){#mo{gap:8px;padding:10px 24px}#mo .doi{display:none}#mo h1{font-size:22px}}
-/* Trang cô giáo ảo */
-#ta{position:fixed;inset:0;z-index:4;background:#0c1512;overflow-y:auto;user-select:text}
-.to{max-width:860px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 28px calc(18px + env(safe-area-inset-left));display:grid;gap:12px}
-.to header{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.to h1{font-size:22px;line-height:1.2;margin:0}
-#tasohop{position:fixed;inset:0;max-width:none!important;background:#0c1512;align-content:start;overflow-y:auto;z-index:5}
-.chon{display:flex;gap:8px;flex-wrap:wrap}.chon button[aria-pressed=true]{background:#ffd65c;color:#241b00;border-color:transparent;font-weight:650}
-.doi2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-textarea{width:100%;font:inherit;color:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--vien);background:#0b0e0f;resize:vertical}
-#taloi{color:#ffb3a7}#taloi:empty{display:none}
-#tasods{list-style:none;margin:0;padding:0;display:grid;gap:8px}#tasods li{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--vien);padding-bottom:8px}#tasods span{flex:1;overflow-wrap:anywhere}
-#lop{position:fixed;inset:0;z-index:2;background:#ead9c1 url(lop/phong.webp) left 40%/cover;overflow:hidden}
-#taco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#tabang{position:absolute;left:43vw;right:calc(1.5vw + env(safe-area-inset-right));top:calc(108px + env(safe-area-inset-top));bottom:5vh;color:#f4f7ee;border:solid transparent;border-width:12px 11px 18px 12px;border-image:url(lop/bang.webp) 16 14 24 16 fill/12px 11px 18px 12px stretch;filter:drop-shadow(0 6px 8px rgba(80,55,25,.35));padding:4px 14px 2px 18px;overflow:auto;user-select:text}
-#tabai{font-size:13px;color:#cfe0d2}
-#tachao{font-size:clamp(17px,5vmin,26px);line-height:1.35;padding-top:4px}
-#tatu{font-size:clamp(24px,9vmin,54px);font-weight:750;line-height:1.1;overflow-wrap:anywhere;color:#fff}#taipa{color:#ffe28a;font-size:17px}#tanghia{font-size:clamp(18px,5vmin,26px);font-weight:600}#tavd{font-size:clamp(15px,4.2vmin,21px);color:#d6e8da}
-#tasao{color:#ffd65c;font-size:24px;line-height:1.2}#tanx{font-size:16px;font-weight:600}#tanx.s1{color:#ffc0b0}#tanx.s2{color:#ffe28a}#tanx.s3{color:#b5f5cf}
-#tabang div:empty{display:none}
-#tanut{z-index:1;position:absolute;left:0;right:0;top:calc(8px + env(safe-area-inset-top));display:flex;justify-content:center;gap:8px;padding:0 10px;flex-wrap:wrap}
-#tanut button{min-height:42px;padding:6px 13px;background:#143b30;color:#fff;border-color:#3f7a66}#tanut #tanoi{background:#ffd65c;color:#241b00;border-color:transparent;font-weight:650}
-#lop:not(.danghoc) .hoc,#lop.danghoc .nghi{display:none}
-.hocanh #thanh,.hocanh #tt,.hocanh #mat{visibility:hidden}
-.hocanh #loi{z-index:3;top:calc(58px + env(safe-area-inset-top));left:43vw;right:2vw;max-width:none;font-size:clamp(15px,4.2vmin,22px);color:#fff;background:#143b30;border-radius:12px;padding:3px 12px;max-height:calc(2.7em + 6px);width:fit-content}.hocanh #loi:empty{display:none}
-@media(orientation:portrait){#lop{background-position:0 100%;background-size:auto 100%}#tabang{left:4vw;right:4vw;top:calc(172px + env(safe-area-inset-top));bottom:46vh}.hocanh #loi{left:4vw;right:4vw;top:calc(108px + env(safe-area-inset-top))}}
 </style>
 </head>
 <body>
@@ -141,7 +116,6 @@ textarea{width:100%;font:inherit;color:inherit;padding:8px 12px;border-radius:10
   <button id="noi">Nói</button>
   <button id="theo" aria-pressed="false">Đi theo</button>
   <button id="dung">Dừng</button>
-  <button id="hocanh">Cô giáo</button>
   <button id="ca">Đại dương</button>
   <button id="cai">Cài đặt</button>
 </div>
@@ -153,27 +127,6 @@ textarea{width:100%;font:inherit;color:inherit;padding:8px 12px;border-radius:10
   <div id="btt"></div>
   <div id="bket" hidden role="dialog" aria-label="Kết quả câu cá"><div><h2 id="bkq"></h2><p id="bkq2"></p><div class="hang"><button id="blai" class="chinh">Chơi lại</button><button id="bvebien">Về biển</button></div></div></div>
 </div>
-
-<div id="lop" hidden>
-  <div id="tabang"><div id="tabai"></div>
-    <div id="tathe" hidden><div id="tatu" lang="en"></div><div id="taipa"></div><div id="tanghia"></div><div id="tavd" lang="en"></div><div id="tasao"></div><div id="tanx" aria-live="polite"></div></div>
-    <div id="tachao"></div></div>
-  <canvas id="taco" role="img" aria-label="Cô giáo Lily"></canvas>
-  <div id="tanut"><button id="tanoi">Bắt đầu</button><button id="tachon" class="nghi">Chọn bài</button><button id="taso" class="nghi">Sổ từ</button><button id="talai" class="hoc">Đọc chậm lại</button><button id="tagoiy" class="hoc">Gợi ý</button><button id="tadich" class="hoc">Giải thích</button><button id="tatiep" class="hoc">Tiếp</button><button id="tathoat">Thoát</button></div>
-</div>
-<div id="ta" hidden role="dialog" aria-label="Học tiếng Anh">
-  <div class="to">
-    <header><h1>Chọn bài học</h1><div class="hang"><button id="tabat" class="chinh">Vào lớp</button><button id="tadong">Đóng</button></div></header>
-    <p id="taloi" role="alert"></p>
-    <div class="chon" id="talop" role="group" aria-label="Trình độ"></div>
-    <div class="chon" id="takieu" role="group" aria-label="Cách học"></div>
-    <div class="doi2"><label>Chủ đề<select id="tachude"></select></label><label>Tên người học<input type="text" id="taten" maxlength="30" placeholder="Để cô gọi tên và giữ sổ từ riêng" autocomplete="off"></label></div>
-    <label>Từ hoặc mẫu câu muốn học (có thể bỏ trống)<textarea id="taghi" rows="2" maxlength="1500" placeholder="Ví dụ: environment, recycle, pollution; câu If + hiện tại đơn"></textarea></label>
-    <p id="tahan"></p>
-  </div>
-</div>
-
-<div class="to" id="tasohop" hidden><header><h1>Sổ từ</h1><button id="tasodong">Quay lại</button></header><ul id="tasods"></ul></div>
 
 <aside id="bang" hidden aria-label="Cài đặt">
   <header><div id="tab" role="tablist"></div><button id="dong">Đóng</button></header>
@@ -204,7 +157,6 @@ textarea{width:100%;font:inherit;color:inherit;padding:8px 12px;border-radius:10
       <label class="ngang"><input type="checkbox" id="c-nhanh">Trò chuyện trực tiếp, trả lời nhanh</label>
       <label class="ngang"><input type="checkbox" id="c-ngatloi">Cho phép ngắt lời robot (tắt nếu robot tự ngắt vì nghe tiếng của mình)</label>
       <label>Giọng nói<select id="c-giong"><option>Leda</option><option>Puck</option><option>Kore</option><option>Zephyr</option><option>Aoede</option><option>Charon</option></select></label>
-      <label>Giọng cô giáo tiếng Anh<select id="c-giongco"><option>Aoede</option><option>Kore</option><option>Leda</option><option>Zephyr</option></select></label>
       <h2>Thời gian chờ trả lời</h2>
       <p id="ttre">Chưa đo. Số đo tính từ lúc người nói ngừng đến lúc robot bắt đầu phát tiếng.</p>
       <label>Vai trò của robot<input type="text" id="c-vaitro" maxlength="300"></label>
@@ -235,15 +187,13 @@ textarea{width:100%;font:inherit;color:inherit;padding:8px 12px;border-radius:10
     <p id="ttkhoa">Chưa có? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ở Google AI Studio</a></p>
   </div>
   <button id="batdau" class="chinh">Đánh thức robot</button>
-  <p id="phienban">Bản 15 · <a href="moi.html">Lấy bản mới nhất</a></p>
+  <p id="phienban">Bản 16 · <a href="moi.html">Lấy bản mới nhất</a></p>
 </div>
 <button id="banmoi" hidden>Có bản mới, bấm để cập nhật</button>
 <script src="lib/face-api.js"></script>
-<script src="tructiep.js?v=15"></script>
-<script src="app.js?v=15"></script>
-<script src="bien_hinh.js?v=15"></script>
-<script src="beca.js?v=15"></script>
-<script src="cogiao.js?v=15"></script>
-<script src="tienganh.js?v=15"></script>
+<script src="tructiep.js?v=16"></script>
+<script src="app.js?v=16"></script>
+<script src="bien_hinh.js?v=16"></script>
+<script src="beca.js?v=16"></script>
 </body>
 </html>
