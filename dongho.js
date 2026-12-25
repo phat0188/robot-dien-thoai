@@ -27,12 +27,12 @@ const dongHo = (() => {
   }
 
   // ---------- 3. Lấy dữ liệu ----------
-  const luu = { noi: { ten: 'Cần Thơ', lat: 10.03, lon: 105.78 }, led: 0, dl: null, luc: 0, ...doc('robot.dongho', {}) }; let dangLay = null, loi = '';
+  const luu = { noi: { ten: 'Cần Thơ', lat: 10.03, lon: 105.78 }, led: 0, dl: null, luc: 0, ...doc('robot.dongho', {}) }; let dangLay = null, loi = '', hong = 0;
   function lay(ep) {
-    if (!ep && luu.dl && Date.now() - luu.luc < 15 * 6e4) return Promise.resolve(true); if (dangLay) return dangLay; const { lat, lon } = luu.noi, huy = new AbortController(), h = setTimeout(() => huy.abort(), 12000);
+    if (!ep && luu.dl && Date.now() - luu.luc < 15 * 6e4) return Promise.resolve(true); if (dangLay) return dangLay; const { lat, lon } = luu.noi, huy = new AbortController(), h = setTimeout(() => huy.abort(), 20000);
     return dangLay = fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&forecast_hours=12&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&forecast_days=5&timezone=auto`, { signal: huy.signal })
-      .then(r => { if (!r.ok) throw new Error('máy chủ thời tiết bận'); return r.json(); }).then(d => { if (!d.current || !d.daily) throw new Error('dữ liệu lạ'); luu.dl = d; luu.luc = Date.now(); loi = ''; ghi('robot.dongho', luu); return true; })
-      .catch(e => { console.warn(e); loi = navigator.onLine ? 'Chưa lấy được thời tiết.' : 'Đang không có mạng.'; return false; }).finally(() => { clearTimeout(h); dangLay = null; if (mo) veThoiTiet(); });
+      .then(r => { if (!r.ok) throw new Error('máy chủ thời tiết bận'); return r.json(); }).then(d => { if (!d.current || !d.daily) throw new Error('dữ liệu lạ'); luu.dl = d; luu.luc = Date.now(); loi = ''; hong = 0; ghi('robot.dongho', luu); return true; })
+      .catch(e => { console.warn(e); loi = !navigator.onLine ? 'Đang không có mạng.' : `Chưa lấy được thời tiết (${e.name === 'AbortError' ? 'mạng chậm' : e.message}). Đang thử lại…`; if (mo && ++hong <= 5) setTimeout(() => mo && lay(), 4000 * hong); return false; }).finally(() => { clearTimeout(h); dangLay = null; if (mo) veThoiTiet(); });
   }
   const cu = () => luu.dl && Date.now() - luu.luc > 3 * 36e5;                       // quá 3 giờ thì báo là số liệu cũ
   const gioDP = s => +s.slice(11, 13), laDem = () => { const g = new Date().getHours(); return luu.dl && !cu() ? !luu.dl.current.is_day : g < 6 || g >= 18; };
