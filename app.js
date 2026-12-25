@@ -8,7 +8,7 @@ const nghiMs = ms => new Promise(r => setTimeout(r, ms));
 // ---------- 1. Cài đặt (lưu trong điện thoại) ----------
 const MAC_DINH = { tenrobot: 'Tí', khoa: '', mohinh: 'gemini-flash-latest',
   vaitro: 'Bạn đồng hành vui vẻ của học sinh THCS, thích khoa học', tunghe: false,
-  nhanh: true, mohinhlive: 'gemini-3.8-live', giong: 'Leda', ngatloi: true, imlang: 500,
+  nhanh: true, mohinhlive: 'gemini-3.8-live', giong: 'Leda', giongco: 'Aoede', ngatloi: true, imlang: 500,
   nguong: 0.5, cach: 0.9, tocdo: 60, tocmin: 38, quay: 60, daoxoay: false, daogat: false, mau: '#4fe3c1' };
 const doc = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const ghi = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { bao('Điện thoại không cho lưu cài đặt.'); } };
@@ -91,6 +91,7 @@ async function xuLyCau(cau, tuDong) {
   if (co('quay phải', 'rẽ phải', 'sang phải')) return chayNgan('phai', 600, 'Mình quay phải.');
   if (co('đi tới', 'tiến lên', 'đi thẳng', 'tiến tới', 'chạy tới')) return chayNgan('tien', 900, 'Mình đi tới đây.');
   if (co('lùi lại', 'lùi lùi', 'đi lùi', 'lùi')) return chayNgan('lui', 800, 'Mình lùi lại nhé.');
+  if (co('học tiếng anh', 'dạy tiếng anh', 'luyện tiếng anh', 'cô giáo tiếng anh')) { tiengAnh.mo(); return noi('Cô giáo đây rồi!'); }
   if (co('cho cá ăn', 'cá ăn')) return noi(beCa.lenh('cho_an').startsWith('Đã') ? 'Mình rắc mồi rồi, xem cá ăn kìa!' : 'Cá còn no lắm.');
   if (co('lau bể', 'lau kính', 'lau hồ')) return noi(beCa.lenh('lau').startsWith('Đã') ? 'Bạn dùng ngón tay chà lên kính nhé.' : 'Kính còn sạch mà.');
   if (co('tắt bể cá', 'cất bể cá', 'thoát bể cá', 'đóng bể cá')) { beCa.lenh('dong'); return noi('Mình cất bể cá rồi.'); }
@@ -197,6 +198,7 @@ function chao(v) {
   const luc = performance.now(), cu = daChao.get(v.ten);
   daChao.set(v.ten, luc);
   if (cu && luc - cu < 60000) return;     // vắng mặt quá 1 phút mới chào lại
+  if (tiengAnh.hien) return;                 // đang học thì không chen lời chào
   if (live.bat) return nhanLiveRang(`Camera vừa nhận ra ${v.ten}${v.chu ? ', chủ nhân của bạn' : ''}. Hãy chào một câu ngắn.`);
   if (dangNoi || dangHoi) return;
   const g = new Date().getHours(), buoi = g < 11 ? 'buổi sáng' : g < 14 ? 'buổi trưa' : g < 18 ? 'buổi chiều' : 'buổi tối';
@@ -204,7 +206,7 @@ function chao(v) {
 }
 let laLuc = -1e9;
 function chaoLa() {
-  if (performance.now() - laLuc < 90000 || dangNoi || dangHoi || !nguoi.length) return;
+  if (tiengAnh.hien || performance.now() - laLuc < 90000 || dangNoi || dangHoi || !nguoi.length) return;
   laLuc = performance.now(); bieuCam('la', 2500); setTimeout(() => noi(`Chào bạn, mình là ${cd.tenrobot}. Mình chưa quen bạn.`), 700);
 }
 function hocThem(ht) {
@@ -227,7 +229,7 @@ async function vongNhin() {
   for (;;) {
     try { await nhin(); } catch (e) { console.error(e); $('ttmat').textContent = 'Lỗi nhận diện: ' + e.message; mucTieu = null; await nghiMs(1000); }
     if (!$('bang').hidden) veXem();
-    await nghiMs(document.hidden ? 500 : beCa.mo ? 200 : 30);      // đang xem cá thì nhìn thưa hơn cho máy đỡ nóng
+    await nghiMs(document.hidden ? 500 : beCa.mo || tiengAnh.hien ? 200 : 30);      // đang xem cá thì nhìn thưa hơn cho máy đỡ nóng
   }
 }
 function veXem() {
@@ -390,7 +392,7 @@ function napForm() {
   for (const k in cd) { const e = $('c-' + k); if (!e) continue; if (e.type === 'checkbox') e.checked = cd[k]; else e.value = cd[k]; e.ve?.(); }
   document.documentElement.style.setProperty('--mat', cd.mau);
 }
-for (const k of ['tenrobot', 'khoa', 'mohinh', 'mohinhlive', 'giong', 'vaitro', 'mau']) $('c-' + k).oninput = e => { cd[k] = e.target.value || (k === 'khoa' ? '' : MAC_DINH[k]); luuCd(); if (k === 'mau') napFormMau(); veNutNoi(); };
+for (const k of ['tenrobot', 'khoa', 'mohinh', 'mohinhlive', 'giong', 'giongco', 'vaitro', 'mau']) $('c-' + k).oninput = e => { cd[k] = e.target.value || (k === 'khoa' ? '' : MAC_DINH[k]); luuCd(); if (k === 'mau') napFormMau(); veNutNoi(); };
 const napFormMau = () => document.documentElement.style.setProperty('--mat', cd.mau);
 for (const k of ['tunghe', 'nhanh', 'ngatloi', 'daoxoay', 'daogat']) $('c-' + k).onchange = e => { cd[k] = e.target.checked; luuCd(); veNutNoi(); };
 $('macdinh').onclick = () => { for (const k of ['nguong', 'cach', 'tocdo', 'tocmin', 'quay', 'imlang', 'daoxoay', 'daogat', 'mau']) cd[k] = MAC_DINH[k]; luuCd(); napForm(); };
@@ -405,7 +407,7 @@ $('hoc').onclick = () => {
   if (!moHinh) return $('ttmat').textContent = 'Phần nhận diện đang nạp, chờ một chút.';
   dangHoc = { ten, mau: [], cuoi: 0, het: performance.now() + 60000, lech: 0 }; $('hoc').disabled = true; $('ttmat').textContent = `Đang ghi nhớ ${ten}…`;
 };
-$('noi').onclick = $('mat').onclick = () => { if (live.bat) return tatLive('Tạm biệt nhé!'); if (dungLive()) return batLive(); if (dangNoi) { speechSynthesis.cancel(); } else nghe(); };
+$('noi').onclick = $('mat').onclick = () => { if (tiengAnh.dang) return $('tanoi').click(); if (live.bat) return tatLive('Tạm biệt nhé!'); if (dungLive()) return batLive(); if (dangNoi) { speechSynthesis.cancel(); } else nghe(); };
 $('mat').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') $('mat').click(); };
 $('theo').onclick = () => cheDoTheo ? dungHan() : batTheo();
 $('dung').onclick = () => { dungHan(); bao('Đã dừng.', 1500); };
@@ -438,7 +440,7 @@ $('batdau').onclick = async () => {
   try { await napMoHinh(); if (!nguoi.length) bao('Vào Cài đặt để robot ghi nhớ chủ nhân.', 7000); }
   catch (e) { console.error(e); bao('Không nạp được phần nhận diện khuôn mặt. Kiểm tra thư mục lib và model.', 0); }
 };
-napForm(); veDs(); veNutNoi();
+napForm(); veDs();
 { const cm = loiCachMo(); if (cm) { $('momo').textContent = cm; $('momo').style.color = '#ffb3a7'; } }
 const veKhoa = () => { if (cd.khoa) $('ttkhoa').textContent = 'Đã lưu khóa trong điện thoại này.'; };
 const luuKhoa = () => { const k = $('khoa0').value.trim(); if (!k) return; cd.khoa = k; luuCd(); napForm(); veNutNoi(); $('khoa0').value = ''; veKhoa(); };
@@ -449,6 +451,7 @@ $('ktquyen').onclick = async () => {
     try { (await navigator.mediaDevices.getUserMedia(xin)).getTracks().forEach(x => x.stop()); kq.push(t + ': dùng được'); } catch (e) { kq.push(`${t}: ${await lyDoQuyen(ten, e)}`); }
   $('ttai').textContent = kq.join('\n');
 };
+addEventListener('load', () => veNutNoi());
 if ('serviceWorker' in navigator) {
   const daCo = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
