@@ -26,7 +26,10 @@ KHI KHÔNG CÓ MẠNG
 Nghe giọng nói và trò chuyện AI thường cần mạng.
 
 SỬA FILE VỀ SAU
-Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v17" thành "robot-v18" (và mọi số 17 đó trong index.html: "Bản 17", "?v=17") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
+Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v18" thành "robot-v19" (và mọi số 18 đó trong index.html: "Bản 18", "?v=18") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
+
+ĐỒNG HỒ THỜI TIẾT
+Bấm "Đồng hồ" hoặc nói "thời tiết hôm nay". "Đổi nơi" để chọn tỉnh, huyện khác; "Màu LED" đổi màu số. Số liệu lấy từ Open-Meteo.com 15 phút một lần, mất mạng thì giờ vẫn chạy và hiện số liệu cũ.
 
 LỆNH GỬI XUỐNG YOLO UNO (dùng khi viết chương trình mạch)
 x,<bánh trái -99..99>,<bánh phải -99..99>,<servo xoay 20..160>,<servo gật 80..115>

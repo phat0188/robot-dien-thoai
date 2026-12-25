@@ -99,6 +99,9 @@ async function xuLyCau(cau, tuDong) {
   if (co('tôi là ai', 'mình là ai', 'em là ai', 'thầy là ai', 'cô là ai')) {
     const m = mucTieu; return noi(m?.ten ? `Đây là ${m.ten}, mình nhớ mà!` : 'Mình chưa quen bạn. Bạn vào cài đặt để mình ghi nhớ nhé.');
   }
+  if (co('đóng đồng hồ', 'tắt đồng hồ', 'thoát đồng hồ')) { dongHo.dong(); return noi('Mình đóng đồng hồ rồi.'); }
+  if (co('thời tiết', 'trời có mưa', 'mưa không', 'nhiệt độ', 'dự báo')) return noi(await dongHo.noiNgan());
+  if (co('đồng hồ', 'xem giờ')) { dongHo.lenh('mo'); const d = new Date(); return noi(`Bây giờ là ${d.getHours()} giờ ${d.getMinutes()} phút.`); }
   if (co('mấy giờ')) { const d = new Date(); return noi(`Bây giờ là ${d.getHours()} giờ ${d.getMinutes()} phút.`); }
   return hoiAI(cau);
 }
@@ -228,7 +231,7 @@ async function vongNhin() {
   for (;;) {
     try { await nhin(); } catch (e) { console.error(e); $('ttmat').textContent = 'Lỗi nhận diện: ' + e.message; mucTieu = null; await nghiMs(1000); }
     if (!$('bang').hidden) veXem();
-    await nghiMs(document.hidden ? 500 : beCa.mo ? 200 : 30);      // đang xem cá thì nhìn thưa hơn cho máy đỡ nóng
+    await nghiMs(document.hidden ? 500 : beCa.mo || dongHo.mo ? 200 : 30);      // đang xem cá thì nhìn thưa hơn cho máy đỡ nóng
   }
 }
 function veXem() {
@@ -338,7 +341,7 @@ function loiDan() {
     'Luôn nghe và nói bằng tiếng Việt, kể cả khi nghe không rõ thì cũng hỏi lại bằng tiếng Việt. Trả lời tối đa 3 câu ngắn, dễ đọc thành tiếng, không dùng ký hiệu, danh sách hay biểu tượng. Không chắc thì nói là không chắc. Lời lẽ phù hợp với học sinh.';
 }
 async function goiGemini(cau) {
-  const he = loiDan() + (beCa.mo ? ' Màn hình của bạn đang hiện bể cá và bạn nhìn thấy hết. ' + beCa.lenh('hoi') : '');
+  const he = loiDan() + (dongHo.mo ? ' Màn hình của bạn đang hiện đồng hồ thời tiết. ' + dongHo.ke() : '') + (beCa.mo ? ' Màn hình của bạn đang hiện bể cá và bạn nhìn thấy hết. ' + beCa.lenh('hoi') : '');
   const huy = new AbortController(), t = setTimeout(() => huy.abort(), 20000);
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cd.mohinh.trim())}:generateContent`, {

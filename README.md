@@ -28,6 +28,7 @@ Hướng dẫn chi tiết nằm trong [HUONG_DAN.txt](HUONG_DAN.txt).
 | `index.html` | Giao diện |
 | `app.js` | Khuôn mặt, nhận diện, di chuyển, Bluetooth |
 | `tructiep.js`, `micro.js` | Trò chuyện trực tiếp với Gemini Live |
+| `dongho.js`, `troi/` | Đồng hồ thời tiết, số liệu [Open-Meteo](https://open-meteo.com) (CC BY 4.0) |
 | `beca.js`, `bien_hinh.js` | Bể cá đại dương nét neon: nuôi cá, tàu thuyền, câu cá |
 | `sw.js` | Lưu sẵn trang để mở khi mất mạng |
 | `lib/`, `model/` | Thư viện và mô hình nhận diện khuôn mặt [face-api](https://github.com/vladmandic/face-api) (giấy phép MIT) |

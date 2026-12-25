@@ -104,6 +104,21 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
 #banmoi{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:8;background:#ffd65c;color:#1b1500}
 #banmoi[hidden]{display:none}
 @media(max-height:430px){#mo{gap:8px;padding:10px 24px}#mo .doi{display:none}#mo h1{font-size:22px}}
+/* Đồng hồ thời tiết: chừa giữa mép dưới vì mõm cún che */
+#dh{position:fixed;inset:0;z-index:2;background:#0b1420;overflow:hidden;color:#fff}
+.dhnen{position:absolute;inset:0;background:center 62%/cover;opacity:0;transition:opacity 1.6s}#dhphu,#dhmua{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#dhgio{position:absolute;right:calc(2vw + env(safe-area-inset-right));top:15%;width:64vw;height:45%;background:rgba(6,4,4,.8);border:2px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 14px 8px;display:flex;flex-direction:column}
+#dhled{flex:1;width:100%;min-height:0;display:block}#dhngay{text-align:center;font-size:clamp(14px,4.4vmin,24px);font-weight:600;letter-spacing:.02em;padding-top:4px}
+#dhhop,#dhdb{position:absolute;bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(8,18,30,.66);border-radius:16px;padding:10px 14px}
+#dhhop{left:calc(2vw + env(safe-area-inset-left));width:31vw;bottom:auto;top:15%;height:45%;overflow:hidden}
+#dhnoi{font-weight:650;font-size:clamp(15px,4.4vmin,22px)}#dhnay{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;line-height:1.25;font-size:clamp(14px,4.1vmin,20px)}#dhnay b{font-size:clamp(34px,12vmin,64px);line-height:1;font-weight:700}#dhnay span{flex-basis:100%}#dhnay small{color:#dbe7f2;font-size:.9em}
+#dhkhuyen{position:absolute;left:calc(2vw + env(safe-area-inset-left));top:64%;width:31vw;background:rgba(8,18,30,.66);border-radius:16px;padding:8px 14px;font-size:clamp(14px,4.1vmin,20px);line-height:1.3}
+.dhbt{display:inline-block;width:clamp(30px,9.5vmin,54px);aspect-ratio:1;background:url(troi/bieutuong.webp) 0 0/300% 300%}.dhbt.to{width:clamp(48px,16vmin,92px)}
+#dhdb{right:calc(2vw + env(safe-area-inset-right));padding:8px 12px 4px;text-align:right}#dhdb a{font-size:11px;color:#c5d5e4;text-decoration:none}
+#dhdubao{display:flex;gap:clamp(8px,2.4vmin,18px)}#dhdubao div{display:grid;justify-items:center;line-height:1.2;font-size:clamp(13px,3.8vmin,19px)}#dhdubao small{color:#d3e0ec}#dhdubao .m{color:#8fd0ff}
+#dhnut{position:absolute;left:0;right:0;top:calc(6px + env(safe-area-inset-top));display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 10px;transition:opacity .4s}#dhnut button{min-height:40px;padding:5px 14px;background:rgba(8,18,30,.82);border-color:rgba(255,255,255,.3)}#dh.an #dhnut{opacity:0;pointer-events:none}
+#dhchon{position:absolute;inset:0;z-index:3;background:rgba(0,0,0,.6);display:grid;place-items:start center;padding:14px;overflow:auto}#dhchon>div{background:#101c28;border-radius:16px;padding:14px 18px;width:min(560px,100%);display:grid;gap:10px}#dhchon header{display:flex;justify-content:space-between;align-items:center}#dhchon input{flex:1 1 200px;width:auto}#dhds{display:grid;gap:6px}#dhds button{text-align:left}
+@media(orientation:portrait){#dhgio{left:4vw;right:4vw;width:auto;top:13%;height:25%}#dhhop{left:4vw;right:4vw;width:auto;top:40%;height:auto}#dhnay span{flex-basis:auto}#dhkhuyen{left:4vw;right:4vw;width:auto;top:60%}#dhdb{left:4vw;right:4vw;bottom:auto;top:68%}#dhdubao{justify-content:space-around}}
 </style>
 </head>
 <body>
@@ -117,6 +132,7 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
   <button id="theo" aria-pressed="false">Đi theo</button>
   <button id="dung">Dừng</button>
   <button id="ca">Bể cá</button>
+  <button id="dongho">Đồng hồ</button>
   <button id="cai">Cài đặt</button>
 </div>
 
@@ -126,6 +142,16 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
   <div id="bthanh"><b id="bdiem"></b><button id="bthoicau">Dừng câu</button></div>
   <div id="btt"></div>
   <div id="bket" hidden role="dialog" aria-label="Kết quả câu cá"><div><h2 id="bkq"></h2><p id="bkq2"></p><div class="hang"><button id="blai" class="chinh">Chơi lại</button><button id="bvebien">Về bể cá</button></div></div></div>
+</div>
+
+<div id="dh" hidden>
+  <div class="dhnen" id="dhnen0"></div><div class="dhnen" id="dhnen1"></div><div id="dhphu"></div><canvas id="dhmua"></canvas>
+  <div id="dhgio"><canvas id="dhled" role="img"></canvas><div id="dhngay"></div></div>
+  <div id="dhhop"><div id="dhnoi"></div><div id="dhnay"></div></div>
+  <div id="dhkhuyen" aria-live="polite"></div>
+  <div id="dhdb"><div id="dhdubao"></div><a href="https://open-meteo.com/" target="_blank" rel="noopener">Dữ liệu: Open-Meteo.com</a></div>
+  <div id="dhnut"><button id="dhdoi">Đổi nơi</button><button id="dhmau">Màu LED</button><button id="dhbnoi">Nói</button><button id="dhthoat">Thoát</button></div>
+  <div id="dhchon" hidden role="dialog" aria-label="Chọn nơi xem thời tiết"><div><header><h2>Chọn nơi xem thời tiết</h2><button id="dhdong2">Đóng</button></header><div class="hang"><input type="text" id="dho" placeholder="Ví dụ: Cần Thơ" autocomplete="off" aria-label="Tên nơi"><button id="dhtim" class="chinh">Tìm</button><button id="dhgps">Dùng vị trí của máy</button></div><p id="dhtt" aria-live="polite"></p><div id="dhds"></div></div></div>
 </div>
 
 <aside id="bang" hidden aria-label="Cài đặt">
@@ -187,13 +213,14 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
     <p id="ttkhoa">Chưa có? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ở Google AI Studio</a></p>
   </div>
   <button id="batdau" class="chinh">Đánh thức robot</button>
-  <p id="phienban">Bản 17 · <a href="moi.html">Lấy bản mới nhất</a></p>
+  <p id="phienban">Bản 18 · <a href="moi.html">Lấy bản mới nhất</a></p>
 </div>
 <button id="banmoi" hidden>Có bản mới, bấm để cập nhật</button>
 <script src="lib/face-api.js"></script>
-<script src="tructiep.js?v=17"></script>
-<script src="app.js?v=17"></script>
-<script src="bien_hinh.js?v=17"></script>
-<script src="beca.js?v=17"></script>
+<script src="tructiep.js?v=18"></script>
+<script src="app.js?v=18"></script>
+<script src="bien_hinh.js?v=18"></script>
+<script src="dongho.js?v=18"></script>
+<script src="beca.js?v=18"></script>
 </body>
 </html>
