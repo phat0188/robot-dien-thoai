@@ -85,7 +85,7 @@ const dongHo = (() => {
     $('dhdubao').innerHTML = D.daily.time.slice(1, 5).map((s, i) => { const [Y, M, N] = s.split('-').map(Number), k = i + 1; return `<div><span>${i ? THU2[new Date(Y, M - 1, N).getDay()] : 'Mai'}</span>${bt(ma(D.daily.weather_code[k])[2])}<b>${d0(D.daily.temperature_2m_max[k])}°</b><small>${d0(D.daily.temperature_2m_min[k])}°</small><small class="m">${D.daily.precipitation_probability_max[k] ?? 0}%</small></div>`; }).join('');
   }
   function hienNut() { clearTimeout(anLuc); $('dh').classList.remove('an'); anLuc = setTimeout(() => { if ($('dhchon').hidden) $('dh').classList.add('an'); }, 6000); }
-  function moDh() { hienNut(); if (mo) return; if (beCa.mo) beCa.lenh('dong'); thuAo.dong(); dungHan(); mo = true; $('bang').hidden = true; $('dh').hidden = false; document.body.classList.add('xemca'); veThoiTiet(); veLed(true); lay(); clearInterval(dem15); dem15 = setInterval(() => { lay(); chinhCanh(); }, 6e4); truoc = 0; raf = requestAnimationFrame(khung); }
+  function moDh() { hienNut(); if (mo) return; if (beCa.mo) beCa.lenh('dong'); thuAo.dong(); hocBai.dong(); dungHan(); mo = true; $('bang').hidden = true; $('dh').hidden = false; document.body.classList.add('xemca'); veThoiTiet(); veLed(true); lay(); clearInterval(dem15); dem15 = setInterval(() => { lay(); chinhCanh(); }, 6e4); truoc = 0; raf = requestAnimationFrame(khung); }
   function dong() { if (!mo) return; mo = false; ep = null; cancelAnimationFrame(raf); clearInterval(dem15); clearTimeout(anLuc); $('dh').hidden = $('dhchon').hidden = true; document.body.classList.remove('xemca'); }
   async function tim() {
     const q = $('dho').value.trim(); if (q.length < 2) return $('dhtt').textContent = 'Nhập tên tỉnh, huyện hoặc thành phố.'; $('dhtt').textContent = 'Đang tìm…'; $('dhds').replaceChildren();
@@ -110,5 +110,5 @@ const dongHo = (() => {
     $('dhgps').onclick = () => { $('dhtt').textContent = 'Đang xác định vị trí…'; navigator.geolocation?.getCurrentPosition(p => chonNoi('Vị trí của máy', p.coords.latitude, p.coords.longitude), () => $('dhtt').textContent = 'Chưa được cấp quyền vị trí. Hãy tìm theo tên.', { timeout: 10000 }); };
   }
   addEventListener('DOMContentLoaded', gan); if (document.readyState !== 'loading') gan(); addEventListener('resize', () => { if (mo) veLed(true); });
-  return { lenh, noiNgan, ke, dong, get mo() { return mo; }, thu: { amLich, luu, veLed, ep(k, dem) { ep = k == null ? null : { ma: k, dem }; chinhCanh(); }, get canh() { return canh; } } };
+  return { veSo, lenh, noiNgan, ke, dong, get mo() { return mo; }, thu: { amLich, luu, veLed, ep(k, dem) { ep = k == null ? null : { ma: k, dem }; chinhCanh(); }, get canh() { return canh; } } };
 })();

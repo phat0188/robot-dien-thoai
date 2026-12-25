@@ -85,7 +85,9 @@ async function xuLyCau(cau, tuDong) {
   chatDen = performance.now() + 15000;                    // 15 giây sau đó không cần gọi tên lại
   bao(cau, 2500);
   const co = (...ds) => ds.some(t => coTu(cau, t));
+  if (coTu(cau, 'tạm dừng') && hocBai.khoa()) { dungHan(); return noi(hocBai.nghe(cau)); }
   if (coLenhDung(cau)) { dungHan(); return noi('Dạ, mình dừng rồi.'); }
+  { const h = hocBai.nghe(cau); if (h != null) return h && noi(h); }
   if (co('theo tôi', 'theo mình', 'theo thầy', 'theo cô', 'theo em', 'theo tớ', 'đi theo')) return batTheo();
   if (co('quay trái', 'rẽ trái', 'sang trái')) return chayNgan('trai', 600, 'Mình quay trái.');
   if (co('quay phải', 'rẽ phải', 'sang phải')) return chayNgan('phai', 600, 'Mình quay phải.');
@@ -345,7 +347,7 @@ function loiDan() {
     'Luôn nghe và nói bằng tiếng Việt, kể cả khi nghe không rõ thì cũng hỏi lại bằng tiếng Việt. Trả lời tối đa 3 câu ngắn, dễ đọc thành tiếng, không dùng ký hiệu, danh sách hay biểu tượng. Không chắc thì nói là không chắc. Lời lẽ phù hợp với học sinh.';
 }
 async function goiGemini(cau) {
-  const he = loiDan() + (dongHo.mo ? ' Màn hình của bạn đang hiện đồng hồ thời tiết. ' + dongHo.ke() : '') + (thuAo.mo ? ' Màn hình của bạn đang hiện thú ảo và bạn nhìn thấy bé. ' + thuAo.ke() : '') + (beCa.mo ? ' Màn hình của bạn đang hiện bể cá và bạn nhìn thấy hết. ' + beCa.lenh('hoi') : '');
+  const he = loiDan() + (dongHo.mo ? ' Màn hình của bạn đang hiện đồng hồ thời tiết. ' + dongHo.ke() : '') + ' Giờ học: ' + hocBai.ke() + (thuAo.mo ? ' Màn hình của bạn đang hiện thú ảo và bạn nhìn thấy bé. ' + thuAo.ke() : '') + (beCa.mo ? ' Màn hình của bạn đang hiện bể cá và bạn nhìn thấy hết. ' + beCa.lenh('hoi') : '');
   const huy = new AbortController(), t = setTimeout(() => huy.abort(), 20000);
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cd.mohinh.trim())}:generateContent`, {

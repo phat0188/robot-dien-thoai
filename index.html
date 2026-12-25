@@ -113,6 +113,23 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
 #tchon{position:absolute;inset:0;z-index:4;background:#000;overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 24px calc(16px + env(safe-area-inset-left));display:grid;gap:12px;align-content:start}#tchon header{display:flex;justify-content:space-between;align-items:center;gap:12px}#tchon h2{font-size:22px;color:#fff}
 #tds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}#tds button{display:grid;justify-items:center;gap:2px;padding:8px 6px 10px;border-radius:14px;line-height:1.25}#tds button[aria-pressed=true]{border:2px solid #39e6ff;background:#03212a}#tds canvas{width:110px;height:116px}#tds b{font-size:17px;color:#fff}#tds small{font-size:13px;color:#a9d3de;text-align:center}
 #tdatten{align-items:center}#tdatten label{color:#d6e6ee}#tdatten input{flex:0 1 200px;width:auto}
+/* Giờ học: số LED trên nền tối, chừa giữa mép dưới vì mõm cún che */
+#gh{position:fixed;inset:0;z-index:2;background:#070b10;color:#eef4f8}#ghm{position:absolute;inset:0;overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 28px calc(16px + env(safe-area-inset-left))}
+#gh header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}#gh h2{font-size:22px;margin:0}#gh h3{font-size:17px;margin:0}#gh p{color:#bccbd6}
+.ghcot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:12px;align-items:start}.gho{background:#101820;border:1px solid #25323d;border-radius:16px;padding:12px 14px;gap:10px;align-content:start}
+.ghcot2{display:grid;gap:12px}.ghdau{display:flex;justify-content:space-between;align-items:center;gap:10px}.ghmon{display:flex;align-items:center;gap:12px}.ghmon input{flex:1;min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid #33424e;background:#070b10;font-size:18px}.ghmon input[type=time]{font-size:24px;color-scheme:dark;font-variant-numeric:tabular-nums}
+.ghchip{display:flex;flex-wrap:wrap;gap:6px}.ghchip button{min-height:38px;padding:4px 11px;font-size:15px;background:#0a1016;border-color:#33424e}.ghchip button[aria-pressed=true]{background:#36b4ff;color:#00131f;border-color:transparent;font-weight:650}.ghngay button{flex:1;padding:4px 2px}
+.ghso{display:flex;align-items:center;gap:8px}.ghso span{flex:1}.ghso b{min-width:34px;text-align:right;font-size:21px;font-variant-numeric:tabular-nums}.ghso small{min-width:36px;color:#bccbd6;font-size:14px}.ghso button{width:46px;padding:0;font-size:22px;line-height:1}
+#gh .chinh{background:#36b4ff;color:#00131f}#gh .to{min-height:56px;padding:8px 28px;font-size:20px}
+.ghds{display:grid;gap:8px}.ghds>div{display:flex;align-items:center;gap:10px}.ghds button{flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:6px 12px}.ghds b{flex:none;font-size:22px;font-variant-numeric:tabular-nums}.ghds span{display:grid;line-height:1.25}.ghds small{color:#bccbd6;font-size:13px}.ghds .tat button{opacity:.5}.ghds input{width:28px;height:28px;accent-color:#36b4ff}
+.ghbd{display:flex;gap:8px;align-items:flex-end;height:108px}.ghbd div{flex:1;display:grid;justify-items:center;gap:3px;font-size:13px}.ghbd b{font-weight:600}.ghbd i{width:100%;max-width:30px;background:#36b4ff;border-radius:5px 5px 0 0}.ghbd span{color:#bccbd6}
+.ghgiua{min-height:80%;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center}.ghgiua h1{font-size:clamp(24px,8.5vmin,48px);line-height:1.15;margin:0}.ghgiua .hang{justify-content:center;align-items:center}
+.ghmat{display:flex;gap:26px;justify-content:center;height:58px;align-items:center}.ghmat i{width:32px;height:54px;border-radius:16px;background:var(--mat);animation:ghchop 4s infinite}.ghmat.chu i{height:34px;transform:translateY(8px)}.ghmat.vui i{height:28px;border-radius:16px 16px 0 0;background:none;border:8px solid var(--mat);border-bottom:0;animation:none}.ghmat.reo{animation:ghlac .5s ease-in-out infinite alternate}@keyframes ghchop{0%,95%,100%{scale:1 1}97%{scale:1 .1}}@keyframes ghlac{from{rotate:-6deg}to{rotate:6deg}}
+.ghnut{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}.ghnut button{min-height:42px;padding:5px 14px}
+.ghtrai,.ghphai{position:absolute;top:27%;height:46%}.ghtrai{left:calc(2vw + env(safe-area-inset-left));width:27vw;display:grid;align-content:center;justify-items:center;text-align:center;line-height:1.3;border:2px solid #36b4ff;border-radius:16px;padding:6px;font-size:clamp(15px,4.5vmin,24px)}.ghtrai.nghi{border-color:#35ff5a}.ghtrai.dung{border-color:#ffb31a}.ghtrai b{font-size:1.25em}.ghtrai small{color:#bccbd6}
+.ghphai{right:calc(2vw + env(safe-area-inset-right));width:67vw;display:flex;flex-direction:column;gap:10px}#ghled{flex:1;min-height:0;width:100%}.ghvach{height:12px;border-radius:6px;background:#1b2731;overflow:hidden}.ghvach i{display:block;height:100%;border-radius:6px}
+.xemca:has(#gh:not([hidden]):not([data-man=chay])) #loi{visibility:hidden}
+@media(orientation:portrait){.ghtrai{left:4vw;right:4vw;width:auto;top:22%;height:21%}.ghphai{left:4vw;right:4vw;width:auto;top:46%;height:22%}}
 /* Đồng hồ thời tiết: chừa giữa mép dưới vì mõm cún che */
 #dh{position:fixed;inset:0;z-index:2;background:#0b1420;overflow:hidden;color:#fff}
 .dhnen{position:absolute;inset:0;background:center 62%/cover;opacity:0;transition:opacity 1.6s}#dhphu,#dhmua{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -143,6 +160,7 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
   <button id="ca">Bể cá</button>
   <button id="dongho">Đồng hồ</button>
   <button id="thu">Thú ảo</button>
+  <button id="hocb">Giờ học</button>
   <button id="cai">Cài đặt</button>
 </div>
 
@@ -170,6 +188,8 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
   <div id="tthanh"><b id="tdiem"></b><button id="tthoi">Dừng chơi</button></div>
   <div id="tchon" hidden role="dialog" aria-label="Chọn thú nuôi"><header><h2>Chọn thú nuôi</h2><div class="hang"><button id="tdong">Quay lại</button><button id="tthoatchon">Thoát</button></div></header><div id="tds"></div><div class="hang" id="tdatten"><label for="tten">Tên con đang nuôi</label><input type="text" id="tten" maxlength="14" autocomplete="off"><button id="tluuten">Lưu tên</button></div></div>
 </div>
+
+<div id="gh" hidden><div id="ghm"></div></div>
 
 <aside id="bang" hidden aria-label="Cài đặt">
   <header><div id="tab" role="tablist"></div><button id="dong">Đóng</button></header>
@@ -230,15 +250,16 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
     <p id="ttkhoa">Chưa có? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ở Google AI Studio</a></p>
   </div>
   <button id="batdau" class="chinh">Đánh thức robot</button>
-  <p id="phienban">Bản 20 · <a href="moi.html">Lấy bản mới nhất</a></p>
+  <p id="phienban">Bản 21 · <a href="moi.html">Lấy bản mới nhất</a></p>
 </div>
 <button id="banmoi" hidden>Có bản mới, bấm để cập nhật</button>
 <script src="lib/face-api.js"></script>
-<script src="tructiep.js?v=20"></script>
-<script src="app.js?v=20"></script>
-<script src="bien_hinh.js?v=20"></script>
-<script src="dongho.js?v=20"></script>
-<script src="thuao.js?v=20"></script>
-<script src="beca.js?v=20"></script>
+<script src="tructiep.js?v=21"></script>
+<script src="app.js?v=21"></script>
+<script src="bien_hinh.js?v=21"></script>
+<script src="dongho.js?v=21"></script>
+<script src="hocbai.js?v=21"></script>
+<script src="thuao.js?v=21"></script>
+<script src="beca.js?v=21"></script>
 </body>
 </html>

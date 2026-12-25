@@ -241,10 +241,11 @@ const beCa = (() => {
   }
   const taBe = () => `Đang nuôi ${nha.ca.length} con: ${nha.ca.map(c => `${c.ten} (${LOAI_BIEN[c.loai].ten}, ${tamTrang(c)}, no ${Math.round(c.no)}%)`).join(', ')}. Bể sạch ${Math.round(nha.sach)}%, đang là ban ${nha.den ? 'ngày' : 'đêm'}. Kỷ lục câu cá: ${soCau.ky} điểm. ${thayGi()}`;
   function moBe() {
-    if (mo) return; dongHo.dong(); thuAo.dong(); dungHan(); buGio(); mo = true; $('be').hidden = false; document.body.classList.add('xemca'); co(); truoc = performance.now(); luuLuc = 0; veChu(); hienNut(); raf = requestAnimationFrame(khung);
+    if (mo) return; if (hocBai.khoa()) return bao(hocBai.chan()); hocBai.dong(); dongHo.dong(); thuAo.dong(); dungHan(); buGio(); mo = true; $('be').hidden = false; document.body.classList.add('xemca'); co(); truoc = performance.now(); luuLuc = 0; veChu(); hienNut(); raf = requestAnimationFrame(khung);
   }
   function dongBe() { if (!mo) return; thoiCau(); mo = false; cancelAnimationFrame(raf); datLau(false); tay = null; clearTimeout(anLuc); luu(); $('be').hidden = true; document.body.classList.remove('xemca'); }
   function lenh(viec, ten, tenMoi) {
+    if (viec !== 'hoi' && viec !== 'dong' && hocBai.khoa()) return hocBai.chan();
     if (viec === 'dong') { dongBe(); return 'Đã cất bể cá.'; } if (viec === 'hoi') { if (!mo) { buGio(); luu(); } return taBe(); }
     moBe(); if (viec === 'cau') { vaoCau(); return 'Đã vào trò câu cá. Người chơi giữ ngón tay để thả câu, nhả ra để cuốn lên.'; } if (cau && viec !== 'mo') thoiCau();
     if (viec === 'cho_an') { if (tb('no') > 95) return 'Cá đang no căng, cho ăn thêm sẽ làm bẩn nước. ' + taBe(); thaMoi(); return 'Đã rắc mồi. ' + taBe(); }

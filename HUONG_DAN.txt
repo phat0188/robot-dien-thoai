@@ -26,7 +26,11 @@ KHI KHÔNG CÓ MẠNG
 Nghe giọng nói và trò chuyện AI thường cần mạng.
 
 SỬA FILE VỀ SAU
-Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v20" thành "robot-v21" (và mọi số 20 đó trong index.html: "Bản 20", "?v=20") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
+Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v21" thành "robot-v22" (và mọi số 21 đó trong index.html: "Bản 21", "?v=21") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
+
+GIỜ HỌC
+Bấm "Giờ học" hoặc nói "giờ học", "học Toán 30 phút", "nhắc học Toán lúc 7 giờ tối". Đặt môn, số phút học, số phút nghỉ, số lượt. Lịch nhắc tự reo đúng giờ trong các ngày đã chọn, báo trước 5 phút. Trong giờ học, thú ảo và bể cá bị khóa; giờ nghỉ thì mở lại.
+Tí chỉ reo khi trang đang mở, đã bấm "Đánh thức robot" và màn hình sáng. Nhớ cắm sạc và mở âm lượng nhạc/media.
 
 THÚ ẢO
 Bấm "Thú ảo" hoặc nói "nuôi thú". Chọn một trong 8 con, chạm trứng 6 lần cho nở. Thú đói, bẩn, buồn ngủ theo giờ thật kể cả khi tắt máy nhưng không chết. Chăm sóc và chơi để lên cấp: cấp 4 có khăn, cấp 8 có vương miện. Mỗi con giữ cấp và tên riêng, dữ liệu nằm trong máy.
