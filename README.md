@@ -1,0 +1,37 @@
+# Robot Tí
+
+Web app biến điện thoại Android thành "bộ não" của một robot nhỏ: có khuôn mặt, nhận ra chủ nhân, trò chuyện bằng tiếng Việt và lái xe qua Bluetooth.
+
+## Chức năng
+
+- Đôi mắt biết chớp, liếc theo người và đổi cảm xúc.
+- Nhận diện chủ nhân bằng camera trước, chào đúng tên. Dữ liệu khuôn mặt chỉ lưu trong điện thoại.
+- Trò chuyện trực tiếp bằng giọng nói với Gemini Live.
+- Đi theo chủ, quay, tiến, lùi, dừng bằng giọng nói hoặc nút bấm.
+- Gửi lệnh qua Bluetooth xuống mạch Yolo UNO.
+
+## Chạy thử
+
+1. Mở trang bằng Chrome trên Android, địa chỉ phải là `https://`.
+2. Dán khóa Gemini lấy ở [Google AI Studio](https://aistudio.google.com/apikey). Khóa chỉ lưu trong điện thoại.
+3. Bấm **Đánh thức robot**, cho phép micro và camera.
+
+**Không ghi khóa Gemini vào bất kỳ file nào trong kho này.**
+
+Hướng dẫn chi tiết nằm trong [HUONG_DAN.txt](HUONG_DAN.txt).
+
+## Các file chính
+
+| File | Nội dung |
+|---|---|
+| `index.html` | Giao diện |
+| `app.js` | Khuôn mặt, nhận diện, di chuyển, Bluetooth |
+| `tructiep.js`, `micro.js` | Trò chuyện trực tiếp với Gemini Live |
+| `sw.js` | Lưu sẵn trang để mở khi mất mạng |
+| `lib/`, `model/` | Thư viện và mô hình nhận diện khuôn mặt [face-api](https://github.com/vladmandic/face-api) (giấy phép MIT) |
+
+## Lệnh gửi xuống Yolo UNO
+
+`x,<bánh trái>,<bánh phải>,<servo xoay>,<servo gật>`
+
+Bánh xe từ -99 đến 99, servo xoay từ 20 đến 160, servo gật từ 80 đến 115. Mạch phải tự dừng bánh nếu quá 0,8 giây không nhận được lệnh.

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Robot điện thoại</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--mat:#4fe3c1;--nen:#000;--bang:#15191b;--vien:#2c3437;--chu:#eef4f3;--mo:#9fb0ae;--do:#ff6b57}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--nen);color:var(--chu);font:16px/1.45 system-ui,Roboto,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+button,input,select{font:inherit;color:inherit}
+button{min-height:46px;padding:8px 16px;border:1px solid var(--vien);border-radius:12px;background:#20272a;cursor:pointer}
+button:active{background:#34403f}
+button.chinh{background:var(--mat);color:#04201a;border-color:transparent;font-weight:650}
+button.do{background:var(--do);color:#2a0500;border-color:transparent;font-weight:650}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+
+/* Khuôn mặt */
+#mat{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:15vmin;touch-action:manipulation;padding-bottom:8vmin}
+.con{position:relative;width:25vmin;height:44vmin;transition:transform .12s ease-out}
+.con i{position:absolute;inset:0;border-radius:13vmin;background:var(--mat);box-shadow:0 0 9vmin color-mix(in srgb,var(--mat) 40%,transparent);transition:height .22s,top .22s,border-radius .22s,clip-path .22s,transform .09s;transform-origin:50% 55%}
+.con i::after{content:"";position:absolute;width:6vmin;height:6vmin;border-radius:50%;background:#fff;opacity:.75;left:4vmin;top:5vmin}
+.nham .con i{transform:scaleY(.06)}
+[data-cx=vui] .con i{top:18%;height:56%;border-radius:13vmin 13vmin 0 0;background:transparent;border:7vmin solid var(--mat);border-bottom:0;box-shadow:none}
+[data-cx=vui] .con i::after,[data-cx=ngu] .con i::after,[data-cx=nghi] .con:first-child i::after{opacity:0}
+[data-cx=nghe] .con i{animation:nghe 1.1s ease-in-out infinite alternate}
+@keyframes nghe{to{box-shadow:0 0 18vmin var(--mat)}}
+[data-cx=nghi] .con:first-child i{top:34%;height:34%}
+[data-cx=nghi] .con:last-child i{top:8%;height:84%}
+[data-cx=la] .con i{top:22%;height:56%}
+[data-cx=ngu] .con i{top:52%;height:7%;opacity:.55}
+[data-cx=noi] .con i{animation:noi .34s ease-in-out infinite alternate}
+@keyframes noi{to{transform:scaleY(.86)}}
+
+#loi{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));max-width:min(86vw,760px);text-align:center;font-size:clamp(17px,4.4vmin,26px);line-height:1.35;pointer-events:none}
+#tt{position:fixed;left:calc(14px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));font-size:14px;color:var(--mo);pointer-events:none}
+#tt b{font-weight:600;color:var(--chu)}
+#thanh{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;padding:0 12px}
+#thanh button{background:#0d1112}
+#thanh button[aria-pressed=true]{background:var(--mat);color:#04201a}
+#thanh #dung{background:var(--do);color:#2a0500}
+
+/* Bảng cài đặt */
+#bang{position:fixed;inset:0 0 0 auto;width:min(480px,100%);background:var(--bang);border-left:1px solid var(--vien);display:flex;flex-direction:column;z-index:5}
+#bang header{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--vien)}
+#tab{display:flex;overflow-x:auto;gap:4px;flex:1}
+#tab button{border:0;background:none;color:var(--mo);padding:8px 10px;white-space:nowrap}
+#tab button[aria-selected=true]{color:var(--chu);box-shadow:inset 0 -3px var(--mat);border-radius:0}
+#trang{overflow-y:auto;padding:16px 16px 32px;flex:1;user-select:text;-webkit-user-select:text}
+section{display:grid;gap:14px}
+h2{font-size:18px;margin:4px 0 0}
+p{margin:0;color:var(--mo);font-size:15px}
+label{display:grid;gap:6px;font-size:15px}
+label.ngang{display:flex;align-items:center;gap:12px;min-height:44px}
+select,input[type=text],input[type=password]{width:100%;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--vien);background:#0b0e0f}
+input[type=range]{width:100%;height:32px;accent-color:var(--mat)}
+input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--mat)}
+output{color:var(--mat);font-variant-numeric:tabular-nums}
+.hang{display:flex;gap:10px;flex-wrap:wrap}
+#khung{position:relative;width:min(100%,250px);aspect-ratio:4/3;background:#000;border-radius:12px;overflow:hidden}
+#khung canvas{width:100%;height:100%;display:block}
+#ds{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#ds li{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid var(--vien);padding-bottom:8px}
+#lai{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:330px;touch-action:none}
+#lai button{min-height:64px;touch-action:none}
+#nk{font:13px/1.5 ui-monospace,monospace;background:#0b0e0f;border-radius:10px;padding:10px;min-height:60px;max-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+#mo{position:fixed;inset:0;background:#000;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;z-index:9}
+#mo h1{font-size:30px;line-height:1.1;margin:0}
+#mo p{max-width:46ch}
+#mo .doi{display:flex;gap:26px}#mo .doi i{width:44px;height:80px;border-radius:22px;background:var(--mat)}
+@media(max-height:380px){#mo .doi i{height:50px;width:30px}#mo{gap:10px}}
+video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0;top:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+/* Mõm cún che giữa mép dưới màn hình: đưa nút và chữ lên mép trên, đưa mắt lên cao hơn một chút */
+#thanh{bottom:auto;top:calc(10px + env(safe-area-inset-top))}
+#loi{left:0;right:0;transform:none;margin:0 auto;bottom:auto;top:calc(64px + env(safe-area-inset-top));font-size:clamp(15px,3.8vmin,22px);max-height:2.8em;overflow:hidden}
+#tt{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));max-width:32vw}
+#mat{padding-bottom:0;padding-top:4vmin;gap:28vmin}
+.con{width:22vmin;height:36vmin}
+#nhapkhoa{width:min(440px,100%);text-align:left;display:grid;gap:6px}#nhapkhoa .hang{flex-wrap:nowrap}#nhapkhoa a{color:var(--mat)}
+#mo{overflow-y:auto}
+@media(max-height:430px){#mo{gap:8px;padding:10px 24px}#mo .doi{display:none}#mo h1{font-size:22px}}
+</style>
+</head>
+<body>
+<video id="cam" playsinline muted autoplay></video>
+
+<div id="mat" data-cx="thuong" role="button" tabindex="0" aria-label="Chạm vào mặt robot để nói chuyện"><div class="con"><i></i></div><div class="con"><i></i></div></div>
+<div id="tt" aria-live="polite"></div>
+<div id="loi" aria-live="polite"></div>
+<div id="thanh">
+  <button id="noi">Nói</button>
+  <button id="theo" aria-pressed="false">Đi theo</button>
+  <button id="dung">Dừng</button>
+  <button id="cai">Cài đặt</button>
+</div>
+
+<aside id="bang" hidden aria-label="Cài đặt">
+  <header><div id="tab" role="tablist"></div><button id="dong">Đóng</button></header>
+  <div id="trang">
+    <section data-t="Chủ nhân">
+      <div id="khung"><canvas id="xem"></canvas></div>
+      <p id="ttmat">Camera chưa chạy.</p>
+      <label>Tên người cần nhớ<input type="text" id="ten" maxlength="30" placeholder="Ví dụ: thầy Phát" autocomplete="off"></label>
+      <button id="hoc" class="chinh">Ghi nhớ khuôn mặt</button>
+      <p>Chỉ để một người trước camera. Trong lúc ghi, quay nhẹ đầu sang trái, sang phải rồi nhìn thẳng.</p>
+      <h2>Những người robot đã biết</h2>
+      <ul id="ds"></ul>
+      <p>Robot chỉ lưu dãy số đặc trưng của khuôn mặt trong điện thoại này, không lưu ảnh và không gửi đi đâu.</p>
+    </section>
+    <section data-t="Robot" hidden>
+      <p id="ttble">Chưa nối với Yolo UNO.</p>
+      <div class="hang"><button id="noible" class="chinh">Kết nối Bluetooth</button><button id="ngatble" hidden>Ngắt</button></div>
+      <h2>Lái thử</h2>
+      <p>Giữ nút để chạy, thả tay là dừng.</p>
+      <div id="lai"><span></span><button data-l="tien">Tiến</button><span></span><button data-l="trai">Trái</button><button data-l="lui">Lùi</button><button data-l="phai">Phải</button></div>
+      <h2>Lệnh đang gửi xuống mạch</h2>
+      <div id="nk">x,0,0,90,90</div>
+      <p>Thứ tự: bánh trái, bánh phải, servo xoay, servo gật. Chưa có mạch vẫn xem được lệnh để kiểm tra.</p>
+    </section>
+    <section data-t="AI" hidden>
+      <label>Tên robot<input type="text" id="c-tenrobot" maxlength="20"></label>
+      <label>Khóa Gemini API<input type="password" id="c-khoa" autocomplete="off" placeholder="Dán khóa lấy từ Google AI Studio"></label>
+      <label class="ngang"><input type="checkbox" id="c-nhanh">Trò chuyện trực tiếp, trả lời nhanh</label>
+      <label class="ngang"><input type="checkbox" id="c-ngatloi">Cho phép ngắt lời robot (tắt nếu robot tự ngắt vì nghe tiếng của mình)</label>
+      <label>Giọng nói<select id="c-giong"><option>Leda</option><option>Puck</option><option>Kore</option><option>Zephyr</option><option>Aoede</option><option>Charon</option></select></label>
+      <h2>Thời gian chờ trả lời</h2>
+      <p id="ttre">Chưa đo. Số đo tính từ lúc người nói ngừng đến lúc robot bắt đầu phát tiếng.</p>
+      <label>Vai trò của robot<input type="text" id="c-vaitro" maxlength="300"></label>
+      <label class="ngang"><input type="checkbox" id="c-tunghe">Khi không dùng trò chuyện trực tiếp: luôn lắng nghe, chỉ đáp khi nghe gọi tên robot</label>
+      <div class="hang"><button id="thuai">Thử hỏi AI</button><button id="thugiong">Thử giọng nói</button><button id="ktquyen">Kiểm tra micro và camera</button></div>
+      <p id="ttai" style="white-space:pre-line"></p>
+      <label>Tên mô hình trực tiếp<input type="text" id="c-mohinhlive" autocomplete="off"></label>
+      <label>Tên mô hình hỏi đáp thường<input type="text" id="c-mohinh" autocomplete="off"></label>
+      <p>Khóa chỉ lưu trong điện thoại này. Đừng ghi khóa vào file rồi đưa lên GitHub. Không có khóa, robot vẫn hiểu các lệnh di chuyển và vài câu cơ bản.</p>
+    </section>
+    <section data-t="Tinh chỉnh" hidden>
+      <div id="chinh" style="display:grid;gap:14px"></div>
+      <label class="ngang"><input type="checkbox" id="c-daoxoay">Đảo chiều servo xoay</label>
+      <label class="ngang"><input type="checkbox" id="c-daogat">Đảo chiều servo gật</label>
+      <label>Màu mắt<input type="color" id="c-mau" style="width:80px;height:46px"></label>
+      <button id="macdinh">Đặt lại các số mặc định</button>
+    </section>
+  </div>
+</aside>
+
+<div id="mo">
+  <div class="doi"><i></i><i></i></div>
+  <h1>Robot điện thoại</h1>
+  <p id="momo">Đặt điện thoại nằm ngang. Robot cần camera trước để nhìn và micro để nghe.</p>
+  <div id="nhapkhoa">
+    <label for="khoa0">Khóa Gemini để trò chuyện</label>
+    <div class="hang"><input type="password" id="khoa0" autocomplete="off" placeholder="Dán khóa vào đây"><button id="luukhoa">Lưu</button></div>
+    <p id="ttkhoa">Chưa có? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ở Google AI Studio</a></p>
+  </div>
+  <button id="batdau" class="chinh">Đánh thức robot</button>
+</div>
+<script src="lib/face-api.js"></script>
+<script src="tructiep.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

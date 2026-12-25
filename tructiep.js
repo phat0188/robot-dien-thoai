@@ -1,0 +1,119 @@
+'use strict';
+// TRÒ CHUYỆN TRỰC TIẾP (Gemini Live): micro gửi đi liên tục, giọng trả lời phát ngay khi nhận được mẩu đầu tiên.
+let MAY_CHU_LIVE = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
+const live = { bat: false, san: false, ws: null, mic: null, vao: null, ra: null, nguon: new Set(), den: 0, phien: null,
+  thu: 0, noiLuc: 0, moLuc: 0, hoatDong: 0, doTre: false, tre: [], phuDe: '', cauNghe: '', xongLuot: true, lan: 0 };
+
+const LENH_AI = [{ functionDeclarations: [
+  { name: 'di_theo_chu', description: 'Bắt đầu đi theo chủ nhân khi được yêu cầu.' },
+  { name: 'dung_lai', description: 'Dừng mọi chuyển động ngay.' },
+  { name: 'di_chuyen', description: 'Di chuyển một đoạn ngắn theo yêu cầu.',
+    parameters: { type: 'OBJECT', properties: { huong: { type: 'STRING', enum: ['tien', 'lui', 'trai', 'phai'], description: 'tien: đi tới, lui: đi lùi, trai: quay trái, phai: quay phải' } }, required: ['huong'] } },
+  { name: 'doi_cam_xuc', description: 'Đổi nét mặt cho hợp với câu chuyện.',
+    parameters: { type: 'OBJECT', properties: { cam_xuc: { type: 'STRING', enum: ['vui', 'la'], description: 'vui: vui vẻ, la: ngạc nhiên' } }, required: ['cam_xuc'] } }] }];
+
+const dungLive = () => cd.nhanh && !!cd.khoa.trim();
+const dangPhat = () => live.nguon.size > 0;
+
+async function batLive() {
+  if (live.bat) return;
+  live.bat = true; live.lan = 0; live.phien = null; veNutNoi(); bao('Đang nối…', 0);
+  if (rec) { try { rec.abort(); } catch {} }
+  try {
+    live.ra ??= new AudioContext(); await live.ra.resume();
+    const mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+    if (!live.bat) return mic.getTracks().forEach(t => t.stop());
+    live.mic = mic; live.vao = new AudioContext({ sampleRate: 16000 });
+    await live.vao.audioWorklet.addModule('micro.js');
+    const nut = new AudioWorkletNode(live.vao, 'micro', { numberOfOutputs: 0 });
+    nut.port.onmessage = e => guiTieng(e.data);
+    live.vao.createMediaStreamSource(mic).connect(nut);
+    moKenh();
+  } catch (e) { tatLive(); lyDoQuyen('microphone', e).then(c => bao(c, 15000)); }
+}
+function moKenh() {
+  const ws = live.ws = new WebSocket(`${MAY_CHU_LIVE}?key=${encodeURIComponent(cd.khoa.trim())}`);
+  ws.binaryType = 'arraybuffer'; live.san = false;
+  const cho = setTimeout(() => { if (!live.san) ws.close(); }, 10000);
+  ws.onopen = () => ws.send(JSON.stringify({ setup: {
+    model: 'models/' + cd.mohinhlive.trim(),
+    generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: cd.giong } } } },
+    systemInstruction: { parts: [{ text: loiDan() + ' Khi được bảo đi theo, dừng, tới, lùi hoặc quay thì gọi đúng công cụ, đừng chỉ nói. Tin bắt đầu bằng [Robot] là thông tin từ camera, không phải lời người dùng.' }] },
+    tools: LENH_AI,
+    realtimeInputConfig: { automaticActivityDetection: { silenceDurationMs: cd.imlang } },
+    inputAudioTranscription: {}, outputAudioTranscription: {},
+    sessionResumption: live.phien ? { handle: live.phien } : {},
+    contextWindowCompression: { slidingWindow: {} } } }));
+  ws.onmessage = e => { if (ws === live.ws) nhanLive(JSON.parse(typeof e.data === 'string' ? e.data : new TextDecoder().decode(e.data))); };
+  ws.onclose = e => {
+    clearTimeout(cho); if (ws !== live.ws || !live.bat) return;
+    const daSan = live.san; live.san = false;
+    console.warn('Live đóng', e.code, e.reason);
+    if (daSan && performance.now() - live.moLuc > 15000) live.lan = 0;       // chỉ đếm lại khi lần nối trước đã ổn định
+    if ((daSan || e.code === 1006) && ++live.lan <= 3) return setTimeout(() => live.bat && moKenh(), 500 * live.lan);
+    tatLive(!navigator.onLine ? 'Mất mạng nên mình tạm nghỉ.' : /key/i.test(e.reason) ? 'Khóa AI chưa đúng.' :
+      /quota|limit|exhaust/i.test(e.reason) ? 'Hết lượt dùng AI lúc này.' : /model|not found/i.test(e.reason) ? 'Tên mô hình trực tiếp không dùng được.' :
+      'Không nối được với AI. ' + (e.reason || '').slice(0, 120));
+  };
+}
+function nhanLive(m) {
+  if (m.setupComplete) { live.san = true; live.moLuc = live.hoatDong = performance.now(); bieuCam('nghe'); bao('Mình nghe đây!', 2500); return; }
+  if (m.sessionResumptionUpdate?.resumable) live.phien = m.sessionResumptionUpdate.newHandle;
+  if (m.goAway) { const cu = live.ws; live.ws = null; cu.close(); moKenh(); return; }     // máy chủ sắp đóng: nối lại, giữ cuộc trò chuyện
+  if (m.toolCall) lamLenh(m.toolCall.functionCalls || []);
+  const s = m.serverContent; if (!s) return;
+  if (s.interrupted) { ngatTieng(); live.phuDe = ''; }
+  if (s.inputTranscription?.text) {
+    if (live.xongLuot) { live.cauNghe = ''; live.xongLuot = false; }
+    live.cauNghe += s.inputTranscription.text; live.hoatDong = performance.now();
+    if (coLenhDung(live.cauNghe)) { dungHan(); live.cauNghe = ''; }              // dừng xe ngay, không chờ AI quyết định
+    else if (!dangPhat()) bao(live.cauNghe, 3000);
+  }
+  for (const p of s.modelTurn?.parts || []) if (p.inlineData?.data) phatTieng(p.inlineData.data);
+  if (s.outputTranscription?.text) { live.phuDe += s.outputTranscription.text; bao(live.phuDe.slice(-160), 0); }
+  if (s.turnComplete) { live.xongLuot = true; live.phuDe = ''; bao($('loi').textContent, 3500); }
+}
+const sang64 = b => { let s = ''; const u = new Uint8Array(b); for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); };
+function guiTieng({ pcm, to }) {
+  const luc = performance.now();
+  if (to > .015 && !dangPhat()) { live.noiLuc = luc; live.doTre = true; }        // mốc cuối cùng còn nghe thấy người nói
+  if (!live.san || live.ws?.readyState !== 1 || (!cd.ngatloi && dangPhat())) return;
+  live.ws.send(JSON.stringify({ realtimeInput: { audio: { data: sang64(pcm), mimeType: 'audio/pcm;rate=16000' } } }));
+}
+function phatTieng(b64) {
+  const s = atob(b64), n = s.length >> 1, buf = live.ra.createBuffer(1, n, 24000), kenhA = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) { let v = s.charCodeAt(i * 2) | s.charCodeAt(i * 2 + 1) << 8; if (v > 32767) v -= 65536; kenhA[i] = v / 32768; }
+  if (live.doTre && !dangPhat()) {
+    live.tre.push((performance.now() - live.noiLuc) / 1000); live.doTre = false; if (live.tre.length > 20) live.tre.shift();
+    const tb = live.tre.reduce((a, x) => a + x, 0) / live.tre.length;
+    $('ttre').textContent = `Lần gần nhất: ${live.tre.at(-1).toFixed(2)} giây. Trung bình ${live.tre.length} lần: ${tb.toFixed(2)} giây.`;
+  }
+  const src = live.ra.createBufferSource(); src.buffer = buf; src.connect(live.ra.destination);
+  const nay = live.ra.currentTime; if (live.den < nay) live.den = nay + .04;
+  src.start(live.den); live.den += buf.duration;
+  live.nguon.add(src); live.hoatDong = performance.now(); dangNoi = true; if (camXuc !== 'noi') bieuCam('noi');
+  src.onended = () => { live.nguon.delete(src); if (!live.nguon.size) { dangNoi = false; live.hoatDong = performance.now(); if (camXuc === 'noi') bieuCam(live.bat ? 'nghe' : 'thuong'); } };
+}
+function ngatTieng() { for (const s of live.nguon) { s.onended = null; try { s.stop(); } catch {} } live.nguon.clear(); live.den = 0; dangNoi = false; if (camXuc === 'noi') bieuCam(live.bat ? 'nghe' : 'thuong'); }
+function lamLenh(ds) {
+  const tra = ds.map(f => {
+    let kq = 'Đã làm.';
+    if (f.name === 'dung_lai') dungHan();
+    else if (f.name === 'di_theo_chu') { if (nguoi.some(n => n.chu)) { cheDoTheo = true; tay = null; veNut(); } else kq = 'Chưa làm được: chưa ghi nhớ khuôn mặt chủ nhân.'; }
+    else if (f.name === 'di_chuyen' && ['tien', 'lui', 'trai', 'phai'].includes(f.args?.huong)) chayNgan(f.args.huong, 800, '');
+    else if (f.name === 'doi_cam_xuc') bieuCam(f.args?.cam_xuc === 'la' ? 'la' : 'vui', 1500);
+    else kq = 'Không có lệnh này.';
+    return { id: f.id, name: f.name, response: { result: kq } };
+  });
+  live.ws?.send(JSON.stringify({ toolResponse: { functionResponses: tra } }));
+}
+function nhanLiveRang(chu) { if (live.san) live.ws.send(JSON.stringify({ realtimeInput: { text: '[Robot] ' + chu } })); }
+function tatLive(chu = '') {
+  live.bat = live.san = false; ngatTieng();
+  const ws = live.ws; live.ws = null; try { ws?.close(); } catch {}
+  live.mic?.getTracks().forEach(t => t.stop()); live.mic = null; live.vao?.close().catch(() => {}); live.vao = null;
+  bieuCam('thuong'); bao(chu, 6000); veNutNoi();
+}
+function veNutNoi() { $('noi').textContent = live.bat ? 'Kết thúc' : dungLive() ? 'Trò chuyện' : 'Nói'; $('noi').setAttribute('aria-pressed', live.bat); }
+// Im lặng 2 phút thì tự ngắt để khỏi tốn lượt dùng và không thu tiếng mãi
+setInterval(() => { if (live.san && !dangPhat() && performance.now() - live.hoatDong > 120000) tatLive('Mình nghỉ một chút. Chạm vào mặt mình để nói tiếp.'); }, 5000);
