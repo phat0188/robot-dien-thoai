@@ -13,6 +13,8 @@ const LENH_AI = [{ functionDeclarations: [
     parameters: { type: 'OBJECT', properties: { cam_xuc: { type: 'STRING', enum: ['vui', 'la'], description: 'vui: vui vẻ, la: ngạc nhiên' } }, required: ['cam_xuc'] } },
   { name: 'thoi_tiet', description: 'Xem giờ, ngày dương, ngày âm và thời tiết thật (hiện tại, vài giờ tới, 5 ngày). Luôn gọi công cụ này khi được hỏi về thời tiết, mưa nắng, nhiệt độ hoặc ngày âm lịch, và chỉ trả lời theo kết quả.',
     parameters: { type: 'OBJECT', properties: { viec: { type: 'STRING', enum: ['xem', 'mo', 'dong'], description: 'xem: chỉ lấy thông tin; mo: hiện đồng hồ thời tiết lên màn hình; dong: đóng màn hình đồng hồ' } }, required: ['viec'] } },
+  { name: 'thu_ao', description: 'Thú ảo trên màn hình của bạn, bạn và người dùng cùng nuôi. Đây cũng là đôi mắt để bạn nhìn thấy thú: gọi viec hoi trước khi trả lời về tình trạng của thú, và chỉ nói theo kết quả.',
+    parameters: { type: 'OBJECT', properties: { viec: { type: 'STRING', enum: ['mo', 'dong', 'hoi', 'cho_an', 'tam', 'choi', 'hung_qua', 'ngu', 'day', 'vuot', 'chon', 'dat_ten'], description: 'mo: mở thú ảo; dong: đóng; hoi: nhìn xem thú thế nào; cho_an; tam; choi: chơi bóng; hung_qua: trò hứng quà; ngu: cho ngủ; day: đánh thức; vuot: vuốt ve; chon: đổi sang con khác; dat_ten: đặt tên mới' }, ten: { type: 'STRING', description: 'với chon: loài hoặc tên thú (cún, mèo, thỏ, khủng long, gấu trúc, heo, chim cánh cụt, gà con); với dat_ten: tên mới' } }, required: ['viec'] } },
   { name: 'be_ca', description: 'Bể cá phong cách đại dương trên màn hình của bạn, bạn và người chơi cùng nuôi, có trò câu cá. Đây cũng là đôi mắt của bạn để nhìn vào bể: gọi viec hoi để biết NGAY LÚC NÀY trong bể có những con gì, ở đâu, đang làm gì. Các con vật di chuyển liên tục nên mỗi lần được hỏi phải gọi lại.',
     parameters: { type: 'OBJECT', properties: { viec: { type: 'STRING', enum: ['mo', 'dong', 'cau', 'cho_an', 'lau', 'den', 'them', 'dat_ten', 'hoi'], description: 'mo: mở bể; dong: cất bể; cau: chơi câu cá; cho_an: rắc mồi; lau: dọn rác trong bể; den: đổi ngày và đêm; them: thả thêm cá; dat_ten: đổi tên cá; hoi: nhìn vào bể và xem tình trạng' }, ten: { type: 'STRING', description: 'tên cá hiện tại, khi đổi tên' }, ten_moi: { type: 'STRING', description: 'tên mới, khi đổi tên' } }, required: ['viec'] } }] }];
 
@@ -42,7 +44,7 @@ function moKenh() {
   ws.onopen = () => ws.send(JSON.stringify({ setup: {
     model: 'models/' + cd.mohinhlive.trim(),
     generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: cd.giong } } } },
-    systemInstruction: { parts: [{ text: loiDan() + ' Khi được bảo đi theo, dừng, tới, lùi hoặc quay thì gọi đúng công cụ, đừng chỉ nói. Tin bắt đầu bằng [Robot] là thông tin từ camera, không phải lời người dùng. Khi người dùng nhắc tới cá, bể cá, con này, con kia, hoặc hỏi bạn thấy gì trên màn hình, hãy gọi be_ca với viec là hoi trước rồi trả lời theo đúng kết quả; bạn nhìn thấy được bể, đừng nói là không thấy, và đừng bịa thêm con vật không có trong kết quả.' + (dongHo.mo ? ' Đồng hồ thời tiết đang mở trên màn hình. ' + dongHo.ke() : '') + (beCa.mo ? ' Bể cá đang mở trên màn hình. ' + beCa.thayGi() : '') }] },
+    systemInstruction: { parts: [{ text: loiDan() + ' Khi được bảo đi theo, dừng, tới, lùi hoặc quay thì gọi đúng công cụ, đừng chỉ nói. Tin bắt đầu bằng [Robot] là thông tin từ camera, không phải lời người dùng. Khi người dùng nhắc tới cá, bể cá, con này, con kia, hoặc hỏi bạn thấy gì trên màn hình, hãy gọi be_ca với viec là hoi trước rồi trả lời theo đúng kết quả; bạn nhìn thấy được bể, đừng nói là không thấy, và đừng bịa thêm con vật không có trong kết quả.' + (dongHo.mo ? ' Đồng hồ thời tiết đang mở trên màn hình. ' + dongHo.ke() : '') + (thuAo.mo ? ' Thú ảo đang mở trên màn hình, bạn nhìn thấy bé. ' + thuAo.ke() : '') + (beCa.mo ? ' Bể cá đang mở trên màn hình. ' + beCa.thayGi() : '') }] },
     tools: LENH_AI,
     realtimeInputConfig: { automaticActivityDetection: { silenceDurationMs: cd.imlang } },
     inputAudioTranscription: {}, outputAudioTranscription: {},
@@ -106,6 +108,7 @@ async function lamLenh(ds) {
     else if (f.name === 'di_theo_chu') { if (nguoi.some(n => n.chu)) { cheDoTheo = true; tay = null; veNut(); } else kq = 'Chưa làm được: chưa ghi nhớ khuôn mặt chủ nhân.'; }
     else if (f.name === 'di_chuyen' && ['tien', 'lui', 'trai', 'phai'].includes(f.args?.huong)) chayNgan(f.args.huong, 800, '');
     else if (f.name === 'thoi_tiet') kq = await dongHo.lenh(f.args?.viec);
+    else if (f.name === 'thu_ao') kq = thuAo.lenh(f.args?.viec, f.args?.ten);
     else if (f.name === 'be_ca') kq = beCa.lenh(f.args?.viec, f.args?.ten, f.args?.ten_moi);
     else if (f.name === 'doi_cam_xuc') bieuCam(f.args?.cam_xuc === 'la' ? 'la' : 'vui', 1500);
     else kq = 'Không có lệnh này.';

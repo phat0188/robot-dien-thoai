@@ -104,6 +104,15 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
 #banmoi{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:8;background:#ffd65c;color:#1b1500}
 #banmoi[hidden]{display:none}
 @media(max-height:430px){#mo{gap:8px;padding:10px 24px}#mo .doi{display:none}#mo h1{font-size:22px}}
+/* Thú ảo nét neon */
+#tha{position:fixed;inset:0;z-index:2;background:#000}#tcv{width:100%;height:100%;display:block;touch-action:none}
+#tnut,#tthanh{position:absolute;left:0;right:0;top:calc(8px + env(safe-area-inset-top));display:flex;justify-content:center;gap:6px;padding:0 8px;flex-wrap:wrap;z-index:1;transition:opacity .4s}
+#tha button{min-height:40px;padding:5px 11px;font-size:15px;background:#000;border-color:#1f6f80;color:#c9f8ff}
+#tthanh{justify-content:space-between;align-items:center;padding:0 14px;pointer-events:none}#tthanh button{pointer-events:auto}#tdiem{font-size:19px;color:#ffe94a;font-variant-numeric:tabular-nums}
+#tha.choi #tnut,#tha:not(.choi) #tthanh{display:none}#tha.an #tnut,.xemca:has(#tha.an.lat) #loi{opacity:0;pointer-events:none}
+#tchon{position:absolute;inset:0;z-index:4;background:#000;overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 24px calc(16px + env(safe-area-inset-left));display:grid;gap:12px;align-content:start}#tchon header{display:flex;justify-content:space-between;align-items:center;gap:12px}#tchon h2{font-size:22px;color:#fff}
+#tds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}#tds button{display:grid;justify-items:center;gap:2px;padding:8px 6px 10px;border-radius:14px;line-height:1.25}#tds button[aria-pressed=true]{border:2px solid #39e6ff;background:#03212a}#tds canvas{width:110px;height:116px}#tds b{font-size:17px;color:#fff}#tds small{font-size:13px;color:#a9d3de;text-align:center}
+#tdatten{align-items:center}#tdatten label{color:#d6e6ee}#tdatten input{flex:0 1 200px;width:auto}
 /* Đồng hồ thời tiết: chừa giữa mép dưới vì mõm cún che */
 #dh{position:fixed;inset:0;z-index:2;background:#0b1420;overflow:hidden;color:#fff}
 .dhnen{position:absolute;inset:0;background:center 62%/cover;opacity:0;transition:opacity 1.6s}#dhphu,#dhmua{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -133,6 +142,7 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
   <button id="dung">Dừng</button>
   <button id="ca">Bể cá</button>
   <button id="dongho">Đồng hồ</button>
+  <button id="thu">Thú ảo</button>
   <button id="cai">Cài đặt</button>
 </div>
 
@@ -152,6 +162,13 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
   <div id="dhdb"><div id="dhdubao"></div><a href="https://open-meteo.com/" target="_blank" rel="noopener">Dữ liệu: Open-Meteo.com</a></div>
   <div id="dhnut"><button id="dhdoi">Đổi nơi</button><button id="dhmau">Màu LED</button><button id="dhbnoi">Nói</button><button id="dhthoat">Thoát</button></div>
   <div id="dhchon" hidden role="dialog" aria-label="Chọn nơi xem thời tiết"><div><header><h2>Chọn nơi xem thời tiết</h2><button id="dhdong2">Đóng</button></header><div class="hang"><input type="text" id="dho" placeholder="Ví dụ: Cần Thơ" autocomplete="off" aria-label="Tên nơi"><button id="dhtim" class="chinh">Tìm</button><button id="dhgps">Dùng vị trí của máy</button></div><p id="dhtt" aria-live="polite"></p><div id="dhds"></div></div></div>
+</div>
+
+<div id="tha" hidden>
+  <canvas id="tcv" aria-label="Thú ảo. Chạm hoặc vuốt để vuốt ve"></canvas>
+  <div id="tnut"><button id="tan">Cho ăn</button><button id="ttam">Tắm</button><button id="tchoi">Chơi bóng</button><button id="thung">Hứng quà</button><button id="tngu">Ngủ</button><button id="tdoi">Chọn thú</button><button id="tlat">Lật hình</button><button id="tnoi">Nói</button><button id="tthoat">Thoát</button></div>
+  <div id="tthanh"><b id="tdiem"></b><button id="tthoi">Dừng chơi</button></div>
+  <div id="tchon" hidden role="dialog" aria-label="Chọn thú nuôi"><header><h2>Chọn thú nuôi</h2><div class="hang"><button id="tdong">Quay lại</button><button id="tthoatchon">Thoát</button></div></header><div id="tds"></div><div class="hang" id="tdatten"><label for="tten">Tên con đang nuôi</label><input type="text" id="tten" maxlength="14" autocomplete="off"><button id="tluuten">Lưu tên</button></div></div>
 </div>
 
 <aside id="bang" hidden aria-label="Cài đặt">
@@ -213,14 +230,15 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
     <p id="ttkhoa">Chưa có? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ở Google AI Studio</a></p>
   </div>
   <button id="batdau" class="chinh">Đánh thức robot</button>
-  <p id="phienban">Bản 19 · <a href="moi.html">Lấy bản mới nhất</a></p>
+  <p id="phienban">Bản 20 · <a href="moi.html">Lấy bản mới nhất</a></p>
 </div>
 <button id="banmoi" hidden>Có bản mới, bấm để cập nhật</button>
 <script src="lib/face-api.js"></script>
-<script src="tructiep.js?v=19"></script>
-<script src="app.js?v=19"></script>
-<script src="bien_hinh.js?v=19"></script>
-<script src="dongho.js?v=19"></script>
-<script src="beca.js?v=19"></script>
+<script src="tructiep.js?v=20"></script>
+<script src="app.js?v=20"></script>
+<script src="bien_hinh.js?v=20"></script>
+<script src="dongho.js?v=20"></script>
+<script src="thuao.js?v=20"></script>
+<script src="beca.js?v=20"></script>
 </body>
 </html>

@@ -26,7 +26,10 @@ KHI KHÔNG CÓ MẠNG
 Nghe giọng nói và trò chuyện AI thường cần mạng.
 
 SỬA FILE VỀ SAU
-Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v19" thành "robot-v20" (và mọi số 19 đó trong index.html: "Bản 19", "?v=19") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
+Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v20" thành "robot-v21" (và mọi số 20 đó trong index.html: "Bản 20", "?v=20") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
+
+THÚ ẢO
+Bấm "Thú ảo" hoặc nói "nuôi thú". Chọn một trong 8 con, chạm trứng 6 lần cho nở. Thú đói, bẩn, buồn ngủ theo giờ thật kể cả khi tắt máy nhưng không chết. Chăm sóc và chơi để lên cấp: cấp 4 có khăn, cấp 8 có vương miện. Mỗi con giữ cấp và tên riêng, dữ liệu nằm trong máy.
 
 ĐỒNG HỒ THỜI TIẾT
 Bấm "Đồng hồ" hoặc nói "thời tiết hôm nay". "Đổi nơi" để chọn tỉnh, huyện khác; "Màu LED" đổi màu số. Số liệu lấy từ Open-Meteo.com 15 phút một lần, mất mạng thì giờ vẫn chạy và hiện số liệu cũ.
