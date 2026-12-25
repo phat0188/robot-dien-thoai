@@ -1,5 +1,5 @@
 'use strict';
-// BỂ CÁ 3D CỦA TÍ. Cá có tính nết riêng, biết đói, nhìn theo mặt người, sợ khi gõ kính. Mọi thứ lưu trong điện thoại.
+// BỂ CÁ CỦA TÍ. Có hai kiểu: nét neon (beneon.js, mặc định) và ảnh thật 3D (file này). Cá có tính nết riêng, biết đói, nhìn theo mặt người, sợ khi gõ kính. Mọi thứ lưu trong điện thoại.
 // 1 Loài và dữ liệu | 2 Hiệu ứng nước | 3 Dựng cá | 4 Dựng cảnh | 5 Hành vi | 6 Khung hình | 7 Chạm | 8 Lệnh
 const beCa = (() => {
   // ---------- 1. Loài và dữ liệu ----------
@@ -33,6 +33,10 @@ const beCa = (() => {
   const buGio = () => troiQua(Math.max(0, (Date.now() - nha.luc) / GIO));
   const tb = k => Math.round(nha.ca.reduce((a, c) => a + c[k], 0) / nha.ca.length);
   const tamTrang = c => c.no < 20 ? 'đói lắm rồi' : c.no < 45 ? 'hơi đói' : nha.sach < 35 ? 'chê nước đục' : c.vui > 80 ? 'rất vui' : c.no > 90 ? 'no căng' : 'bình thường';
+
+  const laNeon = () => nha.kieu !== 'anh';
+  const neon = taoBeNeon({ nha, tamTrang, troiQua, luu, veChu: () => veChu(), xongLau: () => { datLau(false); nha.ca.forEach(c => c.vui = kep(c.vui + 12, 0, 100)); luu(); veChu(); noi('Kính sạch bong rồi, cá thích lắm!'); } });
+  const datLau = v => { lau = v; neon.lau = v; };
 
   // ---------- 2. Hình học của phông nền ----------
   // Ảnh phông được "dựng nổi": mỗi điểm ảnh được đẩy xa hoặc gần theo độ sâu, nên nghiêng đầu là thấy trước sau, cá bơi được ra sau rặng cây.
@@ -186,7 +190,7 @@ const beCa = (() => {
   // ---------- 6. Khung hình ----------
   function chieuSang() { const a = nha.den; den.troi.intensity = a ? 1.7 : .34; den.troi.color.set(a ? '#e4fbff' : '#5f86d6'); den.nang.intensity = a ? 1.5 : .25; den.nang.color.set(a ? '#fff6e0' : '#8fb0ff'); uC.value = a ? 1 : .15; canh.u.uS.value = a ? 1 : 0; S.fog.color.set(a ? '#0b5a72' : '#030d1c'); canh.bui.material.opacity = a ? .5 : .2; for (const s of dan) s.n.traverse(o => { if (o.material?.emissiveMap) o.material.emissiveIntensity = a ? .3 : .05; }); }
   function khung(t) {
-    if (!mo) return; requestAnimationFrame(khung); if (t - truoc < 30) return; const that = t - truoc, dt = Math.min(.06, that / 1000); truoc = t; tg += dt; uT.value = tg;
+    if (!mo || laNeon()) return; requestAnimationFrame(khung); if (t - truoc < 30) return; const that = t - truoc, dt = Math.min(.06, that / 1000); truoc = t; tg += dt; uT.value = tg;
     chamTB += (Math.min(that, 200) - chamTB) * .03; if (chamTB > 48 && diem > .75) { diem -= .25; chamTB = 33; kichCo(); veReu(); }      // máy đuối thì tự giảm độ nét
     const m = mucTieu && performance.now() - mucTieu.luc < 1500 ? mucTieu : null, e = x => Math.min(1, dt * x);
     matX += ((m ? 1 - m.x - m.w / 2 : .5) - matX) * e(3); matY += ((m ? m.y + m.h / 2 : .5) - matY) * e(3); nhinGan += ((m && uocCach(m) < .7 ? 1 : 0) - nhinGan) * e(2); lacV += (-lac * 26 - lacV * 1.7) * dt; lac += lacV * dt; uL.value = lac + nghieng * .35;
@@ -202,7 +206,7 @@ const beCa = (() => {
   function thaBot(x, y, z, r) { const s = canh.bot.find(b => !b.visible); if (!s) return; s.visible = true; s.position.set(x, y, z); s.scale.setScalar(r); bong.push({ s, r, pha: rnd(0, 6) }); }
   const raMan = p => { const v = v1().copy(p).project(K); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H }; };
   function veTen() { const s = dan.find(s => s.hien > tg), o = $('bten'); o.hidden = !s; if (!s) return; o.textContent = `${s.d.ten}: ${tamTrang(s.d)}`; const p = raMan(s.p), a = o.offsetWidth / 2 + 6; o.style.transform = `translate(${kep(p.x, a, W - a)}px,${Math.max(66, p.y - LOAI[s.d.loai].dai * s.d.lon * H * .05 - 34)}px) translate(-50%,-50%)`; }
-  function veChu() { $('btt').textContent = `No ${tb('no')}% · Nước sạch ${Math.round(nha.sach)}%`; $('blau').setAttribute('aria-pressed', lau); $('bden').setAttribute('aria-pressed', nha.den); $('bthem').hidden = nha.ca.length >= 6; }
+  function veChu() { $('btt').textContent = `No ${tb('no')}% · Nước sạch ${Math.round(nha.sach)}%`; $('blau').setAttribute('aria-pressed', lau); $('bden').setAttribute('aria-pressed', nha.den); $('bthem').hidden = nha.ca.length >= 6; $('bkieu').textContent = laNeon() ? 'Ảnh thật' : 'Nét neon'; $('blat').hidden = !laNeon(); $('blat').textContent = ['Lật hình', 'Lật dọc', 'Lật ngang'][neon.lat]; }
 
   // ---------- 7. Chạm, nghiêng, lắc ----------
   let dau = null;
@@ -220,27 +224,32 @@ const beCa = (() => {
     if (s?.k < 1) { s.s.hien = tg + 3; s.s.d.vui = kep(s.s.d.vui + 1, 0, 100); } else if (p.y < Math.max(H * .27, 104)) thaMoi(q.x); else { hoang = q; navigator.vibrate?.(18); }     // chạm cá: xem tên; chạm gần mặt nước: rắc mồi; gõ kính: cá giật mình
   }
   function thaMoi(x = rnd(-.5, .5) * hw, n = 10) { for (let i = 0; i < n && moi3.length < 36; i++) { const m = new T.Mesh(canh.gMoi, canh.mMoi[i % 3]); m.position.set(kep(x + rnd(-.9, .9), -hw, hw), 0, rnd(-.8, 1.2)); const mat = dY(.09) * tan * (XA - m.position.z); m.position.y = mat + rnd(.2, 1); m.rotation.set(rnd(0, 3), rnd(0, 3), 0); S.add(m); moi3.push({ m, mat, t: 0, noi: rnd(.2, 1.1), pha: rnd(0, 6), xoay: rnd(-1.5, 1.5) }); } }
-  addEventListener('devicemotion', e => { if (!mo) return; const a = e.accelerationIncludingGravity, b = e.acceleration, goc = (screen.orientation?.angle || 0) * Math.PI / 180; if (a?.x != null) nghieng += (kep((a.x * Math.cos(goc) + a.y * Math.sin(goc)) / 9.8, -.6, .6) - nghieng) * .1; if (b?.x != null) { const k = b.x * Math.cos(goc) + b.y * Math.sin(goc); if (Math.abs(k) > .6) lacV = kep(lacV + k * .02, -1.4, 1.4); if (Math.hypot(b.x, b.y, b.z || 0) > 14) hoang = { x: 0, y: 0 }; } });
+  addEventListener('devicemotion', e => { if (!mo) return; if (laNeon()) { const q = e.acceleration; if (q?.x != null && Math.hypot(q.x, q.y, q.z || 0) > 14) neon.lac(); return; } const a = e.accelerationIncludingGravity, b = e.acceleration, goc = (screen.orientation?.angle || 0) * Math.PI / 180; if (a?.x != null) nghieng += (kep((a.x * Math.cos(goc) + a.y * Math.sin(goc)) / 9.8, -.6, .6) - nghieng) * .1; if (b?.x != null) { const k = b.x * Math.cos(goc) + b.y * Math.sin(goc); if (Math.abs(k) > .6) lacV = kep(lacV + k * .02, -1.4, 1.4); if (Math.hypot(b.x, b.y, b.z || 0) > 14) hoang = { x: 0, y: 0 }; } });
 
   // ---------- 8. Lệnh dùng chung cho nút, giọng nói và AI ----------
   const taBe = () => `Bể có ${nha.ca.length} con: ${nha.ca.map(c => `${c.ten} (${LOAI[c.loai].ten}, ${tamTrang(c)})`).join(', ')}. Nước sạch ${Math.round(nha.sach)}%, đèn ${nha.den ? 'bật' : 'tắt'}.`;
   const nap3D = () => dung3D ??= new Promise((ok, loi) => { if (window.THREE) return ok(); const s = document.createElement('script'); s.src = 'lib/three.min.js'; s.onload = ok; s.onerror = () => { dung3D = null; loi(new Error('không tải được phần 3D')); }; document.head.append(s); });
   let viecCho = [];
   function moBe(xong) {
-    if (xong) viecCho.push(xong); if (mo && canh.san) { viecCho.forEach(f => f()); viecCho = []; return; } if (mo) return;
-    dungHan(); buGio(); mo = true; $('be').hidden = false; document.body.classList.add('xemca'); $('bcho').hidden = !!canh.san; veChu();
+    if (xong) viecCho.push(xong); if (mo && (laNeon() || canh.san)) { viecCho.forEach(f => f()); viecCho = []; return; } if (mo) return;
+    dungHan(); buGio(); mo = true; $('be').hidden = false; document.body.classList.add('xemca'); $('bcho').hidden = laNeon() || !!canh.san; veChu(); hienKieu();
+  }
+  function hienKieu() {
+    const n = laNeon(); $('bn').hidden = !n; $('bc').hidden = $('breu').hidden = n; $('be').classList.toggle('neon', n); $('bten').hidden = true;
+    if (n) { neon.mo(); viecCho.forEach(f => f()); viecCho = []; return; } neon.dong(); $('bcho').hidden = !!canh.san;
     nap3D().then(async () => {
-      T = window.THREE; if (!canh.san) { await (canh.dang ??= dungCanh()); canh.san = true; } if (!mo) return; kichCo(); phuReu(); chieuSang(); $('bcho').hidden = true; truoc = performance.now(); luuLuc = 0; viecCho.forEach(f => f()); viecCho = []; requestAnimationFrame(khung);
+      T = window.THREE; if (!canh.san) { await (canh.dang ??= dungCanh()); canh.san = true; } if (!mo || laNeon()) return; kichCo(); phuReu(); chieuSang(); $('bcho').hidden = true; truoc = performance.now(); luuLuc = 0; viecCho.forEach(f => f()); viecCho = []; requestAnimationFrame(khung);
     }).catch(e => { console.error(e); canh.dang = null; viecCho = []; dongBe(); bao('Không mở được bể cá 3D: ' + e.message, 6000); });
   }
-  function dongBe() { if (!mo) return; mo = false; lau = false; tay = tay3 = null; luu(); $('be').hidden = true; document.body.classList.remove('xemca'); }
+  function doiKieu() { datLau(false); tay = tay3 = null; nha.kieu = laNeon() ? 'anh' : 'neon'; luu(); hienKieu(); veChu(); }
+  function dongBe() { if (!mo) return; mo = false; datLau(false); neon.dong(); tay = tay3 = null; luu(); $('be').hidden = true; document.body.classList.remove('xemca'); }
   function lenh(viec, ten, tenMoi) {
     if (viec === 'dong') { dongBe(); return 'Đã cất bể cá.'; }
     if (viec === 'hoi') { if (!mo) { buGio(); luu(); } return taBe(); }
     moBe();
-    if (viec === 'cho_an') { if (tb('no') > 95) return 'Cá đang no căng, cho ăn thêm sẽ làm đục nước. ' + taBe(); moBe(() => thaMoi()); return 'Đã rắc mồi. ' + taBe(); }
-    if (viec === 'lau') { if (nha.sach > 96) return 'Kính đang sạch, chưa cần lau.'; lau = true; veChu(); return 'Đã đưa miếng lau. Người chơi dùng ngón tay chà lên kính.'; }
-    if (viec === 'den') { nha.den = !nha.den; luu(); veChu(); moBe(chieuSang); return nha.den ? 'Đã bật đèn bể.' : 'Đã tắt đèn cho cá ngủ.'; }
+    if (viec === 'cho_an') { if (tb('no') > 95) return 'Cá đang no căng, cho ăn thêm sẽ làm đục nước. ' + taBe(); moBe(() => laNeon() ? neon.thaMoi() : thaMoi()); return 'Đã rắc mồi. ' + taBe(); }
+    if (viec === 'lau') { if (nha.sach > 96) return 'Kính đang sạch, chưa cần lau.'; datLau(true); veChu(); return 'Đã đưa miếng lau. Người chơi dùng ngón tay chà lên kính.'; }
+    if (viec === 'den') { nha.den = !nha.den; luu(); veChu(); moBe(() => { if (!laNeon()) chieuSang(); }); return nha.den ? 'Đã bật đèn bể.' : 'Đã tắt đèn cho cá ngủ.'; }
     if (viec === 'them') { if (nha.ca.length >= 6) return 'Bể đã đủ 6 con.'; const t = TEN.find(t => !nha.ca.some(c => c.ten === t)) || 'Tí Nị', loai = ['koi', 'neon', 'vang', 'xiem'].sort((a, b) => nha.ca.filter(c => c.loai === a).length - nha.ca.filter(c => c.loai === b).length)[0], c = moi(t, loai); nha.ca.push(c); if (canh.san) { dan.push(taoCa(c)); chieuSang(); } luu(); veChu(); return `Đã thả thêm ${LOAI[c.loai].ten} tên ${t}.`; }
     if (viec === 'dat_ten') { const c = nha.ca.find(c => boDau(c.ten) === boDau(String(ten || ''))); if (!c || !tenMoi) return 'Không tìm thấy con cá đó. ' + taBe(); c.ten = String(tenMoi).slice(0, 16); luu(); return `Đã đổi tên thành ${c.ten}.`; }
     return taBe();
@@ -248,10 +257,11 @@ const beCa = (() => {
   function gan() {
     if (gan.xong) return; gan.xong = true; const c = $('bc'); c.onpointerdown = xuong; c.onpointermove = keo; c.onpointerup = len; c.onpointercancel = () => tay = tay3 = null;
     $('ca').onclick = () => { moBe(); if (performance.now() - noiDoi > 60000) { noiDoi = performance.now(); noi(tb('no') < 40 ? 'Mấy bạn cá đói rồi, cho ăn đi!' : nha.sach < 40 ? 'Nước hơi đục, mình lau kính nhé!' : 'Đây là bể cá của mình!'); } };
-    for (const [id, v] of [['ban', 'cho_an'], ['blau', 'lau'], ['bden', 'den'], ['bthem', 'them'], ['bdong', 'dong']]) $(id).onclick = () => { if (v === 'lau' && lau) { lau = false; veReu(); return veChu(); } const k = lenh(v); if (!/^Đã (rắc|cất)/.test(k)) bao(k.replace(/ Bể có.*/, ''), 3500); };
+    for (const [id, v] of [['ban', 'cho_an'], ['blau', 'lau'], ['bden', 'den'], ['bthem', 'them'], ['bdong', 'dong']]) $(id).onclick = () => { if (v === 'lau' && lau) { datLau(false); if (!laNeon()) veReu(); return veChu(); } const k = lenh(v); if (!/^Đã (rắc|cất)/.test(k)) bao(k.replace(/ Bể có.*/, '').replace('Người chơi dùng', 'Dùng'), 3500); };
+    $('bkieu').onclick = doiKieu; $('blat').onclick = () => { const k = neon.doiLat(); veChu(); bao(['Hình bình thường.', 'Lật trên dưới: dùng khi máy nằm ngửa dưới tấm mica nghiêng 45 độ. Chạm màn hình để hiện lại nút.', 'Lật trái phải: dùng khi soi qua gương hoặc lăng kính.'][k], 5000); };
     $('bnoi').onclick = () => $('noi').click();
   }
   addEventListener('DOMContentLoaded', gan); if (document.readyState !== 'loading') gan();
-  addEventListener('resize', () => { if (mo && canh.san) { kichCo(); veReu(); } }); document.addEventListener('visibilitychange', () => { if (!mo) return; if (document.hidden) luu(); else { buGio(); luu(); if (canh.san) phuReu(); } });
-  return { lenh, get mo() { return mo; }, get thu() { return { nha, dan, moi3, san: !!canh.san && $('bcho').hidden, diem, raMan }; } };
+  addEventListener('resize', () => { if (!mo) return; if (laNeon()) neon.co(); else if (canh.san) { kichCo(); veReu(); } }); document.addEventListener('visibilitychange', () => { if (!mo) return; if (document.hidden) luu(); else { buGio(); luu(); if (canh.san && !laNeon()) phuReu(); } });
+  return { lenh, get mo() { return mo; }, get thu() { return { nha, neon: neon.thu, dan, moi3, san: !!canh.san && $('bcho').hidden, diem, raMan }; } };
 })();
