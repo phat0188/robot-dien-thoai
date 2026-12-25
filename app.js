@@ -451,6 +451,12 @@ $('ktquyen').onclick = async () => {
 };
 if ('serviceWorker' in navigator) {
   const daCo = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('sw.js').catch(() => {});
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (daCo && !$('mo').hidden) location.reload(); });   // có bản mới thì tự tải lại, nếu chưa bắt đầu
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
+    const xem = () => r.update().catch(() => {});
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) xem(); });
+    setInterval(xem, 600000);
+  }).catch(() => {});
+  // Có bản mới: chưa bắt đầu thì tự tải lại, đang chạy thì hiện nút để người dùng bấm.
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!daCo) return; if (!$('mo').hidden) location.reload(); else $('banmoi').hidden = false; });
+  $('banmoi').onclick = () => location.reload();
 }

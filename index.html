@@ -99,6 +99,10 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
 .xemca #tt,.xemca #thanh{visibility:hidden}
 #nhapkhoa{width:min(440px,100%);text-align:left;display:grid;gap:6px}#nhapkhoa .hang{flex-wrap:nowrap}#nhapkhoa a{color:var(--mat)}
 #mo{overflow-y:auto}
+#phienban{font-size:14px;margin:0}
+#phienban a{color:#ffd65c}
+#banmoi{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:8;background:#ffd65c;color:#1b1500}
+#banmoi[hidden]{display:none}
 @media(max-height:430px){#mo{gap:8px;padding:10px 24px}#mo .doi{display:none}#mo h1{font-size:22px}}
 </style>
 </head>
@@ -184,10 +188,12 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
     <p id="ttkhoa">Chưa có? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ở Google AI Studio</a></p>
   </div>
   <button id="batdau" class="chinh">Đánh thức robot</button>
+  <p id="phienban">Bản 10 · <a href="moi.html">Lấy bản mới nhất</a></p>
 </div>
+<button id="banmoi" hidden>Có bản mới, bấm để cập nhật</button>
 <script src="lib/face-api.js"></script>
-<script src="tructiep.js"></script>
-<script src="app.js"></script>
-<script src="beca.js"></script>
+<script src="tructiep.js?v=10"></script>
+<script src="app.js?v=10"></script>
+<script src="beca.js?v=10"></script>
 </body>
 </html>

@@ -1,0 +1,16 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cập nhật robot</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;background:#000;color:#fff;font:20px/1.5 system-ui,sans-serif;padding:24px}a{color:#ffd65c}</style>
+<p id="t">Đang lấy bản mới…</p>
+<script>
+// Bỏ các file cũ đã lưu rồi mở lại robot. Không đụng tới khóa Gemini, khuôn mặt và đàn cá.
+(async () => {
+  try {
+    await fetch('sw.js', { cache: 'reload' }).then(r => { if (!r.ok) throw 0; });     // chưa có mạng thì giữ nguyên bản cũ
+    for (const r of await navigator.serviceWorker?.getRegistrations() ?? []) if (r.scope === new URL('./', location).href) await r.unregister();
+    for (const k of await caches.keys()) if (k.startsWith('robot-')) await caches.delete(k);
+    await Promise.all(['./', 'index.html', 'app.js', 'tructiep.js', 'micro.js', 'beca.js'].map(f => fetch(f, { cache: 'reload' }).then(r => r.arrayBuffer())));
+    location.replace('./?moi=' + Date.now());
+  } catch { document.getElementById('t').innerHTML = 'Chưa lấy được bản mới. Kiểm tra mạng rồi <a href="moi.html">thử lại</a>.'; }
+})();
+</script></html>
