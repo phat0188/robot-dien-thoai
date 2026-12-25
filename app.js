@@ -82,6 +82,7 @@ async function xuLyCau(cau, tuDong) {
   const co = (...ds) => ds.some(t => coTu(cau, t));
   if (coTu(cau, 'tạm dừng') && hocBai.khoa()) { dungHan(); return noi(hocBai.nghe(cau)); }
   if (coLenhDung(cau)) { dungHan(); return noi('Dạ, mình dừng rồi.'); }
+  { const h = tiengAnh.nghe(cau); if (h != null) return h && noi(h); }
   { const h = canhDien.nghe(cau); if (h != null) return h && noi(h); }
   { const h = matTi.nghe(cau); if (h != null) return h && noi(h); }
   { const h = hocBai.nghe(cau); if (h != null) return h && noi(h); }
@@ -204,7 +205,7 @@ function chao(v) {
   const luc = performance.now(), cu = daChao.get(v.ten);
   daChao.set(v.ten, luc);
   if (cu && luc - cu < 60000) return;     // vắng mặt quá 1 phút mới chào lại
-  if (canhDien.gapNguoi(v)) return;
+  if (tiengAnh.bat || canhDien.gapNguoi(v)) return;
   if (live.bat) return nhanLiveRang(`Camera vừa nhận ra ${v.ten}${v.chu ? ', chủ nhân của bạn' : ''}. Hãy chào một câu ngắn.`);
   if (dangNoi || dangHoi) return;
   const g = new Date().getHours(), buoi = g < 11 ? 'buổi sáng' : g < 14 ? 'buổi trưa' : g < 18 ? 'buổi chiều' : 'buổi tối';

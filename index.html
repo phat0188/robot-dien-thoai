@@ -39,6 +39,18 @@ button.do{background:var(--do);color:#2a0500;border-color:transparent;font-weigh
 #thanh,#tt{transition:opacity .4s,visibility .4s}.antb #tt,.antb:not(.xechay) #thanh{opacity:0;visibility:hidden}.antb.xechay #thanh button:not(#dung){display:none}
 .antb:not(.xechay):not(.xemca) #loi{top:calc(16px + env(safe-area-inset-top))}
 
+/* Luyện tiếng Anh: khi nói chỉ còn đôi mắt, thẻ câu ở mép dưới */
+#tagoi,#tacham{display:none}.dangta #tagoi,.dangta #tacham{display:block}.dangta #tt,.dangta #thanh button:not(#noi):not(#dung):not(#tagoi):not(#tacham){display:none}
+#tathe{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:max-content;max-width:92vw;display:grid;justify-items:center;text-align:center;line-height:1.3;background:rgba(8,18,20,.86);border-radius:16px;padding:8px 18px;z-index:1;pointer-events:none}
+#tathe b{font-size:clamp(18px,5.6vmin,30px);color:#ffe58a}#tathe s{color:#ffb0a3;font-size:clamp(14px,4vmin,20px)}#tathe span{font-size:clamp(14px,4.2vmin,21px)}
+#ta{position:fixed;inset:0;z-index:4;background:#0a1012;overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 28px calc(16px + env(safe-area-inset-left));display:grid;gap:10px;align-content:start}
+#ta header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}#ta h2{font-size:22px;margin:0}#ta h3{font-size:16px;margin:4px 0 0}#taloi{color:#ffe58a}#taloi:empty{display:none}
+.tachip{display:flex;flex-wrap:wrap;gap:8px}.tachip button{min-height:44px;padding:6px 14px}.tachip button[aria-pressed=true]{background:var(--mat);color:#04201a;border-color:transparent;font-weight:650}
+#tanho{display:grid;gap:8px}#tanho[hidden]{display:none}#tacau{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:8px}#tacau>div{display:flex;gap:6px;align-items:stretch}#tacau button:first-child{flex:1;text-align:left;display:grid;line-height:1.35}#tacau s{color:#ffb0a3;font-size:14px}#tacau small{color:var(--mo);font-size:14px}
+@media(orientation:landscape) and (max-width:1000px){#thanh{gap:6px;padding:0 8px}#thanh button{padding:6px 10px;font-size:15px}}
+
+#ta.xong header,#ta.xong #taloi{order:-2}#ta.xong #tanho{order:-1}@media(orientation:portrait){.dangta #thanh{gap:6px;padding:0 6px}.dangta #thanh button{padding:6px 9px;font-size:15px}}
+
 /* Bảng cài đặt */
 #bang{position:fixed;inset:0 0 0 auto;width:min(480px,100%);background:var(--bang);border-left:1px solid var(--vien);display:flex;flex-direction:column;z-index:5}
 #bang header{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--vien)}
@@ -154,6 +166,9 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
   <button id="dongho">Đồng hồ</button>
   <button id="thu">Thú ảo</button>
   <button id="hocb">Giờ học</button>
+  <button id="tanut">Tiếng Anh</button>
+  <button id="tagoi">Gợi ý</button>
+  <button id="tacham">Nói chậm lại</button>
   <button id="cai">Cài đặt</button>
   <button id="cdong">Cất đồ</button>
 </div>
@@ -181,6 +196,15 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
   <div id="tnut"><button id="tan">Cho ăn</button><button id="ttam">Tắm</button><button id="tchoi">Chơi bóng</button><button id="thung">Hứng quà</button><button id="tngu">Ngủ</button><button id="tdoi">Chọn thú</button><button id="tlat">Lật hình</button><button id="tnoi">Nói</button><button id="tthoat">Thoát</button></div>
   <div id="tthanh"><b id="tdiem"></b><button id="tthoi">Dừng chơi</button></div>
   <div id="tchon" hidden role="dialog" aria-label="Chọn thú nuôi"><header><h2>Chọn thú nuôi</h2><div class="hang"><button id="tdong">Quay lại</button><button id="tthoatchon">Thoát</button></div></header><div id="tds"></div><div class="hang" id="tdatten"><label for="tten">Tên con đang nuôi</label><input type="text" id="tten" maxlength="14" autocomplete="off"><button id="tluuten">Lưu tên</button></div></div>
+</div>
+
+<div id="tathe" hidden aria-live="polite"></div>
+<div id="ta" hidden role="dialog" aria-label="Luyện giao tiếp tiếng Anh">
+  <header><h2>Luyện nói tiếng Anh</h2><div class="hang"><button id="tabd" class="chinh">Bắt đầu nói</button><button id="tadong">Thoát</button></div></header>
+  <p id="taloi" aria-live="polite"></p>
+  <h3>Trình độ</h3><div id="tamuc" class="tachip"></div>
+  <h3>Tình huống</h3><div id="tacd" class="tachip"></div>
+  <div id="tanho"><h3>Câu cần nhớ</h3><div id="tacau"></div></div>
 </div>
 
 <div id="gh" hidden><div id="ghm"></div></div>
@@ -255,18 +279,19 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
     <p id="ttkhoa">Chưa có? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ở Google AI Studio</a></p>
   </div>
   <button id="batdau" class="chinh">Đánh thức robot</button>
-  <p id="phienban">Bản 24 · <a href="moi.html">Lấy bản mới nhất</a></p>
+  <p id="phienban">Bản 25 · <a href="moi.html">Lấy bản mới nhất</a></p>
 </div>
 <button id="banmoi" hidden>Có bản mới, bấm để cập nhật</button>
 <script src="lib/face-api.js"></script>
-<script src="tructiep.js?v=24"></script>
-<script src="app.js?v=24"></script>
-<script src="matti.js?v=24"></script>
-<script src="canh.js?v=24"></script>
-<script src="bien_hinh.js?v=24"></script>
-<script src="dongho.js?v=24"></script>
-<script src="hocbai.js?v=24"></script>
-<script src="thuao.js?v=24"></script>
-<script src="beca.js?v=24"></script>
+<script src="tructiep.js?v=25"></script>
+<script src="app.js?v=25"></script>
+<script src="matti.js?v=25"></script>
+<script src="canh.js?v=25"></script>
+<script src="tienganh.js?v=25"></script>
+<script src="bien_hinh.js?v=25"></script>
+<script src="dongho.js?v=25"></script>
+<script src="hocbai.js?v=25"></script>
+<script src="thuao.js?v=25"></script>
+<script src="beca.js?v=25"></script>
 </body>
 </html>

@@ -13,6 +13,8 @@ const LENH_AI = [{ functionDeclarations: [
     parameters: { type: 'OBJECT', properties: { cam_xuc: { type: 'STRING', enum: ['vui', 'cuoi', 'yeu', 'sao', 'la', 'nhay', 'nguong', 'hat', 'ngau', 'tomo', 'buon', 'khoc', 'gian', 'so', 'chong', 'buonngu', 'nghi'], description: 'vui; cuoi: cười lớn; yeu: mắt trái tim; sao: phấn khích; la: ngạc nhiên; nhay: nháy mắt; nguong: ngượng; hat: ca hát; ngau: đeo kính râm; tomo: tò mò; buon; khoc; gian: giận dỗi; so: sợ; chong: chóng mặt; buonngu; nghi: suy nghĩ' } }, required: ['cam_xuc'] } },
   { name: 'dien_canh', description: 'Diễn một cảnh vui bằng đồ vật vẽ quanh đôi mắt của bạn. Gọi khi có người sinh nhật, khi bị chọc giận, hoặc khi được rủ ngồi học, ngồi làm việc cùng.',
     parameters: { type: 'OBJECT', properties: { viec: { type: 'STRING', enum: ['sinh_nhat', 'thoi_nen', 'phun_nuoc', 'lam_viec', 'dong'], description: 'sinh_nhat: bánh kem, nến, cờ; thoi_nen: tắt nến; phun_nuoc: hai pháo nước đồ chơi; lam_viec: bàn làm việc; dong: cất đồ' }, ten: { type: 'STRING', description: 'tên người có sinh nhật' } }, required: ['viec'] } },
+  { name: 'luyen_tieng_anh', description: 'Bắt đầu chế độ luyện giao tiếp tiếng Anh hằng ngày. Chỉ gọi khi người dùng muốn luyện nói, không gọi khi chỉ hỏi nghĩa một từ.',
+    parameters: { type: 'OBJECT', properties: { chu_de: { type: 'STRING', enum: ['chao', 'nha', 'truong', 'an', 'mua', 'duong', 'ngay', 'thich', 'troi', 'kham', 'dt', 'tudo'], description: 'chao: làm quen; nha: gia đình; truong: trường học; an: gọi món; mua: mua sắm; duong: hỏi đường; ngay: một ngày của tôi; thich: sở thích; troi: thời tiết; kham: đi khám bệnh; dt: gọi điện thoại; tudo: nói tự do' }, muc: { type: 'STRING', enum: ['de', 'vua', 'kho'] } } } },
   { name: 'thoi_tiet', description: 'Xem giờ, ngày dương, ngày âm và thời tiết thật (hiện tại, vài giờ tới, 5 ngày). Luôn gọi công cụ này khi được hỏi về thời tiết, mưa nắng, nhiệt độ hoặc ngày âm lịch, và chỉ trả lời theo kết quả.',
     parameters: { type: 'OBJECT', properties: { viec: { type: 'STRING', enum: ['xem', 'mo', 'dong'], description: 'xem: chỉ lấy thông tin; mo: hiện đồng hồ thời tiết lên màn hình; dong: đóng màn hình đồng hồ' } }, required: ['viec'] } },
   { name: 'hoc_bai', description: 'Giờ học của các bé: hẹn giờ học, đếm ngược giờ học và nghỉ, lịch tự nhắc. Gọi khi người dùng muốn học bài, hẹn giờ, đặt hoặc xóa lịch nhắc học, hỏi còn bao lâu. Gọi viec hoi để biết tình trạng thật, chỉ nói theo kết quả.',
@@ -41,6 +43,7 @@ async function batLive() {
     moKenh();
   } catch (e) { tatLive(); lyDoQuyen('microphone', e).then(c => bao(c, 15000)); }
 }
+function noiLaiLive() { ngatTieng(); const cu = live.ws; live.ws = null; try { cu?.close(); } catch {} live.phien = null; live.lan = 0; live.phuDe = live.cauNghe = ''; if (live.mic) moKenh(); }      // đổi lời dặn thì phải mở phiên mới
 function moKenh() {
   const ws = live.ws = new WebSocket(`${MAY_CHU_LIVE}?key=${encodeURIComponent(cd.khoa.trim())}`);
   ws.binaryType = 'arraybuffer'; live.san = false;
@@ -48,9 +51,9 @@ function moKenh() {
   ws.onopen = () => ws.send(JSON.stringify({ setup: {
     model: 'models/' + cd.mohinhlive.trim(),
     generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: cd.giong } } } },
-    systemInstruction: { parts: [{ text: loiDan() + ' Khi được bảo đi theo, dừng, tới, lùi hoặc quay thì gọi đúng công cụ, đừng chỉ nói. Tin bắt đầu bằng [Robot] là thông tin từ camera, không phải lời người dùng. Khi người dùng nhắc tới cá, bể cá, con này, con kia, hoặc hỏi bạn thấy gì trên màn hình, hãy gọi be_ca với viec là hoi trước rồi trả lời theo đúng kết quả; bạn nhìn thấy được bể, đừng nói là không thấy, và đừng bịa thêm con vật không có trong kết quả.' + (dongHo.mo ? ' Đồng hồ thời tiết đang mở trên màn hình. ' + dongHo.ke() : '') + ' Giờ học: ' + hocBai.ke() + (thuAo.mo ? ' Thú ảo đang mở trên màn hình, bạn nhìn thấy bé. ' + thuAo.ke() : '') + (beCa.mo ? ' Bể cá đang mở trên màn hình. ' + beCa.thayGi() : '') }] },
-    tools: LENH_AI,
-    realtimeInputConfig: { automaticActivityDetection: { silenceDurationMs: cd.imlang } },
+    systemInstruction: { parts: [{ text: tiengAnh.bat ? tiengAnh.loiDan() : loiDan() + ' Khi được bảo đi theo, dừng, tới, lùi hoặc quay thì gọi đúng công cụ, đừng chỉ nói. Tin bắt đầu bằng [Robot] là thông tin từ camera, không phải lời người dùng. Khi người dùng nhắc tới cá, bể cá, con này, con kia, hoặc hỏi bạn thấy gì trên màn hình, hãy gọi be_ca với viec là hoi trước rồi trả lời theo đúng kết quả; bạn nhìn thấy được bể, đừng nói là không thấy, và đừng bịa thêm con vật không có trong kết quả.' + (dongHo.mo ? ' Đồng hồ thời tiết đang mở trên màn hình. ' + dongHo.ke() : '') + ' Giờ học: ' + hocBai.ke() + (thuAo.mo ? ' Thú ảo đang mở trên màn hình, bạn nhìn thấy bé. ' + thuAo.ke() : '') + (beCa.mo ? ' Bể cá đang mở trên màn hình. ' + beCa.thayGi() : '') }] },
+    tools: tiengAnh.bat ? tiengAnh.LENH : LENH_AI,
+    realtimeInputConfig: { automaticActivityDetection: { silenceDurationMs: tiengAnh.bat ? Math.max(1000, cd.imlang) : cd.imlang } },
     inputAudioTranscription: {}, outputAudioTranscription: {},
     sessionResumption: live.phien ? { handle: live.phien } : {},
     contextWindowCompression: { slidingWindow: {} } } }));
@@ -67,7 +70,7 @@ function moKenh() {
   };
 }
 function nhanLive(m) {
-  if (m.setupComplete) { if (!live.lanDau) { live.lanDau = true; thanhDen = performance.now() + 2500; } live.san = true; live.moLuc = live.hoatDong = performance.now(); bieuCam('nghe'); bao('Mình nghe đây! Chạm màn hình khi cần hiện nút.', 3000); return; }
+  if (m.setupComplete) { if (!live.lanDau) { live.lanDau = true; thanhDen = performance.now() + 2500; } live.san = true; live.moLuc = live.hoatDong = performance.now(); bieuCam('nghe'); bao('Mình nghe đây! Chạm màn hình khi cần hiện nút.', 3000); tiengAnh.sanSang(); return; }
   if (m.sessionResumptionUpdate?.resumable) live.phien = m.sessionResumptionUpdate.newHandle;
   if (m.goAway) { const cu = live.ws; live.ws = null; cu.close(); moKenh(); return; }     // máy chủ sắp đóng: nối lại, giữ cuộc trò chuyện
   if (m.toolCall) lamLenh(m.toolCall.functionCalls || []);
@@ -116,6 +119,7 @@ async function lamLenh(ds) {
     else if (f.name === 'thu_ao') kq = thuAo.lenh(f.args?.viec, f.args?.ten);
     else if (f.name === 'be_ca') kq = beCa.lenh(f.args?.viec, f.args?.ten, f.args?.ten_moi);
     else if (f.name === 'dien_canh') kq = canhDien.lenh(f.args?.viec, f.args?.ten);
+    else if (['luyen_tieng_anh', 'the_cau', 'ket_thuc_luyen'].includes(f.name)) kq = tiengAnh.lenh(f.name, f.args || {});
     else if (f.name === 'doi_cam_xuc') matTi.dat(f.args?.cam_xuc in matTi.thu.B ? f.args.cam_xuc : 'vui', 5000);
     else kq = 'Không có lệnh này.';
     return { id: f.id, name: f.name, response: { result: kq } };
@@ -128,7 +132,7 @@ function tatLive(chu = '') {
   live.bat = live.san = false; ngatTieng();
   const ws = live.ws; live.ws = null; try { ws?.close(); } catch {}
   live.mic?.getTracks().forEach(t => t.stop()); live.mic = null; live.vao?.close().catch(() => {}); live.vao = null;
-  bieuCam('thuong'); bao(chu, 6000); veNutNoi();
+  bieuCam('thuong'); bao(chu, 6000); veNutNoi(); tiengAnh.het();
 }
 // Đang trò chuyện thì ẩn thanh nút, chỉ để lại đôi mắt. Xe đang chạy thì vẫn giữ nút Dừng.
 let thanhDen = 0;

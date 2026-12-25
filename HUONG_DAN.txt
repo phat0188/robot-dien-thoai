@@ -26,12 +26,16 @@ KHI KHÔNG CÓ MẠNG
 Nghe giọng nói và trò chuyện AI thường cần mạng.
 
 SỬA FILE VỀ SAU
-Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v24" thành "robot-v25" (và mọi số 24 đó trong index.html: "Bản 24", "?v=24") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
+Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v25" thành "robot-v26" (và mọi số 25 đó trong index.html: "Bản 25", "?v=25") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
 
 BIỂU CẢM
 Tí có 18 nét mặt. Cài đặt > Biểu cảm: chạm một hình để xem, hoặc bấm "Diễn hết các biểu cảm". Nói: "làm mặt giận", "cười lên", "nháy mắt". Vuốt lên mặt thì Tí ngượng rồi thích, giữ ngón tay thì cười vì nhột, lắc máy thì chóng mặt. Chạm nhanh một cái vẫn là nói chuyện.
 
 Khi đang trò chuyện, thanh nút tự ẩn. Chạm mặt một cái để hiện nút 5 giây, bấm "Kết thúc" để ngừng. Xe đang chạy thì nút Dừng luôn hiện.
+
+LUYỆN NÓI TIẾNG ANH
+Bấm "Tiếng Anh" hoặc nói "luyện nói tiếng Anh". Chọn trình độ, tình huống rồi bấm "Bắt đầu nói". Tí nói trước, sửa mỗi lần một lỗi và hiện câu đúng kèm nghĩa ở mép dưới. Bí thì nói tiếng Việt, hoặc chạm mặt rồi bấm "Gợi ý", "Nói chậm lại". Bấm "Kết thúc" để xem số phút và các câu cần nhớ, chạm vào câu để nghe lại.
+Cần mạng và khóa Gemini. Google chỉ cho người từ 18 tuổi dùng khóa này, nên người lớn cần đứng ra dùng.
 
 CẢNH VUI
 Cáu giận: chạm liên tiếp vào mặt để chọc Tí. Chọc 5 cái thì hai khẩu pháo nước thò ra, chạm chỗ nào Tí phun chỗ đó. Vuốt mặt để dỗ, hoặc để yên vài giây.
