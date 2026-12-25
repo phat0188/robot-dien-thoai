@@ -16,12 +16,16 @@ THỬ LẦN ĐẦU
    Im lặng 2 phút robot tự ngắt. Số giây chờ trả lời hiện trong Cài đặt > AI.
 6. Cài đặt > Robot: xem lệnh "x,trái,phải,xoay,gật" thay đổi khi bấm nút lái, dù chưa có mạch.
 
+NUÔI CÁ ẢO
+Bấm "Bể cá" hoặc nói "nuôi cá". Chạm mặt nước để rắc mồi, giữ ngón tay để gọi cá lại, gõ vào kính cá sẽ giật mình, chạm vào cá để xem tên.
+Cá đói dần cả khi tắt máy (khoảng 36 giờ), nước đục dần (khoảng 4 ngày). Cá không chết, chỉ ủ rũ tới khi được chăm.
+
 KHI KHÔNG CÓ MẠNG
 Đã mở một lần thì trang vẫn chạy được khi mất mạng: mắt, nhận diện, đi theo, Bluetooth.
 Nghe giọng nói và trò chuyện AI thường cần mạng.
 
 SỬA FILE VỀ SAU
-Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v6" thành "robot-v7" để điện thoại nhận bản mới.
+Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v7" thành "robot-v8" để điện thoại nhận bản mới.
 
 LỆNH GỬI XUỐNG YOLO UNO (dùng khi viết chương trình mạch)
 x,<bánh trái -99..99>,<bánh phải -99..99>,<servo xoay 20..160>,<servo gật 80..115>

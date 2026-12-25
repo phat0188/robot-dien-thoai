@@ -91,6 +91,10 @@ async function xuLyCau(cau, tuDong) {
   if (co('quay phải', 'rẽ phải', 'sang phải')) return chayNgan('phai', 600, 'Mình quay phải.');
   if (co('đi tới', 'tiến lên', 'đi thẳng', 'tiến tới', 'chạy tới')) return chayNgan('tien', 900, 'Mình đi tới đây.');
   if (co('lùi lại', 'lùi lùi', 'đi lùi', 'lùi')) return chayNgan('lui', 800, 'Mình lùi lại nhé.');
+  if (co('cho cá ăn', 'cá ăn')) return noi(beCa.lenh('cho_an').startsWith('Đã') ? 'Mình rắc mồi rồi, xem cá ăn kìa!' : 'Cá còn no lắm.');
+  if (co('lau bể', 'lau kính', 'lau hồ')) return noi(beCa.lenh('lau').startsWith('Đã') ? 'Bạn dùng ngón tay chà lên kính nhé.' : 'Kính còn sạch mà.');
+  if (co('tắt bể cá', 'cất bể cá', 'thoát bể cá', 'đóng bể cá')) { beCa.lenh('dong'); return noi('Mình cất bể cá rồi.'); }
+  if (co('nuôi cá', 'bể cá', 'hồ cá', 'xem cá')) { beCa.lenh('mo'); return noi('Bể cá của mình đây!'); }
   if (co('tôi là ai', 'mình là ai', 'em là ai', 'thầy là ai', 'cô là ai')) {
     const m = mucTieu; return noi(m?.ten ? `Đây là ${m.ten}, mình nhớ mà!` : 'Mình chưa quen bạn. Bạn vào cài đặt để mình ghi nhớ nhé.');
   }
@@ -223,7 +227,7 @@ async function vongNhin() {
   for (;;) {
     try { await nhin(); } catch (e) { console.error(e); $('ttmat').textContent = 'Lỗi nhận diện: ' + e.message; mucTieu = null; await nghiMs(1000); }
     if (!$('bang').hidden) veXem();
-    await nghiMs(document.hidden ? 500 : 30);
+    await nghiMs(document.hidden ? 500 : beCa.mo ? 200 : 30);      // đang xem cá thì nhìn thưa hơn cho máy đỡ nóng
   }
 }
 function veXem() {
@@ -445,4 +449,8 @@ $('ktquyen').onclick = async () => {
     try { (await navigator.mediaDevices.getUserMedia(xin)).getTracks().forEach(x => x.stop()); kq.push(t + ': dùng được'); } catch (e) { kq.push(`${t}: ${await lyDoQuyen(ten, e)}`); }
   $('ttai').textContent = kq.join('\n');
 };
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  const daCo = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (daCo && !$('mo').hidden) location.reload(); });   // có bản mới thì tự tải lại, nếu chưa bắt đầu
+}

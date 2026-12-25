@@ -10,7 +10,9 @@ const LENH_AI = [{ functionDeclarations: [
   { name: 'di_chuyen', description: 'Di chuyển một đoạn ngắn theo yêu cầu.',
     parameters: { type: 'OBJECT', properties: { huong: { type: 'STRING', enum: ['tien', 'lui', 'trai', 'phai'], description: 'tien: đi tới, lui: đi lùi, trai: quay trái, phai: quay phải' } }, required: ['huong'] } },
   { name: 'doi_cam_xuc', description: 'Đổi nét mặt cho hợp với câu chuyện.',
-    parameters: { type: 'OBJECT', properties: { cam_xuc: { type: 'STRING', enum: ['vui', 'la'], description: 'vui: vui vẻ, la: ngạc nhiên' } }, required: ['cam_xuc'] } }] }];
+    parameters: { type: 'OBJECT', properties: { cam_xuc: { type: 'STRING', enum: ['vui', 'la'], description: 'vui: vui vẻ, la: ngạc nhiên' } }, required: ['cam_xuc'] } },
+  { name: 'be_ca', description: 'Bể cá ảo trên màn hình của bạn, bạn và người chơi cùng nuôi. Gọi khi nói về cá, nuôi cá, bể cá. Kết quả trả về tình trạng thật của bể, hãy kể theo đúng kết quả đó.',
+    parameters: { type: 'OBJECT', properties: { viec: { type: 'STRING', enum: ['mo', 'dong', 'cho_an', 'lau', 'den', 'them', 'dat_ten', 'hoi'], description: 'mo: mở bể; dong: cất bể; cho_an: rắc mồi; lau: lau kính; den: bật hoặc tắt đèn; them: thả thêm cá; dat_ten: đổi tên cá; hoi: hỏi tình trạng' }, ten: { type: 'STRING', description: 'tên cá hiện tại, khi đổi tên' }, ten_moi: { type: 'STRING', description: 'tên mới, khi đổi tên' } }, required: ['viec'] } }] }];
 
 const dungLive = () => cd.nhanh && !!cd.khoa.trim();
 const dangPhat = () => live.nguon.size > 0;
@@ -101,6 +103,7 @@ function lamLenh(ds) {
     if (f.name === 'dung_lai') dungHan();
     else if (f.name === 'di_theo_chu') { if (nguoi.some(n => n.chu)) { cheDoTheo = true; tay = null; veNut(); } else kq = 'Chưa làm được: chưa ghi nhớ khuôn mặt chủ nhân.'; }
     else if (f.name === 'di_chuyen' && ['tien', 'lui', 'trai', 'phai'].includes(f.args?.huong)) chayNgan(f.args.huong, 800, '');
+    else if (f.name === 'be_ca') kq = beCa.lenh(f.args?.viec, f.args?.ten, f.args?.ten_moi);
     else if (f.name === 'doi_cam_xuc') bieuCam(f.args?.cam_xuc === 'la' ? 'la' : 'vui', 1500);
     else kq = 'Không có lệnh này.';
     return { id: f.id, name: f.name, response: { result: kq } };
@@ -114,6 +117,6 @@ function tatLive(chu = '') {
   live.mic?.getTracks().forEach(t => t.stop()); live.mic = null; live.vao?.close().catch(() => {}); live.vao = null;
   bieuCam('thuong'); bao(chu, 6000); veNutNoi();
 }
-function veNutNoi() { $('noi').textContent = live.bat ? 'Kết thúc' : dungLive() ? 'Trò chuyện' : 'Nói'; $('noi').setAttribute('aria-pressed', live.bat); }
+function veNutNoi() { $('bnoi').textContent = live.bat ? 'Kết thúc' : 'Nói'; $('noi').textContent = live.bat ? 'Kết thúc' : dungLive() ? 'Trò chuyện' : 'Nói'; $('noi').setAttribute('aria-pressed', live.bat); }
 // Im lặng 2 phút thì tự ngắt để khỏi tốn lượt dùng và không thu tiếng mãi
 setInterval(() => { if (live.san && !dangPhat() && performance.now() - live.hoatDong > 120000) tatLive('Mình nghỉ một chút. Chạm vào mặt mình để nói tiếp.'); }, 5000);

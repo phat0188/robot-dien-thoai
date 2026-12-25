@@ -83,6 +83,15 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
 #tt{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));max-width:32vw}
 #mat{padding-bottom:0;padding-top:4vmin;gap:28vmin}
 .con{width:22vmin;height:36vmin}
+#thanh{flex-wrap:wrap}
+#be{position:fixed;inset:0;z-index:2;background:#063e63}
+#bc{width:100%;height:100%;display:block;touch-action:none}
+#bnut{position:absolute;left:0;right:0;top:calc(8px + env(safe-area-inset-top));display:flex;justify-content:center;gap:8px;padding:0 10px;flex-wrap:wrap}
+#bnut button{min-height:42px;padding:6px 14px;background:#041a26;border-color:#2b5568}
+#bnut button[aria-pressed=true]{background:#ffd65c;color:#2b2000;border-color:transparent}
+#btt{position:absolute;left:calc(14px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));font-size:14px;color:#fff;background:rgba(4,20,28,.72);padding:4px 10px;border-radius:10px;pointer-events:none}
+.xemca #loi{z-index:3;text-shadow:0 1px 6px #000,0 0 2px #000}
+.xemca #tt,.xemca #thanh{visibility:hidden}
 #nhapkhoa{width:min(440px,100%);text-align:left;display:grid;gap:6px}#nhapkhoa .hang{flex-wrap:nowrap}#nhapkhoa a{color:var(--mat)}
 #mo{overflow-y:auto}
 @media(max-height:430px){#mo{gap:8px;padding:10px 24px}#mo .doi{display:none}#mo h1{font-size:22px}}
@@ -98,7 +107,14 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
   <button id="noi">Nói</button>
   <button id="theo" aria-pressed="false">Đi theo</button>
   <button id="dung">Dừng</button>
+  <button id="ca">Bể cá</button>
   <button id="cai">Cài đặt</button>
+</div>
+
+<div id="be" hidden>
+  <canvas id="bc" aria-label="Bể cá. Chạm mặt nước để rắc mồi, giữ ngón tay để gọi cá"></canvas>
+  <div id="bnut"><button id="ban">Cho ăn</button><button id="blau" aria-pressed="false">Lau kính</button><button id="bden" aria-pressed="true">Đèn</button><button id="bthem">Thêm cá</button><button id="bnoi">Nói</button><button id="bdong">Thoát</button></div>
+  <div id="btt"></div>
 </div>
 
 <aside id="bang" hidden aria-label="Cài đặt">
@@ -164,5 +180,6 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
 <script src="lib/face-api.js"></script>
 <script src="tructiep.js"></script>
 <script src="app.js"></script>
+<script src="beca.js"></script>
 </body>
 </html>
