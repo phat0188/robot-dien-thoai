@@ -8,7 +8,7 @@ const nghiMs = ms => new Promise(r => setTimeout(r, ms));
 // ---------- 1. Cài đặt (lưu trong điện thoại) ----------
 const MAC_DINH = { tenrobot: 'Tí', khoa: '', mohinh: 'gemini-flash-latest',
   vaitro: 'Bạn đồng hành vui vẻ của học sinh THCS, thích khoa học', tunghe: false,
-  nhanh: true, mohinhlive: 'gemini-3.8-live', giong: 'Leda', ngatloi: true, imlang: 500,
+  nhanh: true, tubieucam: true, mohinhlive: 'gemini-3.8-live', giong: 'Leda', ngatloi: true, imlang: 500,
   nguong: 0.5, cach: 0.9, tocdo: 60, tocmin: 38, quay: 60, daoxoay: false, daogat: false, mau: '#4fe3c1' };
 const doc = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const ghi = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { bao('Điện thoại không cho lưu cài đặt.'); } };
@@ -18,15 +18,10 @@ const luuCd = () => ghi('robot.caidat', cd);
 
 // ---------- 2. Khuôn mặt robot ----------
 let camXuc = 'thuong', hetCx = 0, liec = { x: 0, y: 0 };
-function bieuCam(ten, ms = 0) { camXuc = ten; $('mat').dataset.cx = ten; hetCx = ms ? performance.now() + ms : 0; }
+function bieuCam(ten, ms = 0) {
+  if (matTi.co(ten)) { if (camXuc === 'ngu') camXuc = 'thuong'; return matTi.dat(ten, ms || undefined); }      // cảm xúc phủ lên trạng thái đang nghe, đang nói
+  camXuc = ten; $('mat').dataset.cx = ten; hetCx = ms ? performance.now() + ms : 0; }
 function bao(chu, ms = 4500) { $('loi').textContent = chu; clearTimeout(bao.t); if (ms) bao.t = setTimeout(() => $('loi').textContent = '', ms); }
-function veLiec() {
-  document.querySelectorAll('.con').forEach(c => c.style.transform = `translate(${liec.x * 13}vmin,${liec.y * 9}vmin)`);
-}
-(function chop() {
-  if (camXuc !== 'ngu') { $('mat').classList.add('nham'); setTimeout(() => $('mat').classList.remove('nham'), 120); }
-  setTimeout(chop, 2200 + Math.random() * 3800);
-})();
 
 // ---------- 3. Giọng nói ----------
 const NhanGiong = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -87,6 +82,7 @@ async function xuLyCau(cau, tuDong) {
   const co = (...ds) => ds.some(t => coTu(cau, t));
   if (coTu(cau, 'tạm dừng') && hocBai.khoa()) { dungHan(); return noi(hocBai.nghe(cau)); }
   if (coLenhDung(cau)) { dungHan(); return noi('Dạ, mình dừng rồi.'); }
+  { const h = matTi.nghe(cau); if (h != null) return h && noi(h); }
   { const h = hocBai.nghe(cau); if (h != null) return h && noi(h); }
   if (co('theo tôi', 'theo mình', 'theo thầy', 'theo cô', 'theo em', 'theo tớ', 'đi theo')) return batTheo();
   if (co('quay trái', 'rẽ trái', 'sang trái')) return chayNgan('trai', 600, 'Mình quay trái.');
@@ -302,7 +298,7 @@ function dieuKhien() {
     } else if (cheDoTheo) { matLuc = matLuc || luc; if (luc - matLuc > 1500 && !dangNoi) bao(`Mình đang tìm ${nguoi.find(n => n.chu)?.ten || 'chủ nhân'}…`, 1000); }
   }
   if (document.hidden) t = p = 0;
-  lenh.t = Math.round(t); lenh.p = Math.round(p); veLiec(); gui();
+  lenh.t = Math.round(t); lenh.p = Math.round(p); gui();
 }
 const goiLenh = () => `x,${lenh.t},${lenh.p},${Math.round(lenh.xoay)},${Math.round(lenh.gat)}`;
 
@@ -347,7 +343,7 @@ function loiDan() {
     'Luôn nghe và nói bằng tiếng Việt, kể cả khi nghe không rõ thì cũng hỏi lại bằng tiếng Việt. Trả lời tối đa 3 câu ngắn, dễ đọc thành tiếng, không dùng ký hiệu, danh sách hay biểu tượng. Không chắc thì nói là không chắc. Lời lẽ phù hợp với học sinh.';
 }
 async function goiGemini(cau) {
-  const he = loiDan() + (dongHo.mo ? ' Màn hình của bạn đang hiện đồng hồ thời tiết. ' + dongHo.ke() : '') + ' Giờ học: ' + hocBai.ke() + (thuAo.mo ? ' Màn hình của bạn đang hiện thú ảo và bạn nhìn thấy bé. ' + thuAo.ke() : '') + (beCa.mo ? ' Màn hình của bạn đang hiện bể cá và bạn nhìn thấy hết. ' + beCa.lenh('hoi') : '');
+  const he = loiDan() + (dongHo.mo ? ' Màn hình của bạn đang hiện đồng hồ thời tiết. ' + dongHo.ke() : '') + ' Giờ học: ' + hocBai.ke() + (thuAo.mo ? ' Màn hình của bạn đang hiện thú ảo và bạn nhìn thấy bé. ' + thuAo.ke() : '') + (beCa.mo ? ' Màn hình của bạn đang hiện bể cá và bạn nhìn thấy hết. ' + beCa.lenh('hoi') : '') + matTi.DAN;
   const huy = new AbortController(), t = setTimeout(() => huy.abort(), 20000);
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cd.mohinh.trim())}:generateContent`, {
@@ -358,7 +354,7 @@ async function goiGemini(cau) {
     const chu = (j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').replace(/[*_#`]/g, '').trim();
     if (!chu) throw new Error('AI không trả lời câu này.');
     nho = [...nho, { role: 'user', parts: [{ text: cau }] }, { role: 'model', parts: [{ text: chu }] }].slice(-12);
-    return chu;
+    return matTi.tach(chu);
   } catch (e) { throw e.name === 'AbortError' ? new Error('AI trả lời quá lâu.') : e instanceof TypeError ? new Error('Không có mạng nên mình chưa hỏi AI được.') : e; }
   finally { clearTimeout(t); }
 }

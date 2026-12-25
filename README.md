@@ -29,6 +29,7 @@ Hướng dẫn chi tiết nằm trong [HUONG_DAN.txt](HUONG_DAN.txt).
 | `app.js` | Khuôn mặt, nhận diện, di chuyển, Bluetooth |
 | `tructiep.js`, `micro.js` | Trò chuyện trực tiếp với Gemini Live |
 | `dongho.js`, `troi/` | Đồng hồ thời tiết, số liệu [Open-Meteo](https://open-meteo.com) (CC BY 4.0) |
+| `matti.js` | Mặt Tí: 18 biểu cảm, vuốt, giữ, lắc |
 | `hocbai.js` | Giờ học: lịch nhắc, đếm ngược học và nghỉ, số phút đã học |
 | `thuao.js` | Thú ảo nét neon: 8 con, nở trứng, chăm sóc, trò hứng quà |
 | `beca.js`, `bien_hinh.js` | Bể cá đại dương nét neon: nuôi cá, tàu thuyền, câu cá |

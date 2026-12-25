@@ -9,8 +9,8 @@ const LENH_AI = [{ functionDeclarations: [
   { name: 'dung_lai', description: 'Dừng mọi chuyển động ngay.' },
   { name: 'di_chuyen', description: 'Di chuyển một đoạn ngắn theo yêu cầu.',
     parameters: { type: 'OBJECT', properties: { huong: { type: 'STRING', enum: ['tien', 'lui', 'trai', 'phai'], description: 'tien: đi tới, lui: đi lùi, trai: quay trái, phai: quay phải' } }, required: ['huong'] } },
-  { name: 'doi_cam_xuc', description: 'Đổi nét mặt cho hợp với câu chuyện.',
-    parameters: { type: 'OBJECT', properties: { cam_xuc: { type: 'STRING', enum: ['vui', 'la'], description: 'vui: vui vẻ, la: ngạc nhiên' } }, required: ['cam_xuc'] } },
+  { name: 'doi_cam_xuc', description: 'Đổi nét mặt trên màn hình cho hợp với câu chuyện. Dùng khi cảm xúc thay đổi rõ, hoặc khi được bảo làm mặt nào đó.',
+    parameters: { type: 'OBJECT', properties: { cam_xuc: { type: 'STRING', enum: ['vui', 'cuoi', 'yeu', 'sao', 'la', 'nhay', 'nguong', 'hat', 'ngau', 'tomo', 'buon', 'khoc', 'gian', 'so', 'chong', 'buonngu', 'nghi'], description: 'vui; cuoi: cười lớn; yeu: mắt trái tim; sao: phấn khích; la: ngạc nhiên; nhay: nháy mắt; nguong: ngượng; hat: ca hát; ngau: đeo kính râm; tomo: tò mò; buon; khoc; gian: giận dỗi; so: sợ; chong: chóng mặt; buonngu; nghi: suy nghĩ' } }, required: ['cam_xuc'] } },
   { name: 'thoi_tiet', description: 'Xem giờ, ngày dương, ngày âm và thời tiết thật (hiện tại, vài giờ tới, 5 ngày). Luôn gọi công cụ này khi được hỏi về thời tiết, mưa nắng, nhiệt độ hoặc ngày âm lịch, và chỉ trả lời theo kết quả.',
     parameters: { type: 'OBJECT', properties: { viec: { type: 'STRING', enum: ['xem', 'mo', 'dong'], description: 'xem: chỉ lấy thông tin; mo: hiện đồng hồ thời tiết lên màn hình; dong: đóng màn hình đồng hồ' } }, required: ['viec'] } },
   { name: 'hoc_bai', description: 'Giờ học của các bé: hẹn giờ học, đếm ngược giờ học và nghỉ, lịch tự nhắc. Gọi khi người dùng muốn học bài, hẹn giờ, đặt hoặc xóa lịch nhắc học, hỏi còn bao lâu. Gọi viec hoi để biết tình trạng thật, chỉ nói theo kết quả.',
@@ -113,7 +113,7 @@ async function lamLenh(ds) {
     else if (f.name === 'hoc_bai') kq = hocBai.lenh(f.args?.viec, f.args || {});
     else if (f.name === 'thu_ao') kq = thuAo.lenh(f.args?.viec, f.args?.ten);
     else if (f.name === 'be_ca') kq = beCa.lenh(f.args?.viec, f.args?.ten, f.args?.ten_moi);
-    else if (f.name === 'doi_cam_xuc') bieuCam(f.args?.cam_xuc === 'la' ? 'la' : 'vui', 1500);
+    else if (f.name === 'doi_cam_xuc') matTi.dat(f.args?.cam_xuc in matTi.thu.B ? f.args.cam_xuc : 'vui', 5000);
     else kq = 'Không có lệnh này.';
     return { id: f.id, name: f.name, response: { result: kq } };
   }));

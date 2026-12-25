@@ -22,20 +22,8 @@ button.do{background:var(--do);color:#2a0500;border-color:transparent;font-weigh
 
 /* Khuôn mặt */
 #mat{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:15vmin;touch-action:manipulation;padding-bottom:8vmin}
-.con{position:relative;width:25vmin;height:44vmin;transition:transform .12s ease-out}
-.con i{position:absolute;inset:0;border-radius:13vmin;background:var(--mat);box-shadow:0 0 9vmin color-mix(in srgb,var(--mat) 40%,transparent);transition:height .22s,top .22s,border-radius .22s,clip-path .22s,transform .09s;transform-origin:50% 55%}
-.con i::after{content:"";position:absolute;width:6vmin;height:6vmin;border-radius:50%;background:#fff;opacity:.75;left:4vmin;top:5vmin}
-.nham .con i{transform:scaleY(.06)}
-[data-cx=vui] .con i{top:18%;height:56%;border-radius:13vmin 13vmin 0 0;background:transparent;border:7vmin solid var(--mat);border-bottom:0;box-shadow:none}
-[data-cx=vui] .con i::after,[data-cx=ngu] .con i::after,[data-cx=nghi] .con:first-child i::after{opacity:0}
-[data-cx=nghe] .con i{animation:nghe 1.1s ease-in-out infinite alternate}
-@keyframes nghe{to{box-shadow:0 0 18vmin var(--mat)}}
-[data-cx=nghi] .con:first-child i{top:34%;height:34%}
-[data-cx=nghi] .con:last-child i{top:8%;height:84%}
-[data-cx=la] .con i{top:22%;height:56%}
-[data-cx=ngu] .con i{top:52%;height:7%;opacity:.55}
-[data-cx=noi] .con i{animation:noi .34s ease-in-out infinite alternate}
-@keyframes noi{to{transform:scaleY(.86)}}
+#matcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#bcds{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px}#bcds button{padding:4px 4px 8px;background:#000;display:grid;justify-items:center;font-size:14px;line-height:1.2}#bcds canvas{width:100%;max-width:132px}
 
 #loi{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));max-width:min(86vw,760px);text-align:center;font-size:clamp(17px,4.4vmin,26px);line-height:1.35;pointer-events:none}
 #tt{position:fixed;left:calc(14px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));font-size:14px;color:var(--mo);pointer-events:none}
@@ -49,7 +37,7 @@ button.do{background:var(--do);color:#2a0500;border-color:transparent;font-weigh
 #bang{position:fixed;inset:0 0 0 auto;width:min(480px,100%);background:var(--bang);border-left:1px solid var(--vien);display:flex;flex-direction:column;z-index:5}
 #bang header{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--vien)}
 #tab{display:flex;overflow-x:auto;gap:4px;flex:1}
-#tab button{border:0;background:none;color:var(--mo);padding:8px 10px;white-space:nowrap}
+#tab button{flex:none;border:0;background:none;color:var(--mo);padding:8px 10px;white-space:nowrap}
 #tab button[aria-selected=true]{color:var(--chu);box-shadow:inset 0 -3px var(--mat);border-radius:0}
 #trang{overflow-y:auto;padding:16px 16px 32px;flex:1;user-select:text;-webkit-user-select:text}
 section{display:grid;gap:14px}
@@ -82,7 +70,6 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
 #loi{left:0;right:0;transform:none;margin:0 auto;bottom:auto;top:calc(64px + env(safe-area-inset-top));font-size:clamp(15px,3.8vmin,22px);max-height:2.8em;overflow:hidden}
 #tt{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));max-width:32vw}
 #mat{padding-bottom:0;padding-top:4vmin;gap:28vmin}
-.con{width:22vmin;height:36vmin}
 #thanh{flex-wrap:wrap}
 #be{position:fixed;inset:0;z-index:2;background:#000}
 #bn{width:100%;height:100%;display:block;touch-action:none}
@@ -150,7 +137,7 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
 <body>
 <video id="cam" playsinline muted autoplay></video>
 
-<div id="mat" data-cx="thuong" role="button" tabindex="0" aria-label="Chạm vào mặt robot để nói chuyện"><div class="con"><i></i></div><div class="con"><i></i></div></div>
+<div id="mat" data-cx="thuong" role="button" tabindex="0" aria-label="Chạm vào mặt robot để nói chuyện, vuốt để vỗ về"><canvas id="matcv"></canvas></div>
 <div id="tt" aria-live="polite"></div>
 <div id="loi" aria-live="polite"></div>
 <div id="thanh">
@@ -230,6 +217,13 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
       <label>Tên mô hình hỏi đáp thường<input type="text" id="c-mohinh" autocomplete="off"></label>
       <p>Khóa chỉ lưu trong điện thoại này. Đừng ghi khóa vào file rồi đưa lên GitHub. Không có khóa, robot vẫn hiểu các lệnh di chuyển và vài câu cơ bản.</p>
     </section>
+    <section data-t="Biểu cảm" hidden>
+      <p>Chạm một hình để Tí làm mặt đó.</p>
+      <button id="bcdien">Diễn hết các biểu cảm</button>
+      <div id="bcds"></div>
+      <label class="ngang"><input type="checkbox" id="c-tubieucam">Tự đổi biểu cảm khi rảnh</label>
+      <p>Vuốt lên mặt: Tí ngượng, vuốt lâu hơn thì thích. Giữ ngón tay: Tí cười vì nhột. Lắc máy: Tí chóng mặt.</p>
+    </section>
     <section data-t="Tinh chỉnh" hidden>
       <div id="chinh" style="display:grid;gap:14px"></div>
       <label class="ngang"><input type="checkbox" id="c-daoxoay">Đảo chiều servo xoay</label>
@@ -250,16 +244,17 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
     <p id="ttkhoa">Chưa có? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ở Google AI Studio</a></p>
   </div>
   <button id="batdau" class="chinh">Đánh thức robot</button>
-  <p id="phienban">Bản 21 · <a href="moi.html">Lấy bản mới nhất</a></p>
+  <p id="phienban">Bản 22 · <a href="moi.html">Lấy bản mới nhất</a></p>
 </div>
 <button id="banmoi" hidden>Có bản mới, bấm để cập nhật</button>
 <script src="lib/face-api.js"></script>
-<script src="tructiep.js?v=21"></script>
-<script src="app.js?v=21"></script>
-<script src="bien_hinh.js?v=21"></script>
-<script src="dongho.js?v=21"></script>
-<script src="hocbai.js?v=21"></script>
-<script src="thuao.js?v=21"></script>
-<script src="beca.js?v=21"></script>
+<script src="tructiep.js?v=22"></script>
+<script src="app.js?v=22"></script>
+<script src="matti.js?v=22"></script>
+<script src="bien_hinh.js?v=22"></script>
+<script src="dongho.js?v=22"></script>
+<script src="hocbai.js?v=22"></script>
+<script src="thuao.js?v=22"></script>
+<script src="beca.js?v=22"></script>
 </body>
 </html>
