@@ -82,7 +82,7 @@ const hocBai = (() => {
     else if (man === 'xong') V.innerHTML = `<div class="ghgiua"><div class="ghmat vui"><i></i><i></i></div><h1>${kq.du ? 'Hoan hô, xong rồi!' : 'Đã dừng buổi học'}</h1><p>${esc(kq.mon)}: ${kq.phut} phút. Hôm nay: ${homNay()} phút.${kq.phut >= 5 && thuAo.coThu ? ' Thú ảo cũng được thưởng nè!' : ''}</p><div class="hang"><button class="chinh to" data-v2="dong">Xong</button><button data-v2="nha">Xem giờ học</button>${thuAo.coThu ? '<button data-v2="thu">Chơi với thú</button>' : ''}</div></div>`;
     else {
       const d = S.dang; if (!d) { man = 'nha'; return ve(); } const hoc = d.pha === 'hoc';
-      V.innerHTML = `<div class="ghnut">${hoiDung ? '<span>Dừng buổi học luôn?</span><button data-v2="dungthat">Dừng luôn</button><button class="chinh" data-v2="thoi">Học tiếp</button>' : `<button data-v2="dung">${d.dung ? 'Học tiếp' : 'Tạm dừng'}</button>${hoc ? '' : `<button data-v2="vao">Học luôn</button>${thuAo.coThu ? '<button data-v2="thu">Chơi với thú</button>' : ''}`}<button data-v2="noi">${live.bat ? 'Kết thúc nói' : 'Nói'}</button><button data-v2="hoidung">Kết thúc sớm</button>`}</div>
+      V.innerHTML = `<div class="ghnut">${hoiDung ? '<span>Dừng buổi học luôn?</span><button data-v2="dungthat">Dừng luôn</button><button class="chinh" data-v2="thoi">Học tiếp</button>' : `<button data-v2="dung">${d.dung ? 'Học tiếp' : 'Tạm dừng'}</button>${hoc ? '' : `<button data-v2="vao">Học luôn</button>${thuAo.coThu ? '<button data-v2="thu">Chơi với thú</button>' : ''}`}<button data-v2="noi">${live.bat ? 'Kết thúc nói' : 'Nói'}</button><button data-v2="cung">Tí ngồi cùng</button><button data-v2="hoidung">Kết thúc sớm</button>`}</div>
         <div class="ghtrai ${d.dung ? 'dung' : d.pha}"><div class="ghmat ${hoc && !d.dung ? 'chu' : 'vui'}"><i></i><i></i></div><b>${esc(d.mon)}</b><span>${d.dung ? 'Đang tạm dừng' : hoc ? 'Đang học' : 'Giờ nghỉ'}</span><small>Lượt ${d.i}/${d.luot}</small></div><div class="ghphai"><canvas id="ghled" role="timer"></canvas><div class="ghvach"><i></i></div></div>`; veGiay();
     }
   }
@@ -103,7 +103,7 @@ const hocBai = (() => {
     if (D.sua) { const l = S.lich.find(x => x.id === D.sua); sua = { ...l, ngay: [...l.ngay] }; return moGh('sua'); }
     ({ dong, nha: () => moGh('nha'), them: () => { sua = { ...S.truoc, gio: '19:00', ngay: [1, 2, 3, 4, 5] }; moGh('sua'); }, hocngay: () => batDau({ ...S.truoc, mon: $('ghmon').value }), hocchuong: () => chuong && batDau(chuong), lai5: () => nhacLai(5), boqua: () => { chuong = null; dong(); bao('Hôm nay nghỉ nhé, hẹn bạn lần sau.'); },
       luu: () => { const g = $('ghgio').value; if (!g || !sua.ngay.length) return $('ghloi').textContent = !g ? 'Chọn giờ nhắc trước nhé.' : 'Chọn ít nhất một ngày nhé.'; themLich({ ...sua, gio: g, mon: $('ghmon').value }); moGh('nha'); }, xoa: () => { xoaLich(sua.id); moGh('nha'); },
-      dung: () => tamDung(!S.dang?.dung), vao: () => { if (S.dang) { tamDung(false); sangPha(); } }, noi: () => { $('noi').click(); setTimeout(() => mo && man === 'chay' && ve(), 300); }, hoidung: () => { hoiDung = true; ve(); }, thoi: () => { hoiDung = false; ve(); }, dungthat: () => ketThuc(false), thu: () => thuAo.lenh('mo') })[D.v2]?.();
+      dung: () => tamDung(!S.dang?.dung), vao: () => { if (S.dang) { tamDung(false); sangPha(); } }, noi: () => { $('noi').click(); setTimeout(() => mo && man === 'chay' && ve(), 300); }, cung: () => canhDien.lamViec(), hoidung: () => { hoiDung = true; ve(); }, thoi: () => { hoiDung = false; ve(); }, dungthat: () => ketThuc(false), thu: () => thuAo.lenh('mo') })[D.v2]?.();
   }
 
   // ---------- 7. Lệnh cho giọng nói và AI ----------
@@ -133,5 +133,6 @@ const hocBai = (() => {
   }
   function gan() { if (gan.xong) return; gan.xong = true; $('hocb').onclick = () => moGh(); $('ghm').addEventListener('click', bam); $('ghm').addEventListener('input', e => { if (e.target.id === 'ghmon') { (man === 'sua' ? sua : S.truoc).mon = e.target.value; for (const x of $('ghm').querySelectorAll('[data-mon]')) x.setAttribute('aria-pressed', x.dataset.mon === e.target.value); } if (e.target.id === 'ghgio') sua.gio = e.target.value; }); setInterval(nhip, 500); }
   addEventListener('DOMContentLoaded', gan); if (document.readyState !== 'loading') gan(); addEventListener('resize', () => { if (mo && man === 'chay') veGiay(); }); addEventListener('pagehide', luu); document.addEventListener('visibilitychange', () => { if (document.hidden) luu(); else nhip(); });
-  return { lenh, ke, dong, khoa, chan, nghe: nghe2, get mo() { return mo; }, thu: { S, nhip, get tieng() { return tieng; }, get man() { return man; }, get chuong() { return chuong; } } };
+  const con = () => S.dang && { mon: S.dang.mon, pha: S.dang.pha, dung: !!S.dang.dung, giay: Math.ceil(conLai() / 1000) };
+  return { con, lenh, ke, dong, khoa, chan, nghe: nghe2, get mo() { return mo; }, thu: { S, nhip, get tieng() { return tieng; }, get man() { return man; }, get chuong() { return chuong; } } };
 })();

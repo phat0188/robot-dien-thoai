@@ -33,6 +33,9 @@ button.do{background:var(--do);color:#2a0500;border-color:transparent;font-weigh
 #thanh button[aria-pressed=true]{background:var(--mat);color:#04201a}
 #thanh #dung{background:var(--do);color:#2a0500}
 
+#cdong{display:none}.cocanh #cdong{display:block}.cocanh #tt,.cocanh #thanh button:not(#noi):not(#dung):not(#cdong){display:none}
+#csnh{flex-wrap:nowrap}.osn{flex:0 1 150px}#ds li{flex-wrap:wrap}
+
 /* Bảng cài đặt */
 #bang{position:fixed;inset:0 0 0 auto;width:min(480px,100%);background:var(--bang);border-left:1px solid var(--vien);display:flex;flex-direction:column;z-index:5}
 #bang header{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--vien)}
@@ -149,6 +152,7 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
   <button id="thu">Thú ảo</button>
   <button id="hocb">Giờ học</button>
   <button id="cai">Cài đặt</button>
+  <button id="cdong">Cất đồ</button>
 </div>
 
 <div id="be" hidden>
@@ -221,6 +225,10 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
       <p>Chạm một hình để Tí làm mặt đó.</p>
       <button id="bcdien">Diễn hết các biểu cảm</button>
       <div id="bcds"></div>
+      <h2>Cảnh vui</h2>
+      <div class="hang"><button id="cngan">Cáu giận, phun nước</button><button id="cnlv">Ngồi làm việc</button></div>
+      <div class="hang" id="csnh"><input type="text" id="cten" maxlength="24" placeholder="Tên người có sinh nhật" autocomplete="off" aria-label="Tên người có sinh nhật"><button id="cnsn">Mừng sinh nhật</button></div>
+      <p>Chạm liên tiếp vào mặt là chọc Tí: chọc 5 cái thì pháo nước thò ra, vuốt để dỗ. Ghi ngày sinh ở mục Chủ nhân, đúng ngày gặp mặt Tí sẽ tự chúc.</p>
       <label class="ngang"><input type="checkbox" id="c-tubieucam">Tự đổi biểu cảm khi rảnh</label>
       <p>Vuốt lên mặt: Tí ngượng, vuốt lâu hơn thì thích. Giữ ngón tay: Tí cười vì nhột. Lắc máy: Tí chóng mặt.</p>
     </section>
@@ -244,17 +252,18 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
     <p id="ttkhoa">Chưa có? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ở Google AI Studio</a></p>
   </div>
   <button id="batdau" class="chinh">Đánh thức robot</button>
-  <p id="phienban">Bản 22 · <a href="moi.html">Lấy bản mới nhất</a></p>
+  <p id="phienban">Bản 23 · <a href="moi.html">Lấy bản mới nhất</a></p>
 </div>
 <button id="banmoi" hidden>Có bản mới, bấm để cập nhật</button>
 <script src="lib/face-api.js"></script>
-<script src="tructiep.js?v=22"></script>
-<script src="app.js?v=22"></script>
-<script src="matti.js?v=22"></script>
-<script src="bien_hinh.js?v=22"></script>
-<script src="dongho.js?v=22"></script>
-<script src="hocbai.js?v=22"></script>
-<script src="thuao.js?v=22"></script>
-<script src="beca.js?v=22"></script>
+<script src="tructiep.js?v=23"></script>
+<script src="app.js?v=23"></script>
+<script src="matti.js?v=23"></script>
+<script src="canh.js?v=23"></script>
+<script src="bien_hinh.js?v=23"></script>
+<script src="dongho.js?v=23"></script>
+<script src="hocbai.js?v=23"></script>
+<script src="thuao.js?v=23"></script>
+<script src="beca.js?v=23"></script>
 </body>
 </html>

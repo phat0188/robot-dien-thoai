@@ -53,7 +53,7 @@ const matTi = (() => {
 
   // ---------- 3. Khung hình ----------
   let cx = '', het = 0, nay = doSo({}), mauNay = null, hk = 0, hinhNay = '', nhin = { x: 0, y: 0 }, chop = 2, nham = 0, t = 0, truoc = 0, vaoLuc = 0, tenCu = '', noiK = 0, vuotX = 0;
-  const dang = () => cx || (B[camXuc] ? camXuc : 'thuong');
+  const dang = () => cx || (camXuc === 'nghi' ? '' : canhDien.matMac()) || (B[camXuc] ? camXuc : 'thuong');
   function canh(ten, W, H, dt, song) {                                                                  // vẽ một mặt, tâm ở giữa khung W x H (vmin)
     const [, so, dong = '', mau] = B[ten], dich = doSo(so), n = song ? 1 - Math.exp(-dt * 13) : 1, dm = rgb(mau || (/^#[0-9a-f]{6}$/i.test(cd.mau) ? cd.mau : '#4fe3c1')), D = song ? { e: nay, m: mauNay ||= dm, hk } : { e: dich, m: dm, hk: HINH.includes(dong) && dong !== 'kinh' ? 1 : 0 }, tt = song ? t - vaoLuc : 1.1, T = song ? t : 1.1;
     if (song) { for (const i of [0, 1]) for (const k in GOC) D.e[i][k] += (dich[i][k] - D.e[i][k]) * n; for (const i of [0, 1, 2]) D.m[i] += (dm[i] - D.m[i]) * n; const co = HINH.includes(dong) && dong !== 'kinh'; if (co && hinhNay !== dong) { hinhNay = dong; hk = 0; } hk += ((co ? 1 : 0) - hk) * n; D.hk = hk; }
@@ -85,8 +85,8 @@ const matTi = (() => {
     requestAnimationFrame(khung); if (n - truoc < 30) return; if (!$('mo').hidden || document.hidden || document.body.classList.contains('xemca')) { truoc = n; return; } const that = n - truoc, dt = Math.min(.1, that / 1000); truoc = n; t += dt; if (cx && n > het) cx = '';
     cham += (Math.min(that, 200) - cham) * .03; if (cham > 50 && diem > .8) { diem = Math.max(.75, Math.min(diem, devicePixelRatio || 1) - .4); cham = 33; }                       // máy yếu thì vẽ thưa điểm hơn
     const c = $('matcv'), W = innerWidth, H = innerHeight, d = Math.min(diem, devicePixelRatio || 1), v = Math.min(W, H) / 100, ten = dang(); if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d); }
-    if (ten !== tenCu) { tenCu = ten; vaoLuc = t; $('mat').dataset.mat = ten; } nhin.x += (liec.x + vuotX - nhin.x) * Math.min(1, dt * 9); nhin.y += (liec.y - nhin.y) * Math.min(1, dt * 9); noiK += ((dangNoi ? 1 : 0) - noiK) * Math.min(1, dt * 12); if ((chop -= dt) < 0) { nham = .13; chop = Math.random() < .18 ? .3 : 2.2 + Math.random() * 3.6; } nham -= dt;
-    g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, c.width, c.height); const co = Math.min(1, W / v / 128); g.setTransform(d * v * co, 0, 0, d * v * co, 0, 0); canh(ten, W / v / co, H / v / co + 4, dt, true); ranh(n);
+    if (ten !== tenCu) { tenCu = ten; vaoLuc = t; $('mat').dataset.mat = ten; } const lx = canhDien.nhinXuong() || liec; nhin.x += (lx.x + vuotX - nhin.x) * Math.min(1, dt * 9); nhin.y += (lx.y - nhin.y) * Math.min(1, dt * 9); noiK += ((dangNoi ? 1 : 0) - noiK) * Math.min(1, dt * 12); if ((chop -= dt) < 0) { nham = .13; chop = Math.random() < .18 ? .3 : 2.2 + Math.random() * 3.6; } nham -= dt;
+    g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, c.width, c.height); const co = Math.min(1, W / v / 128); g.setTransform(d * v * co, 0, 0, d * v * co, 0, 0); { const w = W / v / co, h = H / v / co, C = canhDien.matCho(); g.save(); g.translate(w / 2, h / 2 + C.y); g.scale(C.k, C.k); g.translate(-w / 2, -h / 2); canh(ten, w, h + 4, dt, true); g.restore(); g.globalAlpha = 1; canhDien.sau(g, w, h, dt, v * co); } ranh(n);
   }
   function anh(ten, w = 132, h = 84) { const c = document.createElement('canvas'), cu = g; c.width = w * 2; c.height = h * 2; g = c.getContext('2d'); const k = w * 2 / 122; g.setTransform(k, 0, 0, k, 0, 0); const n0 = noiK, m0 = nham; noiK = 0; nham = 0; canh(ten, 122, 122 * h / w, 0, false); noiK = n0; nham = m0; g = cu; return c; }
   const co = ten => !!B[ten] && !NEN.includes(ten); function dat(ten, ms = 3500) { if (!B[ten]) return; if (dien && !dien.dangDat) dien = null; cx = ten; het = performance.now() + ms; ranhSau = performance.now() + ms + 15000; }
@@ -106,7 +106,7 @@ const matTi = (() => {
   // ---------- 5. Tự đổi khi rảnh ----------
   let ranhSau = 15000, dien = null;
   function ranh(n) {
-    if (cd.tubieucam === false || cx || n < ranhSau || camXuc !== 'thuong' || dangNoi || dangNghe || live.bat || dienDang() || nhan) return; ranhSau = n + 14000 + Math.random() * 16000; const vang = n - thayLan > 20000, ds = vang ? ['buonngu', 'tomo', 'buon', 'hat'] : ['vui', 'nhay', 'tomo', 'hat', 'ngau', 'vui', 'yeu']; dat(ds[Math.random() * ds.length | 0], 2600); ranhSau = n + 16000 + Math.random() * 16000;
+    if (cd.tubieucam === false || cx || n < ranhSau || camXuc !== 'thuong' || dangNoi || dangNghe || live.bat || dienDang() || nhan || canhDien.mo) return; ranhSau = n + 14000 + Math.random() * 16000; const vang = n - thayLan > 20000, ds = vang ? ['buonngu', 'tomo', 'buon', 'hat'] : ['vui', 'nhay', 'tomo', 'hat', 'ngau', 'vui', 'yeu']; dat(ds[Math.random() * ds.length | 0], 2600); ranhSau = n + 16000 + Math.random() * 16000;
   }
   const dienDang = () => !!dien; async function dienHet() { const toi = dien = { dangDat: false }; for (const ten of CHON) { if (dien !== toi) return; toi.dangDat = true; dat(ten, 2600); toi.dangDat = false; if (!live.bat) bao(B[ten][0], 2200); await nghiMs(2300); } if (dien === toi) dien = null; }
 

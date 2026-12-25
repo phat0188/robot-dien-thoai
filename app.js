@@ -82,6 +82,7 @@ async function xuLyCau(cau, tuDong) {
   const co = (...ds) => ds.some(t => coTu(cau, t));
   if (coTu(cau, 'tạm dừng') && hocBai.khoa()) { dungHan(); return noi(hocBai.nghe(cau)); }
   if (coLenhDung(cau)) { dungHan(); return noi('Dạ, mình dừng rồi.'); }
+  { const h = canhDien.nghe(cau); if (h != null) return h && noi(h); }
   { const h = matTi.nghe(cau); if (h != null) return h && noi(h); }
   { const h = hocBai.nghe(cau); if (h != null) return h && noi(h); }
   if (co('theo tôi', 'theo mình', 'theo thầy', 'theo cô', 'theo em', 'theo tớ', 'đi theo')) return batTheo();
@@ -203,6 +204,7 @@ function chao(v) {
   const luc = performance.now(), cu = daChao.get(v.ten);
   daChao.set(v.ten, luc);
   if (cu && luc - cu < 60000) return;     // vắng mặt quá 1 phút mới chào lại
+  if (canhDien.gapNguoi(v)) return;
   if (live.bat) return nhanLiveRang(`Camera vừa nhận ra ${v.ten}${v.chu ? ', chủ nhân của bạn' : ''}. Hãy chào một câu ngắn.`);
   if (dangNoi || dangHoi) return;
   const g = new Date().getHours(), buoi = g < 11 ? 'buổi sáng' : g < 14 ? 'buổi trưa' : g < 18 ? 'buổi chiều' : 'buổi tối';
@@ -365,7 +367,7 @@ async function hoiAI(cau) {
   let tl; try { tl = await goiGemini(cau); } catch (e) { tl = e.message; }
   dangHoi = false; await noi(tl); chatDen = performance.now() + 15000;
 }
-setInterval(() => { if (cd.tunghe && !dungLive() && mayAnh && !document.hidden && !dangNoi && !dangNghe && !dangHoi && $('bang').hidden) nghe(true); }, 700);
+setInterval(() => { if (cd.tunghe && !canhDien.mo.startsWith('sinh') && !dungLive() && mayAnh && !document.hidden && !dangNoi && !dangNghe && !dangHoi && $('bang').hidden) nghe(true); }, 700);
 
 // ---------- 8. Giao diện ----------
 function veNut() { $('theo').setAttribute('aria-pressed', cheDoTheo); }
@@ -381,7 +383,7 @@ function veDs() {
     c.onclick = () => { n.chu = !n.chu; ghi('robot.nguoi', nguoi); vet = []; veDs(); };
     const x = document.createElement('button'); x.textContent = 'Xóa';
     x.onclick = () => { if (x.dataset.hoi) { nguoi.splice(i, 1); ghi('robot.nguoi', nguoi); vet = []; veDs(); } else { x.dataset.hoi = 1; x.textContent = 'Xóa thật?'; x.className = 'do'; } };
-    h.append(c, x); li.append(s, h); ds.append(li);
+    h.append(canhDien.oNgaySinh(n), c, x); li.append(s, h); ds.append(li);
   });
 }
 const THANH = [['imlang', 'Im lặng bao lâu thì robot trả lời', 300, 1200, 50, ' ms'], ['nguong', 'Độ chặt khi nhận mặt (nhỏ = chặt hơn)', .35, .6, .01, ''], ['cach', 'Khoảng cách khi đi theo', .5, 1.6, .1, ' m'],
@@ -444,7 +446,7 @@ $('batdau').onclick = async () => {
   try { await napMoHinh(); if (!nguoi.length) bao('Vào Cài đặt để robot ghi nhớ chủ nhân.', 7000); }
   catch (e) { console.error(e); bao('Không nạp được phần nhận diện khuôn mặt. Kiểm tra thư mục lib và model.', 0); }
 };
-napForm(); veDs();
+napForm(); addEventListener('DOMContentLoaded', veDs);
 { const cm = loiCachMo(); if (cm) { $('momo').textContent = cm; $('momo').style.color = '#ffb3a7'; } }
 const veKhoa = () => { if (cd.khoa) $('ttkhoa').textContent = 'Đã lưu khóa trong điện thoại này.'; };
 const luuKhoa = () => { const k = $('khoa0').value.trim(); if (!k) return; cd.khoa = k; luuCd(); napForm(); veNutNoi(); $('khoa0').value = ''; veKhoa(); };
