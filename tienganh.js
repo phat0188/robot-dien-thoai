@@ -42,7 +42,7 @@ const tiengAnh = (() => {
   const moDau = () => buoi.tu.size ? `[Nút] Học tiếp buổi đang dở, không chào lại. Đã học: ${[...buoi.tu].slice(-8).join(', ')}. Đang luyện: ${buoi.dangHoc}.` : '[Nút] Bắt đầu buổi học: chào người học một câu rồi vào bài.';
 
   // ---------- Việc AI gọi ----------
-  function hienTu(t) { $('tatu').textContent = t.tu; $('taipa').textContent = t.ipa ? `/${t.ipa.replace(/^[\/\[]|[\/\]]$/g, '')}/` : ''; $('tanghia').textContent = t.vi || ''; $('tavd').textContent = t.vd || ''; $('tanx').textContent = ''; $('tanx').className = ''; $('tasao').textContent = ''; $('tathe').hidden = false; $('tachao').textContent = ''; $('tabang').scrollTop = 0; coGiao.chi(5000); }
+  function hienTu(t) { $('tatu').textContent = t.tu; $('taipa').textContent = t.ipa ? `/${t.ipa.replace(/^[\/\[]|[\/\]]$/g, '')}/` : ''; $('tanghia').textContent = t.vi || ''; $('tavd').textContent = t.vd || ''; $('tanx').textContent = ''; $('tanx').className = ''; $('tasao').textContent = ''; $('tathe').hidden = false; $('tachao').textContent = ''; $('tabang').scrollTop = 0; coGiao.chi(); }
   function lam(ten, a = {}) {
     if (!dang) return 'Buổi học đã đóng.';
     if (ten === 'bang_tu') {

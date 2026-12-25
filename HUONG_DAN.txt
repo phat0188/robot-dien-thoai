@@ -25,7 +25,7 @@ KHI KHÔNG CÓ MẠNG
 Nghe giọng nói và trò chuyện AI thường cần mạng.
 
 SỬA FILE VỀ SAU
-Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v13" thành "robot-v14" (và mọi số 13 đó trong index.html: "Bản 13", "?v=13") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
+Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v14" thành "robot-v15" (và mọi số 14 đó trong index.html: "Bản 14", "?v=14") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
 
 LỆNH GỬI XUỐNG YOLO UNO (dùng khi viết chương trình mạch)
 x,<bánh trái -99..99>,<bánh phải -99..99>,<servo xoay 20..160>,<servo gật 80..115>

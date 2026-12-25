@@ -117,22 +117,20 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
 textarea{width:100%;font:inherit;color:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--vien);background:#0b0e0f;resize:vertical}
 #taloi{color:#ffb3a7}#taloi:empty{display:none}
 #tasods{list-style:none;margin:0;padding:0;display:grid;gap:8px}#tasods li{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--vien);padding-bottom:8px}#tasods span{flex:1;overflow-wrap:anywhere}
-#lop{position:fixed;inset:0;z-index:2;background:#f0d9b1;overflow:hidden}
-#taphong{position:absolute;inset:0;width:100%;height:100%}
-#taco{position:absolute;left:calc(1vw + env(safe-area-inset-left));bottom:0;width:42vw;height:calc(100% - 52px);pointer-events:none}#taco svg{width:100%;height:100%;display:block}
-#coanh{overflow:visible}
-#tabang{position:absolute;left:43vw;right:calc(2vw + env(safe-area-inset-right));top:calc(112px + env(safe-area-inset-top));bottom:3vh;background:#1f5a48;color:#f4f7ee;border:8px solid #9b6a3c;border-radius:8px;box-shadow:0 6px 18px rgba(80,50,10,.35),inset 0 0 40px rgba(0,0,0,.25);padding:8px 16px;overflow:auto;user-select:text}
+#lop{position:fixed;inset:0;z-index:2;background:#ead9c1 url(lop/phong.webp) left 40%/cover;overflow:hidden}
+#taco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#tabang{position:absolute;left:43vw;right:calc(1.5vw + env(safe-area-inset-right));top:calc(108px + env(safe-area-inset-top));bottom:5vh;color:#f4f7ee;border:solid transparent;border-width:12px 11px 18px 12px;border-image:url(lop/bang.webp) 16 14 24 16 fill/12px 11px 18px 12px stretch;filter:drop-shadow(0 6px 8px rgba(80,55,25,.35));padding:4px 14px 2px 18px;overflow:auto;user-select:text}
 #tabai{font-size:13px;color:#cfe0d2}
 #tachao{font-size:clamp(17px,5vmin,26px);line-height:1.35;padding-top:4px}
 #tatu{font-size:clamp(24px,9vmin,54px);font-weight:750;line-height:1.1;overflow-wrap:anywhere;color:#fff}#taipa{color:#ffe28a;font-size:17px}#tanghia{font-size:clamp(18px,5vmin,26px);font-weight:600}#tavd{font-size:clamp(15px,4.2vmin,21px);color:#d6e8da}
 #tasao{color:#ffd65c;font-size:24px;line-height:1.2}#tanx{font-size:16px;font-weight:600}#tanx.s1{color:#ffc0b0}#tanx.s2{color:#ffe28a}#tanx.s3{color:#b5f5cf}
 #tabang div:empty{display:none}
-#tanut{position:absolute;left:0;right:0;top:calc(8px + env(safe-area-inset-top));display:flex;justify-content:center;gap:8px;padding:0 10px;flex-wrap:wrap}
+#tanut{z-index:1;position:absolute;left:0;right:0;top:calc(8px + env(safe-area-inset-top));display:flex;justify-content:center;gap:8px;padding:0 10px;flex-wrap:wrap}
 #tanut button{min-height:42px;padding:6px 13px;background:#143b30;color:#fff;border-color:#3f7a66}#tanut #tanoi{background:#ffd65c;color:#241b00;border-color:transparent;font-weight:650}
 #lop:not(.danghoc) .hoc,#lop.danghoc .nghi{display:none}
 .hocanh #thanh,.hocanh #tt,.hocanh #mat{visibility:hidden}
 .hocanh #loi{z-index:3;top:calc(58px + env(safe-area-inset-top));left:43vw;right:2vw;max-width:none;font-size:clamp(15px,4.2vmin,22px);color:#fff;background:#143b30;border-radius:12px;padding:3px 12px;max-height:calc(2.7em + 6px);width:fit-content}.hocanh #loi:empty{display:none}
-@media(orientation:portrait){#taco{left:4vw;width:92vw;height:46vh}#tabang{left:4vw;right:4vw;top:calc(172px + env(safe-area-inset-top));bottom:46vh}.hocanh #loi{left:4vw;right:4vw;top:calc(108px + env(safe-area-inset-top))}}
+@media(orientation:portrait){#lop{background-position:0 100%;background-size:auto 100%}#tabang{left:4vw;right:4vw;top:calc(172px + env(safe-area-inset-top));bottom:46vh}.hocanh #loi{left:4vw;right:4vw;top:calc(108px + env(safe-area-inset-top))}}
 </style>
 </head>
 <body>
@@ -161,16 +159,10 @@ textarea{width:100%;font:inherit;color:inherit;padding:8px 12px;border-radius:10
 </div>
 
 <div id="lop" hidden>
-  <svg id="taphong" viewBox="0 0 1200 560" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><defs><linearGradient id="ptuong" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeed3"/><stop offset="1" stop-color="#f0d9b1"/></linearGradient><linearGradient id="ptroi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f4"/><stop offset="1" stop-color="#e3f6fb"/></linearGradient></defs>
-    <rect width="1200" height="560" fill="url(#ptuong)"/>
-    <g><rect x="36" y="44" width="330" height="300" rx="8" fill="#fff"/><rect x="48" y="56" width="306" height="276" fill="url(#ptroi)"/><g fill="#fff" opacity=".9"><ellipse cx="110" cy="112" rx="34" ry="12"/><ellipse cx="136" cy="103" rx="26" ry="13"/><ellipse cx="300" cy="150" rx="30" ry="10"/></g><path d="M48 290C100 250 150 262 200 280 250 250 310 250 354 276V332H48Z" fill="#8fc987"/><path d="M48 310C120 288 220 300 354 296V332H48Z" fill="#6fb274"/><path d="M196 56h10v276h-10zM48 188h306v9H48z" fill="#fff"/><rect x="26" y="342" width="350" height="16" rx="4" fill="#e6cfa6"/></g>
-    <path d="M60 56L190 332H110L48 200V56Z" fill="#fff" opacity=".18"/>
-    <rect y="470" width="1200" height="90" fill="#c89562"/><rect y="466" width="1200" height="8" fill="#a97644"/>
-  </svg>
-  <div id="taco"></div>
   <div id="tabang"><div id="tabai"></div>
     <div id="tathe" hidden><div id="tatu" lang="en"></div><div id="taipa"></div><div id="tanghia"></div><div id="tavd" lang="en"></div><div id="tasao"></div><div id="tanx" aria-live="polite"></div></div>
     <div id="tachao"></div></div>
+  <canvas id="taco" role="img" aria-label="Cô giáo Lily"></canvas>
   <div id="tanut"><button id="tanoi">Bắt đầu</button><button id="tachon" class="nghi">Chọn bài</button><button id="taso" class="nghi">Sổ từ</button><button id="talai" class="hoc">Đọc chậm lại</button><button id="tagoiy" class="hoc">Gợi ý</button><button id="tadich" class="hoc">Giải thích</button><button id="tatiep" class="hoc">Tiếp</button><button id="tathoat">Thoát</button></div>
 </div>
 <div id="ta" hidden role="dialog" aria-label="Học tiếng Anh">
@@ -247,15 +239,15 @@ textarea{width:100%;font:inherit;color:inherit;padding:8px 12px;border-radius:10
     <p id="ttkhoa">Chưa có? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ở Google AI Studio</a></p>
   </div>
   <button id="batdau" class="chinh">Đánh thức robot</button>
-  <p id="phienban">Bản 13 · <a href="moi.html">Lấy bản mới nhất</a></p>
+  <p id="phienban">Bản 14 · <a href="moi.html">Lấy bản mới nhất</a></p>
 </div>
 <button id="banmoi" hidden>Có bản mới, bấm để cập nhật</button>
 <script src="lib/face-api.js"></script>
-<script src="tructiep.js?v=13"></script>
-<script src="app.js?v=13"></script>
-<script src="beneon.js?v=13"></script>
-<script src="beca.js?v=13"></script>
-<script src="cogiao.js?v=13"></script>
-<script src="tienganh.js?v=13"></script>
+<script src="tructiep.js?v=14"></script>
+<script src="app.js?v=14"></script>
+<script src="beneon.js?v=14"></script>
+<script src="beca.js?v=14"></script>
+<script src="cogiao.js?v=14"></script>
+<script src="tienganh.js?v=14"></script>
 </body>
 </html>
