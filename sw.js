@@ -1,7 +1,7 @@
 // Lưu sẵn mọi file để robot mở được khi không có mạng.
 // Sửa index.html hoặc app.js thì tăng số phiên bản này.
-const BO_NHO = 'robot-v7';
-const FILES = ['./', 'index.html', 'app.js', 'tructiep.js', 'micro.js', 'beca.js', 'manifest.webmanifest', 'icon.svg', 'lib/face-api.js',
+const BO_NHO = 'robot-v8';
+const FILES = ['./', 'index.html', 'app.js', 'tructiep.js', 'micro.js', 'beca.js', 'manifest.webmanifest', 'icon.svg', 'lib/face-api.js', 'lib/three.min.js',
   ...['tiny_face_detector_model', 'face_landmark_68_tiny_model', 'face_recognition_model']
     .flatMap(m => [`model/${m}.bin`, `model/${m}-weights_manifest.json`])];
 self.addEventListener('install', e => e.waitUntil(caches.open(BO_NHO).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));

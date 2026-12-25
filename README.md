@@ -8,7 +8,7 @@ Web app biến điện thoại Android thành "bộ não" của một robot nh�
 - Nhận diện chủ nhân bằng camera trước, chào đúng tên. Dữ liệu khuôn mặt chỉ lưu trong điện thoại.
 - Trò chuyện trực tiếp bằng giọng nói với Gemini Live.
 - Đi theo chủ, quay, tiến, lùi, dừng bằng giọng nói hoặc nút bấm.
-- Nuôi cá ảo: cá bơi theo mặt và ngón tay, biết đói, chăm bằng tay hoặc giọng nói.
+- Nuôi cá 3D: cá bơi theo mặt và ngón tay, biết đói, chăm bằng tay hoặc giọng nói.
 - Gửi lệnh qua Bluetooth xuống mạch Yolo UNO.
 
 ## Chạy thử
@@ -28,7 +28,7 @@ Hướng dẫn chi tiết nằm trong [HUONG_DAN.txt](HUONG_DAN.txt).
 | `index.html` | Giao diện |
 | `app.js` | Khuôn mặt, nhận diện, di chuyển, Bluetooth |
 | `tructiep.js`, `micro.js` | Trò chuyện trực tiếp với Gemini Live |
-| `beca.js` | Bể cá ảo |
+| `beca.js` | Bể cá 3D, vẽ bằng [three.js](https://threejs.org) (giấy phép MIT) |
 | `sw.js` | Lưu sẵn trang để mở khi mất mạng |
 | `lib/`, `model/` | Thư viện và mô hình nhận diện khuôn mặt [face-api](https://github.com/vladmandic/face-api) (giấy phép MIT) |
 
