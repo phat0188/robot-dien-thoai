@@ -53,40 +53,47 @@ const beCa = (() => {
     if (hinhCache[ten]) return hinhCache[ten]; const L = LOAI[ten], [x0, y0, x1, y1] = L.khung, uvA = (x, y) => [(x - x0) / (x1 - x0), (y - y0) / (y1 - y0)];
     const theo = (b, x) => { let i = 0; while (i < b.length - 2 && x < b[i + 1][0]) i++; const t = kep((b[i][0] - x) / (b[i][0] - b[i + 1][0]), 0, 1); return tron(b[i][1], b[i + 1][1], t); };
     const em = (b, x) => (theo(b, x + .02) + theo(b, x - .02) + theo(b, x) * 2) / 4;
-    // Thân: lồng ảnh chụp nghiêng lên khối ê-líp, hai bên hông cùng một hoa văn
-    const nu = 34, nv = 22, p = [], uv = [], ix = [];
-    for (let i = 0; i <= nu; i++) { const k = Math.pow(i / nu, 1.35), x = .5 - k, a = em(L.tren, x), b = em(L.duoi, x), m = (a + b) / 2, h = Math.max(.004, (a - b) / 2 * .985), w = L.day * Math.pow(Math.sin(Math.PI * Math.pow(tron(.012, .955, k), .58)), .8);
-      for (let j = 0; j <= nv; j++) { const g = j / nv * TD, c = Math.cos(g), s = Math.sin(g), y = m + c * h; p.push(x, y, Math.sign(s) * Math.pow(Math.abs(s), .8) * w); uv.push(...uvA(x, m + c * h * .965)); } }
-    for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = i * (nv + 1) + j, b = a + nv + 1; ix.push(a, a + 1, b, b, a + 1, b + 1); }
-    const hinh = (p, uv, ix) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); return g; };
-    const than = hinh(p, uv, ix); { const n = than.attributes.normal; for (let i = 0; i <= nu; i++) { const a = i * (nv + 1), b = a + nv; n.setXYZ(a, 0, 1, 0); n.setXYZ(b, 0, 1, 0); } }
-    // Vây và đuôi: tấm mỏng cắt theo ảnh, uốn theo dáng bơi
-    const vay = (ng) => { const a = [], b = [], c = [], n = 34, m = 20; for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { const x = tron(x0, x1, i / n), y = tron(y0, y1, j / m), xaD = Math.max(0, -.5 - x), xaT = Math.max(0, theo(L.duoi, kep(x, -.5, .5)) - y); a.push(x, y, ng * (xaD * .24 + muot(-.5, .05, x) * xaT * .3)); b.push(...uvA(x, y)); } for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const q = i * (m + 1) + j, r = q + m + 1; c.push(q, r, q + 1, r, r + 1, q + 1); } return hinh(a, b, c); };
-    return hinhCache[ten] = { than, vay: ten === 'vang' ? [vay(1), vay(-1)] : [vay(0)] };
+    // Cả con cá là MỘT tấm da liền: thân phồng lên, càng ra mép càng mỏng dần thành vây và đuôi. Các điểm dùng chung nên uốn kiểu gì cũng không hở.
+    const nu = 72, day = [], p = [], uv = [], ix = [], ra = [], tr = [], nD = 9, nT = 16;
+    for (let j = 0; j < nD; j++) day.push([0, j / nD]); for (let j = 0; j <= nT; j++) day.push([1, (1 - Math.cos(Math.PI * j / nT)) / 2]); for (let j = 1; j <= nD; j++) day.push([2, j / nD]);
+    const nv = day.length - 1, nc = nv + 1;
+    for (const mat of [1, -1]) for (let i = 0; i <= nu; i++) {
+      const x = tron(x1, x0, Math.pow(i / nu, 1.3)), q = kep(x, -.48, .48), a = em(L.tren, q), b = em(L.duoi, q), k = kep(.5 - x, 0, 1);
+      const w = L.day * Math.pow(Math.sin(Math.PI * Math.pow(tron(.012, .955, k), .58)), .8) * Math.sqrt(kep(k / .05, 0, 1)) * (1 - muot(-.1, .4, -.5 - x));
+      for (const [loai, t] of day) {
+        const y = loai === 0 ? tron(y0, b, t) : loai === 1 ? tron(b, a, t) : tron(a, y1, t), e = loai === 1 ? Math.sqrt(Math.max(0, 1 - (2 * t - 1) ** 2)) : 0;
+        const loiMat = Math.exp(-((x - L.mat[0]) ** 2 + (y - L.mat[1]) ** 2) / (L.mat[2] ** 2)) * L.mat[2] * .22 * e;
+        p.push(x, y, mat * (w * e + loiMat)); { const c = (a + b) / 2, trong = loai === 1 && x < .505; uv.push(...uvA(trong ? x - .028 * muot(.447, .5, x) : x, trong ? c + (y - c) * tron(.93, .8, muot(.4, .5, x)) : y)); } ra.push(loai === 0 ? b - y : loai === 2 ? y - a : 0); tr.push(loai === 1 && x < .505 ? (.35 + .65 * e) * (1 - muot(-.16, -.04, -.5 - x)) : 0);
+      }
+    }
+    for (let m = 0; m < 2; m++) for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = m * (nu + 1) * nc + i * nc + j, b = a + nc; m ? ix.push(a, b, a + 1, b, b + 1, a + 1) : ix.push(a, a + 1, b, b, a + 1, b + 1); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('aRa', new T.Float32BufferAttribute(ra, 1)); g.setAttribute('aTr', new T.Float32BufferAttribute(tr, 1)); g.setIndex(ix); g.computeVertexNormals();
+    return hinhCache[ten] = g;
   }
-  function daCa(L, u, vay) {
-    const m = new T.MeshPhongMaterial({ map: anh[`ca_${vay.ten}.webp`], emissive: '#ffffff', emissiveMap: anh[`ca_${vay.ten}.webp`], emissiveIntensity: .3, shininess: 60, specular: vay.la ? '#000000' : '#5a6670', transparent: !!vay.la, side: vay.la ? T.DoubleSide : T.FrontSide, depthWrite: !vay.la, alphaTest: vay.la ? .02 : 0 });
-    if (vay.la) m.opacity = vay.mo;
+  // Hai lượt vẽ trên cùng một hình: lượt đầu phần đặc, lượt sau phần vây trong mờ. Cùng một công thức uốn nên trùng khít.
+  function daCa(L, u, ten, mo) {
+    const m = new T.MeshPhongMaterial({ map: anh[`ca_${ten}.webp`], emissive: '#ffffff', emissiveMap: anh[`ca_${ten}.webp`], emissiveIntensity: .3, shininess: 60, specular: '#3c464d', transparent: mo, depthWrite: !mo, alphaTest: mo ? .02 : .92 });
     m.onBeforeCompile = s => {
       Object.assign(s.uniforms, { uT, uC, uA: u.uA, uB: u.uB, uP: u.uP });
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uP,uA,uB; varying vec3 vWp;')
-        .replace('#include <begin_vertex>', `#include <begin_vertex>
-          float k=clamp(.22-position.x,0.,2.4); float ke=k*(.35+.65*min(k,1.)); transformed.z+=sin(uP+position.x*4.4)*uA*ke+uB*k*k;` + (vay.la ? `
-          float xaD=max(0.,-.5-position.x), xaV=max(0.,abs(position.y)-.22)*step(-.5,position.x); float me=${L.mem.toFixed(2)};
-          transformed.z+=(sin(uP*.8+position.x*5.+position.y*4.)*(xaD*.17+xaV*.13)+sin(uP*.5-position.y*7.)*xaD*.07)*me; transformed.y+=sin(uP*.55+position.x*3.6)*xaD*.05*me;` : ''))
+      s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
+          uniform float uP,uA,uB; attribute float aRa,aTr; varying vec3 vWp; varying float vTr;
+          vec2 cong(float k){ float c=2.*uB; return abs(c)<.002?vec2(k,.5*c*k*k):vec2(sin(c*k)/c,(1.-cos(c*k))/c); }`)
+        .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+          float k=max(0.,.26-position.x), goc=2.*uB*k, bien=uA*k*k/(k+.45)*1.25, doc=-cos(uP+position.x*4.4)*bien*4.4; float gN=goc+doc*.7;
+          objectNormal=vec3(objectNormal.x*cos(gN)+objectNormal.z*sin(gN),objectNormal.y,-objectNormal.x*sin(gN)+objectNormal.z*cos(gN));`)
+        .replace('#include <begin_vertex>', `vec3 transformed=position; vTr=aTr;
+          float xaD=max(0.,-.5-position.x); xaD=xaD*xaD/(xaD+.15); float xaV=aRa*aRa/(aRa+.12);
+          float lech=sin(uP+position.x*4.4)*bien+(sin(uP*.8+position.x*5.+position.y*3.)*(xaD*.15+xaV*.12)+sin(uP*.5-position.y*5.)*xaD*.06)*${L.mem.toFixed(2)}+position.z;
+          if(k>0.){ vec2 q=cong(k); transformed.x=.26-q.x+sin(goc)*lech; transformed.z=q.y+cos(goc)*lech; } else transformed.z=lech;`)
         .replace('#include <project_vertex>', '#include <project_vertex>\n vWp=(modelMatrix*vec4(transformed,1.)).xyz;');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${GLSL}`)
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n varying float vTr;\n${GLSL}`)
+        .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.a=max(diffuseColor.a,smoothstep(.12,.34,vTr));')
         .replace('#include <opaque_fragment>', '#include <opaque_fragment>\n gl_FragColor.rgb+=diffuseColor.rgb*anhNuoc(vWp.xz*.95+vWp.y*.3)*uC*.4;');
-      if (!vay.la) s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.a=1.;');
-    }; m.customProgramCacheKey = () => vay.ten + !!vay.la; return m;
+    }; m.customProgramCacheKey = () => ten + mo; return m;
   }
   function taoCa(d) {
     const L = LOAI[d.loai], h = hinhCa(d.loai), u = { uP: { value: rnd(0, 6) }, uA: { value: .1 }, uB: { value: 0 } }, n = new T.Group(), ten = d.loai;
-    const mT = daCa(L, u, { ten }), mV = daCa(L, u, { ten, la: true, mo: h.vay.length > 1 ? .8 : .96 }); n.add(new T.Mesh(h.than, mT)); for (const g of h.vay) { const x = new T.Mesh(g, mV); x.renderOrder = 2; n.add(x); }
-    // Mắt hơi lồi, vẫn lấy hình từ ảnh nên nhìn chính diện vẫn thấy mắt
-    const [mx, my, mr] = L.mat, [x0, y0, x1, y1] = L.khung, gM = new T.SphereGeometry(mr * 1.02, 16, 12), a = gM.attributes.position, b = gM.attributes.uv; for (let i = 0; i < a.count; i++) b.setXY(i, (a.getX(i) * .96 + mx - x0) / (x1 - x0), (a.getY(i) * .96 + my - y0) / (y1 - y0));
-    const k = .5 - mx, w = L.day * Math.pow(Math.sin(Math.PI * Math.pow(tron(.012, .955, k), .58)), .8), mM = new T.MeshPhongMaterial({ map: anh[`ca_${ten}.webp`], shininess: 180, specular: '#ffffff', emissive: '#ffffff', emissiveMap: anh[`ca_${ten}.webp`], emissiveIntensity: .25 });
-    for (const m of [1, -1]) { const x = new T.Mesh(gM, mM); x.position.set(mx, my, m * w * .8); x.scale.z = .62; x.rotation.y = m * .3; n.add(x); }
+    for (const mo of [false, true]) { const x = new T.Mesh(h, daCa(L, u, ten, mo)); x.frustumCulled = false; if (mo) x.renderOrder = 2; n.add(x); }
     const bongDo = new T.Mesh(canh.vuong, new T.MeshBasicMaterial({ map: canh.tBong, transparent: true, depthWrite: false, opacity: .4 })); bongDo.rotation.x = -Math.PI / 2; bongDo.renderOrder = 1; S.add(n, bongDo);
     const z = rnd(-3, 1.5); return { d, n, u, bongDo, p: new T.Vector3(rnd(-.7, .7) * rongX(z), rnd(.75 * dayY(z), .8 * tranY(z)), z), goc: Math.random() < .5 ? 0 : Math.PI, chuc: 0, toc: .6, dich: null, doi: 0, so: 0, nghi: 0, hien: 0, ngam: 0, xoay: 0 };
   }
@@ -164,7 +171,7 @@ const beCa = (() => {
     for (const o of dan) if (o !== s) { const dx = p.x - o.p.x, dy = p.y - o.p.y, dz = p.z - o.p.z, k = Math.hypot(dx, dy, dz) || .01, g = (co + LOAI[o.d.loai].dai * o.d.lon) * .55; if (k < g) { const q = (g - k) / k * 1.7; tx += dx * q; ty += dy * q; tz += dz * q; p.y += dy / k * (g - k) * dt * .8; p.z += dz / k * (g - k) * dt * .8; } }
     const dx = tx - p.x, dy = ty - p.y, dz = tz - p.z, xa = Math.hypot(dx, dz), k = Math.hypot(xa, dy);
     // Cá bơi theo hướng đầu nên phải lượn vòng, không trượt ngang. Tới nơi thì xoay mặt nhìn người
-    let muon = xa > .35 ? Math.atan2(-dz, dx) : s.goc; if (nhin && k < 1.4) muon = -Math.PI / 2 + (p.x > 0 ? -.35 : .35) - (matX - .5) * .5;
+    let muon = xa > .35 ? Math.atan2(-dz, dx) : s.goc; if (nhin && k < 1.4) muon = -Math.PI / 2 + (p.x > 0 ? -.8 : .8) - (matX - .5) * .5;
     const lg = lechGoc(muon, s.goc), xo = kep(lg * 3, -quay, quay); s.xoay += (xo - s.xoay) * Math.min(1, dt * 7); s.goc += s.xoay * dt;
     const chuc = kep(Math.atan2(dy, Math.max(xa, .7)), -.62, .62) * (k > .4 ? 1 : .2); s.chuc += (chuc - s.chuc) * Math.min(1, dt * 3.2);
     const v = Math.min(toc, k * 1.5 + .08) * (.25 + .75 * Math.max(0, Math.cos(lg))); s.toc += (v - s.toc) * Math.min(1, dt * (s.so > 0 ? 9 : 2.6));

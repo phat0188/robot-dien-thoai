@@ -1,6 +1,6 @@
 // Lưu sẵn mọi file để robot mở được khi không có mạng.
 // Sửa index.html hoặc app.js thì tăng số phiên bản này.
-const BO_NHO = 'robot-v10';
+const BO_NHO = 'robot-v11';
 const FILES = ['./', 'index.html', 'app.js', 'tructiep.js', 'micro.js', 'beca.js', 'manifest.webmanifest', 'icon.svg', 'lib/face-api.js', 'lib/three.min.js',
   'be/nen.webp', 'be/nen_sau.webp', 'be/mat_na.png', 'be/ca_vang.webp', 'be/ca_xiem.webp', 'be/ca_koi.webp', 'be/ca_neon.webp',
   ...['tiny_face_detector_model', 'face_landmark_68_tiny_model', 'face_recognition_model']
