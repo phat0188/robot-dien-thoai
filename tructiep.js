@@ -27,7 +27,7 @@ const dangPhat = () => live.nguon.size > 0;
 
 async function batLive() {
   if (live.bat) return;
-  live.bat = true; live.lan = 0; live.phien = null; veNutNoi(); bao('Đang nối…', 0);
+  live.bat = true; live.lanDau = false; live.lan = 0; live.phien = null; veNutNoi(); bao('Đang nối…', 0);
   if (rec) { try { rec.abort(); } catch {} }
   try {
     live.ra ??= new AudioContext(); await live.ra.resume();
@@ -67,7 +67,7 @@ function moKenh() {
   };
 }
 function nhanLive(m) {
-  if (m.setupComplete) { live.san = true; live.moLuc = live.hoatDong = performance.now(); bieuCam('nghe'); bao('Mình nghe đây!', 2500); return; }
+  if (m.setupComplete) { if (!live.lanDau) { live.lanDau = true; thanhDen = performance.now() + 2500; } live.san = true; live.moLuc = live.hoatDong = performance.now(); bieuCam('nghe'); bao('Mình nghe đây! Chạm màn hình khi cần hiện nút.', 3000); return; }
   if (m.sessionResumptionUpdate?.resumable) live.phien = m.sessionResumptionUpdate.newHandle;
   if (m.goAway) { const cu = live.ws; live.ws = null; cu.close(); moKenh(); return; }     // máy chủ sắp đóng: nối lại, giữ cuộc trò chuyện
   if (m.toolCall) lamLenh(m.toolCall.functionCalls || []);
@@ -130,6 +130,11 @@ function tatLive(chu = '') {
   live.mic?.getTracks().forEach(t => t.stop()); live.mic = null; live.vao?.close().catch(() => {}); live.vao = null;
   bieuCam('thuong'); bao(chu, 6000); veNutNoi();
 }
+// Đang trò chuyện thì ẩn thanh nút, chỉ để lại đôi mắt. Xe đang chạy thì vẫn giữ nút Dừng.
+let thanhDen = 0;
+function xemThanh() { const l = document.body.classList; l.toggle('antb', live.bat && live.lanDau && performance.now() > thanhDen && $('bang').hidden); l.toggle('xechay', cheDoTheo || !!tay); }
+function chamKhiNoi() { thanhDen = document.body.classList.contains('antb') ? performance.now() + 5000 : 0; xemThanh(); }      // chạm mặt: hiện nút 5 giây, chạm nữa thì ẩn
+setInterval(xemThanh, 250); addEventListener('DOMContentLoaded', () => $('thanh').addEventListener('pointerdown', () => { if (live.lanDau) thanhDen = performance.now() + 5000; }));
 function veNutNoi() { $('bnoi').textContent = live.bat ? 'Kết thúc' : 'Nói'; $('noi').textContent = live.bat ? 'Kết thúc' : dungLive() ? 'Trò chuyện' : 'Nói'; $('noi').setAttribute('aria-pressed', live.bat); }
 // Im lặng 2 phút thì tự ngắt để khỏi tốn lượt dùng và không thu tiếng mãi
 setInterval(() => { if (live.san && !dangPhat() && performance.now() - live.hoatDong > 120000) tatLive('Mình nghỉ một chút. Chạm vào mặt mình để nói tiếp.'); }, 5000);

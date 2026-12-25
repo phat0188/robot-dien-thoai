@@ -26,10 +26,12 @@ KHI KHÔNG CÓ MẠNG
 Nghe giọng nói và trò chuyện AI thường cần mạng.
 
 SỬA FILE VỀ SAU
-Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v23" thành "robot-v24" (và mọi số 23 đó trong index.html: "Bản 23", "?v=23") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
+Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v24" thành "robot-v25" (và mọi số 24 đó trong index.html: "Bản 24", "?v=24") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
 
 BIỂU CẢM
 Tí có 18 nét mặt. Cài đặt > Biểu cảm: chạm một hình để xem, hoặc bấm "Diễn hết các biểu cảm". Nói: "làm mặt giận", "cười lên", "nháy mắt". Vuốt lên mặt thì Tí ngượng rồi thích, giữ ngón tay thì cười vì nhột, lắc máy thì chóng mặt. Chạm nhanh một cái vẫn là nói chuyện.
+
+Khi đang trò chuyện, thanh nút tự ẩn. Chạm mặt một cái để hiện nút 5 giây, bấm "Kết thúc" để ngừng. Xe đang chạy thì nút Dừng luôn hiện.
 
 CẢNH VUI
 Cáu giận: chạm liên tiếp vào mặt để chọc Tí. Chọc 5 cái thì hai khẩu pháo nước thò ra, chạm chỗ nào Tí phun chỗ đó. Vuốt mặt để dỗ, hoặc để yên vài giây.

@@ -36,6 +36,9 @@ button.do{background:var(--do);color:#2a0500;border-color:transparent;font-weigh
 #cdong{display:none}.cocanh #cdong{display:block}.cocanh #tt,.cocanh #thanh button:not(#noi):not(#dung):not(#cdong){display:none}
 #csnh{flex-wrap:nowrap}.osn{flex:0 1 150px}#ds li{flex-wrap:wrap}
 
+#thanh,#tt{transition:opacity .4s,visibility .4s}.antb #tt,.antb:not(.xechay) #thanh{opacity:0;visibility:hidden}.antb.xechay #thanh button:not(#dung){display:none}
+.antb:not(.xechay):not(.xemca) #loi{top:calc(16px + env(safe-area-inset-top))}
+
 /* Bảng cài đặt */
 #bang{position:fixed;inset:0 0 0 auto;width:min(480px,100%);background:var(--bang);border-left:1px solid var(--vien);display:flex;flex-direction:column;z-index:5}
 #bang header{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--vien)}
@@ -252,18 +255,18 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
     <p id="ttkhoa">Chưa có? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ở Google AI Studio</a></p>
   </div>
   <button id="batdau" class="chinh">Đánh thức robot</button>
-  <p id="phienban">Bản 23 · <a href="moi.html">Lấy bản mới nhất</a></p>
+  <p id="phienban">Bản 24 · <a href="moi.html">Lấy bản mới nhất</a></p>
 </div>
 <button id="banmoi" hidden>Có bản mới, bấm để cập nhật</button>
 <script src="lib/face-api.js"></script>
-<script src="tructiep.js?v=23"></script>
-<script src="app.js?v=23"></script>
-<script src="matti.js?v=23"></script>
-<script src="canh.js?v=23"></script>
-<script src="bien_hinh.js?v=23"></script>
-<script src="dongho.js?v=23"></script>
-<script src="hocbai.js?v=23"></script>
-<script src="thuao.js?v=23"></script>
-<script src="beca.js?v=23"></script>
+<script src="tructiep.js?v=24"></script>
+<script src="app.js?v=24"></script>
+<script src="matti.js?v=24"></script>
+<script src="canh.js?v=24"></script>
+<script src="bien_hinh.js?v=24"></script>
+<script src="dongho.js?v=24"></script>
+<script src="hocbai.js?v=24"></script>
+<script src="thuao.js?v=24"></script>
+<script src="beca.js?v=24"></script>
 </body>
 </html>

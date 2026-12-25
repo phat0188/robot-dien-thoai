@@ -126,7 +126,7 @@ const canhDien = (() => {
     if (!e.detail && !e.clientX) return noiChuyen(); const n = performance.now(), x = e.clientX / dv, y = e.clientY / dv, nhanh = n - chamLuc < 380; chamLuc = n;
     if (dang() === 'sinhnhat') { if (!tatLuc && t - vao > 1.5) { ngatLoi(); tatNen(); } return; }
     if (nhanh || dang() === 'gian' || (choc >= 3 && t - chocLuc < 2.5)) { if (hen) { clearTimeout(hen); hen = 0; if (dang() !== 'gian') bi(x, y); } return bi(x, y); }
-    clearTimeout(hen); hen = setTimeout(() => { hen = 0; noiChuyen(); }, 390);
+    clearTimeout(hen); hen = setTimeout(() => { hen = 0; if (live.bat && live.lanDau) chamKhiNoi(); else noiChuyen(); }, 390);
   }
   const ngatLoi = () => { if (!live.bat) window.speechSynthesis?.cancel(); };
   function lenh(v, a) {
