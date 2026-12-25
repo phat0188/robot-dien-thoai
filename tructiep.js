@@ -11,8 +11,8 @@ const LENH_AI = [{ functionDeclarations: [
     parameters: { type: 'OBJECT', properties: { huong: { type: 'STRING', enum: ['tien', 'lui', 'trai', 'phai'], description: 'tien: đi tới, lui: đi lùi, trai: quay trái, phai: quay phải' } }, required: ['huong'] } },
   { name: 'doi_cam_xuc', description: 'Đổi nét mặt cho hợp với câu chuyện.',
     parameters: { type: 'OBJECT', properties: { cam_xuc: { type: 'STRING', enum: ['vui', 'la'], description: 'vui: vui vẻ, la: ngạc nhiên' } }, required: ['cam_xuc'] } },
-  { name: 'be_ca', description: 'Đại dương ảo trên màn hình của bạn: nhiều loài sinh vật biển, tàu thủy, đàn cá bạn và người chơi cùng nuôi, trò câu cá. Gọi khi nói về cá, nuôi cá, biển, câu cá. Kết quả trả về tình trạng thật, hãy kể theo đúng kết quả đó.',
-    parameters: { type: 'OBJECT', properties: { viec: { type: 'STRING', enum: ['mo', 'dong', 'cau', 'cho_an', 'lau', 'den', 'them', 'dat_ten', 'hoi'], description: 'mo: mở đại dương; dong: đóng; cau: chơi câu cá; cho_an: rắc mồi; lau: dọn rác biển; den: đổi ngày và đêm; them: thả thêm cá; dat_ten: đổi tên cá; hoi: hỏi tình trạng' }, ten: { type: 'STRING', description: 'tên cá hiện tại, khi đổi tên' }, ten_moi: { type: 'STRING', description: 'tên mới, khi đổi tên' } }, required: ['viec'] } }] }];
+  { name: 'be_ca', description: 'Bể cá phong cách đại dương trên màn hình của bạn, bạn và người chơi cùng nuôi, có trò câu cá. Đây cũng là đôi mắt của bạn để nhìn vào bể: gọi viec hoi để biết NGAY LÚC NÀY trong bể có những con gì, ở đâu, đang làm gì. Các con vật di chuyển liên tục nên mỗi lần được hỏi phải gọi lại.',
+    parameters: { type: 'OBJECT', properties: { viec: { type: 'STRING', enum: ['mo', 'dong', 'cau', 'cho_an', 'lau', 'den', 'them', 'dat_ten', 'hoi'], description: 'mo: mở bể; dong: cất bể; cau: chơi câu cá; cho_an: rắc mồi; lau: dọn rác trong bể; den: đổi ngày và đêm; them: thả thêm cá; dat_ten: đổi tên cá; hoi: nhìn vào bể và xem tình trạng' }, ten: { type: 'STRING', description: 'tên cá hiện tại, khi đổi tên' }, ten_moi: { type: 'STRING', description: 'tên mới, khi đổi tên' } }, required: ['viec'] } }] }];
 
 const dungLive = () => cd.nhanh && !!cd.khoa.trim();
 const dangPhat = () => live.nguon.size > 0;
@@ -40,7 +40,7 @@ function moKenh() {
   ws.onopen = () => ws.send(JSON.stringify({ setup: {
     model: 'models/' + cd.mohinhlive.trim(),
     generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: cd.giong } } } },
-    systemInstruction: { parts: [{ text: loiDan() + ' Khi được bảo đi theo, dừng, tới, lùi hoặc quay thì gọi đúng công cụ, đừng chỉ nói. Tin bắt đầu bằng [Robot] là thông tin từ camera, không phải lời người dùng.' }] },
+    systemInstruction: { parts: [{ text: loiDan() + ' Khi được bảo đi theo, dừng, tới, lùi hoặc quay thì gọi đúng công cụ, đừng chỉ nói. Tin bắt đầu bằng [Robot] là thông tin từ camera, không phải lời người dùng. Khi người dùng nhắc tới cá, bể cá, con này, con kia, hoặc hỏi bạn thấy gì trên màn hình, hãy gọi be_ca với viec là hoi trước rồi trả lời theo đúng kết quả; bạn nhìn thấy được bể, đừng nói là không thấy, và đừng bịa thêm con vật không có trong kết quả.' + (beCa.mo ? ' Bể cá đang mở trên màn hình. ' + beCa.thayGi() : '') }] },
     tools: LENH_AI,
     realtimeInputConfig: { automaticActivityDetection: { silenceDurationMs: cd.imlang } },
     inputAudioTranscription: {}, outputAudioTranscription: {},

@@ -92,10 +92,10 @@ async function xuLyCau(cau, tuDong) {
   if (co('đi tới', 'tiến lên', 'đi thẳng', 'tiến tới', 'chạy tới')) return chayNgan('tien', 900, 'Mình đi tới đây.');
   if (co('lùi lại', 'lùi lùi', 'đi lùi', 'lùi')) return chayNgan('lui', 800, 'Mình lùi lại nhé.');
   if (co('cho cá ăn', 'cá ăn')) return noi(beCa.lenh('cho_an').startsWith('Đã') ? 'Mình rắc mồi rồi, xem cá ăn kìa!' : 'Cá còn no lắm.');
-  if (co('lau bể', 'lau kính', 'lau hồ', 'dọn rác', 'dọn biển', 'nhặt rác')) return noi(beCa.lenh('lau').startsWith('Có') ? 'Biển có rác kìa, bạn chạm vào để nhặt nhé.' : 'Biển còn sạch mà.');
-  if (co('tắt bể cá', 'cất bể cá', 'thoát bể cá', 'đóng bể cá', 'đóng đại dương', 'thoát đại dương', 'tắt đại dương')) { beCa.lenh('dong'); return noi('Mình đóng đại dương rồi.'); }
+  if (co('lau bể', 'lau kính', 'lau hồ', 'dọn rác', 'dọn biển', 'nhặt rác')) return noi(beCa.lenh('lau').startsWith('Có') ? 'Bể có rác kìa, bạn chạm vào để nhặt nhé.' : 'Bể còn sạch mà.');
+  if (co('tắt bể cá', 'cất bể cá', 'thoát bể cá', 'đóng bể cá', 'đóng đại dương', 'thoát đại dương', 'tắt đại dương')) { beCa.lenh('dong'); return noi('Mình cất bể cá rồi.'); }
   if (co('câu cá', 'đi câu')) { beCa.lenh('cau'); return noi('Mình đi câu cá thôi!'); }
-  if (co('nuôi cá', 'bể cá', 'hồ cá', 'xem cá', 'đại dương', 'xem biển', 'mở biển')) { beCa.lenh('mo'); return noi('Đại dương của mình đây!'); }
+  if (co('nuôi cá', 'bể cá', 'hồ cá', 'xem cá', 'đại dương', 'xem biển', 'mở biển')) { beCa.lenh('mo'); return noi('Bể cá của mình đây!'); }
   if (co('tôi là ai', 'mình là ai', 'em là ai', 'thầy là ai', 'cô là ai')) {
     const m = mucTieu; return noi(m?.ten ? `Đây là ${m.ten}, mình nhớ mà!` : 'Mình chưa quen bạn. Bạn vào cài đặt để mình ghi nhớ nhé.');
   }
@@ -338,7 +338,7 @@ function loiDan() {
     'Luôn nghe và nói bằng tiếng Việt, kể cả khi nghe không rõ thì cũng hỏi lại bằng tiếng Việt. Trả lời tối đa 3 câu ngắn, dễ đọc thành tiếng, không dùng ký hiệu, danh sách hay biểu tượng. Không chắc thì nói là không chắc. Lời lẽ phù hợp với học sinh.';
 }
 async function goiGemini(cau) {
-  const he = loiDan();
+  const he = loiDan() + (beCa.mo ? ' Màn hình của bạn đang hiện bể cá và bạn nhìn thấy hết. ' + beCa.lenh('hoi') : '');
   const huy = new AbortController(), t = setTimeout(() => huy.abort(), 20000);
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cd.mohinh.trim())}:generateContent`, {

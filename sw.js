@@ -1,6 +1,6 @@
 // Lưu sẵn mọi file để robot mở được khi không có mạng.
 // Sửa index.html hoặc app.js thì tăng số phiên bản này.
-const BO_NHO = 'robot-v16';
+const BO_NHO = 'robot-v17';
 const FILES = ['./', 'index.html', 'app.js', 'tructiep.js', 'micro.js', 'beca.js', 'bien_hinh.js', 'manifest.webmanifest', 'icon.svg', 'lib/face-api.js',
   ...['tiny_face_detector_model', 'face_landmark_68_tiny_model', 'face_recognition_model']
     .flatMap(m => [`model/${m}.bin`, `model/${m}-weights_manifest.json`])];
