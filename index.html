@@ -84,19 +84,17 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
 #mat{padding-bottom:0;padding-top:4vmin;gap:28vmin}
 .con{width:22vmin;height:36vmin}
 #thanh{flex-wrap:wrap}
-#be{position:fixed;inset:0;z-index:2;background:#063e63}
-#bc{width:100%;height:100%;display:block;touch-action:none}
-#bnut{position:absolute;left:0;right:0;top:calc(8px + env(safe-area-inset-top));display:flex;justify-content:center;gap:8px;padding:0 10px;flex-wrap:wrap}
-#bnut button{min-height:42px;padding:6px 14px;background:#041a26;border-color:#2b5568}
-#bnut button[aria-pressed=true]{background:#ffd65c;color:#2b2000;border-color:transparent}
-#btt{position:absolute;left:calc(14px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));font-size:14px;color:#fff;background:rgba(4,20,28,.72);padding:4px 10px;border-radius:10px;pointer-events:none}
-@media(orientation:portrait){.xemca #loi{top:calc(108px + env(safe-area-inset-top));padding:0 10px}}
-#bn{width:100%;height:100%;display:block;touch-action:none}#be.neon{background:#000}#be.neon::after{display:none}#be.neon #bnut button{background:#000;border-color:#1f6f80;color:#c9f8ff}#be.neon #bnut button[aria-pressed=true]{background:#39e6ff;color:#00242b}#be #bnut,#be #btt{transition:opacity .4s}.xemca:has(#be.an) #loi,#be.an #bnut,#be.an #btt{opacity:0;pointer-events:none}
-#be::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 16vmin rgba(0,22,40,.5)}
-#breu{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#bcho{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;background:#0b5a86}
-#bten{position:absolute;left:0;top:0;padding:5px 12px;border-radius:14px;background:rgba(4,20,28,.82);font-weight:600;font-size:15px;white-space:nowrap;pointer-events:none}
-#bnut,#btt{z-index:1}
+#be{position:fixed;inset:0;z-index:2;background:#000}
+#bn{width:100%;height:100%;display:block;touch-action:none}
+#bnut,#bthanh{position:absolute;left:0;right:0;top:calc(8px + env(safe-area-inset-top));display:flex;justify-content:center;gap:8px;padding:0 10px;flex-wrap:wrap;z-index:1}
+#be button{min-height:42px;padding:6px 13px;background:#000;border-color:#1f6f80;color:#c9f8ff}
+#be button[aria-pressed=true],#be #bcau,#be #blai{background:#39e6ff;color:#00242b;border-color:transparent;font-weight:650}
+#bthanh{justify-content:space-between;align-items:center;padding:0 14px;pointer-events:none}#bthanh button{pointer-events:auto}#bdiem{font-size:19px;color:#ffe94a;font-variant-numeric:tabular-nums;text-shadow:0 0 6px #000}
+#be.cau #bnut,#be:not(.cau) #bthanh{display:none}
+#btt{position:absolute;left:calc(14px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));font-size:14px;color:#fff;background:rgba(4,20,28,.72);padding:4px 10px;border-radius:10px;pointer-events:none;z-index:1}
+#bket{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:rgba(0,0,0,.6);padding:16px;overflow:auto}#bket>div{background:#03151b;border:2px solid #39e6ff;border-radius:16px;padding:16px 22px;max-width:480px;display:grid;gap:10px}#bket h2{font-size:30px;color:#ffe94a}#bket p{white-space:pre-line;color:#e8f9fd;font-size:16px}
+#bnut,#btt,.xemca #loi{transition:opacity .4s}#be.an #bnut,#be.an #btt,.xemca:has(#be.an) #loi{opacity:0;pointer-events:none}
+@media(orientation:portrait){.xemca #loi{top:calc(108px + env(safe-area-inset-top));padding:0 10px}#be #bnut{gap:6px}#be #bnut button{padding:6px 9px;font-size:15px}}
 .xemca #loi{z-index:3;text-shadow:0 1px 6px #000,0 0 2px #000}
 .xemca #tt,.xemca #thanh{visibility:hidden}
 #nhapkhoa{width:min(440px,100%);text-align:left;display:grid;gap:6px}#nhapkhoa .hang{flex-wrap:nowrap}#nhapkhoa a{color:var(--mat)}
@@ -144,18 +142,16 @@ textarea{width:100%;font:inherit;color:inherit;padding:8px 12px;border-radius:10
   <button id="theo" aria-pressed="false">Đi theo</button>
   <button id="dung">Dừng</button>
   <button id="hocanh">Cô giáo</button>
-  <button id="ca">Bể cá</button>
+  <button id="ca">Đại dương</button>
   <button id="cai">Cài đặt</button>
 </div>
 
 <div id="be" hidden>
-  <canvas id="bn" hidden aria-label="Bể cá nét neon. Chạm mặt nước để rắc mồi, giữ ngón tay để gọi cá"></canvas>
-  <canvas id="bc" aria-label="Bể cá. Chạm mặt nước để rắc mồi, giữ ngón tay để gọi cá"></canvas>
-  <div id="bnut"><button id="ban">Cho ăn</button><button id="blau" aria-pressed="false">Lau kính</button><button id="bden" aria-pressed="true">Đèn</button><button id="bthem">Thêm cá</button><button id="bkieu">Ảnh thật</button><button id="blat">Lật hình</button><button id="bnoi">Nói</button><button id="bdong">Thoát</button></div>
-  <canvas id="breu"></canvas>
-  <div id="bcho">Đang đổ nước vào bể…</div>
-  <div id="bten" hidden></div>
+  <canvas id="bn" aria-label="Đại dương. Kéo để đi, chạm con vật để xem tên, chạm mặt nước để rắc mồi"></canvas>
+  <div id="bnut"><button id="bcau">Câu cá</button><button id="ban">Cho ăn</button><button id="blau" aria-pressed="false">Dọn rác</button><button id="bthem">Thêm cá</button><button id="bden">Ban đêm</button><button id="blat">Lật hình</button><button id="bnoi">Nói</button><button id="bdong">Thoát</button></div>
+  <div id="bthanh"><b id="bdiem"></b><button id="bthoicau">Dừng câu</button></div>
   <div id="btt"></div>
+  <div id="bket" hidden role="dialog" aria-label="Kết quả câu cá"><div><h2 id="bkq"></h2><p id="bkq2"></p><div class="hang"><button id="blai" class="chinh">Chơi lại</button><button id="bvebien">Về biển</button></div></div></div>
 </div>
 
 <div id="lop" hidden>
@@ -239,15 +235,15 @@ textarea{width:100%;font:inherit;color:inherit;padding:8px 12px;border-radius:10
     <p id="ttkhoa">Chưa có? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ở Google AI Studio</a></p>
   </div>
   <button id="batdau" class="chinh">Đánh thức robot</button>
-  <p id="phienban">Bản 14 · <a href="moi.html">Lấy bản mới nhất</a></p>
+  <p id="phienban">Bản 15 · <a href="moi.html">Lấy bản mới nhất</a></p>
 </div>
 <button id="banmoi" hidden>Có bản mới, bấm để cập nhật</button>
 <script src="lib/face-api.js"></script>
-<script src="tructiep.js?v=14"></script>
-<script src="app.js?v=14"></script>
-<script src="beneon.js?v=14"></script>
-<script src="beca.js?v=14"></script>
-<script src="cogiao.js?v=14"></script>
-<script src="tienganh.js?v=14"></script>
+<script src="tructiep.js?v=15"></script>
+<script src="app.js?v=15"></script>
+<script src="bien_hinh.js?v=15"></script>
+<script src="beca.js?v=15"></script>
+<script src="cogiao.js?v=15"></script>
+<script src="tienganh.js?v=15"></script>
 </body>
 </html>

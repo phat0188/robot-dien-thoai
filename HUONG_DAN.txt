@@ -16,22 +16,23 @@ THỬ LẦN ĐẦU
    Im lặng 2 phút robot tự ngắt. Số giây chờ trả lời hiện trong Cài đặt > AI.
 6. Cài đặt > Robot: xem lệnh "x,trái,phải,xoay,gật" thay đổi khi bấm nút lái, dù chưa có mạch.
 
-NUÔI CÁ ẢO
-Bấm "Bể cá" hoặc nói "nuôi cá". Chạm mặt nước để rắc mồi, giữ ngón tay để gọi cá lại, gõ vào kính cá sẽ giật mình, chạm vào cá để xem tên.
-Cá đói dần cả khi tắt máy (khoảng 36 giờ), nước đục dần (khoảng 4 ngày). Cá không chết, chỉ ủ rũ tới khi được chăm.
+ĐẠI DƯƠNG
+Bấm "Đại dương" hoặc nói "nuôi cá". Kéo màn hình để đi khắp biển, chạm vào con vật để xem tên và điều thú vị, chạm mặt nước để rắc mồi, giữ ngón tay để gọi cá nuôi lại, chạm vào rác để nhặt.
+Câu cá: bấm "Câu cá" hoặc nói "câu cá". Giữ ngón tay để thả câu, nhả ra để cuốn lên, kéo ngang để chèo thuyền. Tránh cá mập và sứa. Rùa, cá heo, cá voi, cá đuối, cá ngựa được bảo vệ nên sẽ được thả.
+Cá đói dần cả khi tắt máy (khoảng 36 giờ), biển có rác dần (khoảng 4 ngày). Cá không chết, chỉ ủ rũ tới khi được chăm.
 
 KHI KHÔNG CÓ MẠNG
 Đã mở một lần thì trang vẫn chạy được khi mất mạng: mắt, nhận diện, đi theo, Bluetooth.
 Nghe giọng nói và trò chuyện AI thường cần mạng.
 
 SỬA FILE VỀ SAU
-Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v14" thành "robot-v15" (và mọi số 14 đó trong index.html: "Bản 14", "?v=14") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
+Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v15" thành "robot-v16" (và mọi số 15 đó trong index.html: "Bản 15", "?v=15") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
 
 LỆNH GỬI XUỐNG YOLO UNO (dùng khi viết chương trình mạch)
 x,<bánh trái -99..99>,<bánh phải -99..99>,<servo xoay 20..160>,<servo gật 80..115>
 Khoảng 7 lệnh mỗi giây. Mạch phải tự dừng bánh nếu quá 0,8 giây không nhận được lệnh.
 
-Phần nhận diện dùng thư viện mã nguồn mở face-api, bể cá dùng three.js (giấy phép trong thư mục lib).
+Phần nhận diện dùng thư viện mã nguồn mở face-api (giấy phép trong thư mục lib).
 
 HỌC TIẾNG ANH: nút Cô giáo, hoặc nói "học tiếng Anh". Bấm Chọn bài để chọn trình độ, cách học, chủ đề, rồi bấm Vào lớp. Từ đã học nằm trong Sổ từ, lưu trong máy và tự nhắc ôn. Số sao là nhận xét của AI, chỉ để tham khảo. Điều khoản Gemini API không cho dùng trong ứng dụng hướng tới người dưới 18 tuổi.
 

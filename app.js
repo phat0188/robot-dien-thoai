@@ -93,9 +93,10 @@ async function xuLyCau(cau, tuDong) {
   if (co('lùi lại', 'lùi lùi', 'đi lùi', 'lùi')) return chayNgan('lui', 800, 'Mình lùi lại nhé.');
   if (co('học tiếng anh', 'dạy tiếng anh', 'luyện tiếng anh', 'cô giáo tiếng anh')) { tiengAnh.mo(); return noi('Cô giáo đây rồi!'); }
   if (co('cho cá ăn', 'cá ăn')) return noi(beCa.lenh('cho_an').startsWith('Đã') ? 'Mình rắc mồi rồi, xem cá ăn kìa!' : 'Cá còn no lắm.');
-  if (co('lau bể', 'lau kính', 'lau hồ')) return noi(beCa.lenh('lau').startsWith('Đã') ? 'Bạn dùng ngón tay chà lên kính nhé.' : 'Kính còn sạch mà.');
-  if (co('tắt bể cá', 'cất bể cá', 'thoát bể cá', 'đóng bể cá')) { beCa.lenh('dong'); return noi('Mình cất bể cá rồi.'); }
-  if (co('nuôi cá', 'bể cá', 'hồ cá', 'xem cá')) { beCa.lenh('mo'); return noi('Bể cá của mình đây!'); }
+  if (co('lau bể', 'lau kính', 'lau hồ', 'dọn rác', 'dọn biển', 'nhặt rác')) return noi(beCa.lenh('lau').startsWith('Có') ? 'Biển có rác kìa, bạn chạm vào để nhặt nhé.' : 'Biển còn sạch mà.');
+  if (co('tắt bể cá', 'cất bể cá', 'thoát bể cá', 'đóng bể cá', 'đóng đại dương', 'thoát đại dương', 'tắt đại dương')) { beCa.lenh('dong'); return noi('Mình đóng đại dương rồi.'); }
+  if (co('câu cá', 'đi câu')) { beCa.lenh('cau'); return noi('Mình đi câu cá thôi!'); }
+  if (co('nuôi cá', 'bể cá', 'hồ cá', 'xem cá', 'đại dương', 'xem biển', 'mở biển')) { beCa.lenh('mo'); return noi('Đại dương của mình đây!'); }
   if (co('tôi là ai', 'mình là ai', 'em là ai', 'thầy là ai', 'cô là ai')) {
     const m = mucTieu; return noi(m?.ten ? `Đây là ${m.ten}, mình nhớ mà!` : 'Mình chưa quen bạn. Bạn vào cài đặt để mình ghi nhớ nhé.');
   }

@@ -12,8 +12,8 @@ const LENH_AI = [{ functionDeclarations: [
   { name: 'doi_cam_xuc', description: 'Đổi nét mặt cho hợp với câu chuyện.',
     parameters: { type: 'OBJECT', properties: { cam_xuc: { type: 'STRING', enum: ['vui', 'la'], description: 'vui: vui vẻ, la: ngạc nhiên' } }, required: ['cam_xuc'] } },
   { name: 'hoc_tieng_anh', description: 'Mở lớp học tiếng Anh với cô giáo. Gọi khi người dùng muốn học hoặc luyện tiếng Anh.' },
-  { name: 'be_ca', description: 'Bể cá ảo trên màn hình của bạn, bạn và người chơi cùng nuôi. Gọi khi nói về cá, nuôi cá, bể cá. Kết quả trả về tình trạng thật của bể, hãy kể theo đúng kết quả đó.',
-    parameters: { type: 'OBJECT', properties: { viec: { type: 'STRING', enum: ['mo', 'dong', 'cho_an', 'lau', 'den', 'them', 'dat_ten', 'hoi'], description: 'mo: mở bể; dong: cất bể; cho_an: rắc mồi; lau: lau kính; den: bật hoặc tắt đèn; them: thả thêm cá; dat_ten: đổi tên cá; hoi: hỏi tình trạng' }, ten: { type: 'STRING', description: 'tên cá hiện tại, khi đổi tên' }, ten_moi: { type: 'STRING', description: 'tên mới, khi đổi tên' } }, required: ['viec'] } }] }];
+  { name: 'be_ca', description: 'Đại dương ảo trên màn hình của bạn: nhiều loài sinh vật biển, tàu thủy, đàn cá bạn và người chơi cùng nuôi, trò câu cá. Gọi khi nói về cá, nuôi cá, biển, câu cá. Kết quả trả về tình trạng thật, hãy kể theo đúng kết quả đó.',
+    parameters: { type: 'OBJECT', properties: { viec: { type: 'STRING', enum: ['mo', 'dong', 'cau', 'cho_an', 'lau', 'den', 'them', 'dat_ten', 'hoi'], description: 'mo: mở đại dương; dong: đóng; cau: chơi câu cá; cho_an: rắc mồi; lau: dọn rác biển; den: đổi ngày và đêm; them: thả thêm cá; dat_ten: đổi tên cá; hoi: hỏi tình trạng' }, ten: { type: 'STRING', description: 'tên cá hiện tại, khi đổi tên' }, ten_moi: { type: 'STRING', description: 'tên mới, khi đổi tên' } }, required: ['viec'] } }] }];
 
 const dungLive = () => cd.nhanh && !!cd.khoa.trim();
 const dangPhat = () => live.nguon.size > 0;
