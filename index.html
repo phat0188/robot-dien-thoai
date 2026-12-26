@@ -57,9 +57,13 @@ input[type=tel]{width:100%;min-height:46px;padding:8px 12px;border-radius:10px;b
 #cl header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}#cl h2{font-size:22px;margin:0}#cl h3{font-size:16px;margin:4px 0 0}#cl p{color:#d3c8c0}
 #clcot{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}#clphai{display:grid;gap:10px}#clhinh{position:sticky;top:0;display:grid;gap:6px}#clcv{width:100%;max-height:calc(100vh - 110px);object-fit:contain;object-position:left top;border-radius:12px;aspect-ratio:4/3}
 #clmuc{min-height:1.4em}#clhai button{flex:1 1 130px;min-height:58px;font-weight:700;padding:8px}#cllua{background:#ff6a2b;color:#260a00;border-color:transparent}#clkhong{background:#4fe3c1;color:#04201a;border-color:transparent}#cl.thu #clhai button{opacity:.45;pointer-events:none}#cltt{color:#ffe58a!important}#cltt:empty{display:none}#cl button:disabled{opacity:.45}
-#clbao{position:fixed;inset:0;z-index:20;background:#b80f00;color:#fff;display:flex;align-items:center;justify-content:center;gap:24px;padding:16px;text-align:center;overflow:auto;box-shadow:inset 0 0 0 10px #ffd23e}#clbao>div{display:grid;gap:12px;justify-items:center}#clbao h1{font-size:clamp(44px,17vmin,92px);line-height:1;margin:0;color:#ffe94a}#clbao p{color:#fff;font-size:clamp(16px,5vmin,24px)}#clbao .hang{justify-content:center}
+#clbao{position:fixed;inset:0;z-index:20;background:#b80f00;color:#fff;display:flex;align-items:center;justify-content:center;gap:24px;padding:16px;text-align:center;overflow:auto;box-shadow:inset 0 0 0 10px #ffd23e}#clbao>div{display:grid;gap:12px;justify-items:center}#clbao h1{font-size:clamp(34px,12.5vmin,84px);line-height:1;margin:0;color:#ffe94a}#clbao p{color:#fff;font-size:clamp(16px,4.6vmin,24px)}#clbao .hang{justify-content:center}
 #clbao a,#clbao button{min-height:52px;padding:12px 20px;border-radius:12px;border:2px solid #fff;background:#fff;color:#8a0b00;font-weight:700;text-decoration:none;font-size:18px;line-height:1.4}#clbao button{background:#7d0a00;color:#fff}#clanh{width:min(34vw,300px);border-radius:12px;border:3px solid #fff;transform:scaleX(-1)}
 @media(orientation:portrait){#clcot{grid-template-columns:1fr}#clhinh{position:static}#clcv{max-height:42vh}#clbao{flex-direction:column}#clanh{width:min(60vw,280px)}}
+
+/* Té ngã */
+#ng{position:fixed;inset:0;z-index:4;background:#000}#ngcv{width:100%;height:100%;object-fit:contain;display:block}#ngtt{position:absolute;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top));background:rgba(0,0,0,.78);padding:8px 18px;border-radius:14px;font-size:clamp(18px,6vmin,30px);max-width:64vw;text-align:center}#ngthoat{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top))}
+#nghoi{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff3d6;color:#2b1a00;padding:14px 18px calc(16px + env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:center;text-align:center;border-top:6px solid #ff9d2e}#nghoi h2{font-size:clamp(24px,8vmin,44px);line-height:1.15;margin:0}#nghoi p{color:#5a3a00;font-size:18px}#nghoi .hang{justify-content:center}#nghoi button{min-height:62px;padding:10px 22px;font-size:20px;font-weight:700;background:#fff;color:#2b1a00;border:2px solid #b87400}#nghoi #nghon{background:#147a3d;color:#fff;border-color:transparent}#nghoi #nghgiup{background:#c41e0a;color:#fff;border-color:transparent}
 
 /* Bảng cài đặt */
 #bang{position:fixed;inset:0 0 0 auto;width:min(480px,100%);background:var(--bang);border-left:1px solid var(--vien);display:flex;flex-direction:column;z-index:5}
@@ -235,11 +239,14 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
   </div>
 </div>
 <div id="clbao" hidden role="alertdialog" aria-label="Báo động có lửa">
-  <div><h1>CÓ LỬA!</h1><p>Mọi người tránh xa và ra ngoài ngay.</p><p id="clgio"></p>
+  <div><h1 id="clten">CÓ LỬA!</h1><p id="clphu">Mọi người tránh xa và ra ngoài ngay.</p><p id="clgio"></p>
   <div class="hang"><a id="clnha" href="tel:">Gọi người nhà</a><a id="cl114" href="tel:114">Gọi 114</a></div>
   <div class="hang"><button id="cltat">Tắt chuông</button><button id="clnham">Báo nhầm, dạy Tí</button></div></div>
   <canvas id="clanh"></canvas>
 </div>
+
+<div id="ng" hidden role="dialog" aria-label="Tí nhìn dáng người"><canvas id="ngcv"></canvas><b id="ngtt" aria-live="polite"></b><button id="ngthoat">Thoát</button></div>
+<div id="nghoi" hidden role="alertdialog" aria-labelledby="nghchu"><h2 id="nghchu"></h2><p id="nghdem"></p><div class="hang"><button id="nghon">Tôi không sao</button><button id="nghgiup">Cần giúp</button><button id="nghnghi">Tôi nằm nghỉ</button></div></div>
 
 <div id="gh" hidden><div id="ghm"></div></div>
 
@@ -290,6 +297,17 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
       <button id="clthu">Thử chuông báo động</button>
       <p>Đây là phần minh họa, không thay được đầu báo cháy, đầu báo khói và người trông bếp.</p>
     </section>
+    <section data-t="Té ngã" hidden>
+      <label class="ngang"><input type="checkbox" id="tnbat">Trông người té ngã</label>
+      <p id="tntt">Thấy người nằm trên sàn, Tí dừng bánh rồi hỏi thăm. Không ai trả lời thì Tí hú chuông gọi mọi người.</p>
+      <button id="tnxem" class="chinh">Xem Tí nhìn dáng người</button>
+      <label>Tí gọi người được trông là<input type="text" id="tngoi" maxlength="20" autocomplete="off" placeholder="ông bà"></label>
+      <label>Nằm bao lâu thì hỏi thăm<select id="tncho"><option value="3">3 giây</option><option value="5">5 giây</option><option value="10">10 giây</option><option value="20">20 giây</option></select></label>
+      <label>Chờ trả lời bao lâu<select id="tndap"><option value="10">10 giây</option><option value="20">20 giây</option><option value="30">30 giây</option></select></label>
+      <label>Số điện thoại người nhà<input type="tel" id="tnsdt" maxlength="16" autocomplete="off" placeholder="Hiện nút gọi khi báo động"></label>
+      <button id="tnthu">Thử chuông báo té ngã</button>
+      <p>Tí chỉ thấy người trong tầm nhìn của camera và khi trang đang mở. Chỗ tối, bị bàn ghế che, hoặc người nằm chĩa thẳng đầu hay chân về phía Tí thì dễ bỏ sót. Đây là phần minh họa, không thay người chăm sóc.</p>
+    </section>
     <section data-t="Biểu cảm" hidden>
       <p>Chạm một hình để Tí làm mặt đó.</p>
       <button id="bcdien">Diễn hết các biểu cảm</button>
@@ -321,21 +339,23 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
     <p id="ttkhoa">Chưa có? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ở Google AI Studio</a></p>
   </div>
   <button id="batdau" class="chinh">Đánh thức robot</button>
-  <p id="phienban">Bản 26 · <a href="moi.html">Lấy bản mới nhất</a></p>
+  <p id="phienban">Bản 27 · <a href="moi.html">Lấy bản mới nhất</a></p>
 </div>
 <button id="banmoi" hidden>Có bản mới, bấm để cập nhật</button>
 <script src="lib/face-api.js"></script>
-<script src="tructiep.js?v=26"></script>
-<script src="app.js?v=26"></script>
-<script src="matti.js?v=26"></script>
-<script src="canh.js?v=26"></script>
-<script src="tienganh.js?v=26"></script>
-<script src="lualoi.js?v=26"></script>
-<script src="canhlua.js?v=26"></script>
-<script src="bien_hinh.js?v=26"></script>
-<script src="dongho.js?v=26"></script>
-<script src="hocbai.js?v=26"></script>
-<script src="thuao.js?v=26"></script>
-<script src="beca.js?v=26"></script>
+<script src="tructiep.js?v=27"></script>
+<script src="app.js?v=27"></script>
+<script src="matti.js?v=27"></script>
+<script src="canh.js?v=27"></script>
+<script src="tienganh.js?v=27"></script>
+<script src="lualoi.js?v=27"></script>
+<script src="canhlua.js?v=27"></script>
+<script src="dangloi.js?v=27"></script>
+<script src="tenga.js?v=27"></script>
+<script src="bien_hinh.js?v=27"></script>
+<script src="dongho.js?v=27"></script>
+<script src="hocbai.js?v=27"></script>
+<script src="thuao.js?v=27"></script>
+<script src="beca.js?v=27"></script>
 </body>
 </html>

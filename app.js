@@ -73,6 +73,7 @@ const coTu = (cau, tu) => (` ${cau.toLowerCase().normalize('NFC').replace(/[^\p{
 const coLenhDung = c => ['dừng', 'dừng lại', 'đứng lại', 'stop'].some(t => coTu(c, t));
 
 async function xuLyCau(cau, tuDong) {
+  if (teNga.hoi || teNga.keuCuu(cau)) { bao(cau, 2500); teNga.nghe(cau); return; }      // đang hỏi thăm người nằm thì không cần gọi tên robot
   if (tuDong) {
     const goi = coTu(cau, cd.tenrobot) || coTu(cau, 'robot') || coTu(cau, 'rô bốt');
     if (!goi && performance.now() > chatDen && !coLenhDung(cau)) return;
@@ -82,6 +83,7 @@ async function xuLyCau(cau, tuDong) {
   const co = (...ds) => ds.some(t => coTu(cau, t));
   if (coTu(cau, 'tạm dừng') && hocBai.khoa()) { dungHan(); return noi(hocBai.nghe(cau)); }
   if (coLenhDung(cau)) { dungHan(); return noi('Dạ, mình dừng rồi.'); }
+  { const h = teNga.nghe(cau); if (h != null) return h && noi(h); }
   { const h = canhLua.nghe(cau); if (h != null) return h && noi(h); }
   { const h = tiengAnh.nghe(cau); if (h != null) return h && noi(h); }
   { const h = canhDien.nghe(cau); if (h != null) return h && noi(h); }

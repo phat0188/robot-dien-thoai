@@ -45,3 +45,7 @@ Bánh xe từ -99 đến 99, servo xoay từ 20 đến 160, servo gật từ 80 
 ## Canh lửa
 
 `lualoi.js` tìm vùng có màu lửa, đo 20 đặc trưng trong khoảng 1,6 giây rồi chấm điểm bằng hồi quy logistic. Phần học sẵn dùng [FURG Fire Dataset](https://github.com/steffensbola/furg-fire-dataset) (Hüttner, Steffens và cộng sự) và [Intel sample-videos](https://github.com/intel-iot-devkit/sample-videos). Chỉ là phần minh họa, không thay đầu báo cháy.
+
+## Trông người té ngã
+
+`dangloi.js` dùng MoveNet Lightning (Google, Apache 2.0; bản chuyển đổi trong [@vladmandic/human-models](https://github.com/vladmandic/human-models), MIT) để tìm 17 điểm trên cơ thể, rồi hồi quy logistic trên 9 con số tả tư thế. Phần phân biệt nằm được học và thử trên video té ngã mô phỏng. `tenga.js` hỏi thăm trước khi báo động. Chỉ là phần minh họa, không thay người chăm sóc.

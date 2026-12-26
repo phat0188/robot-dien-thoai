@@ -26,7 +26,7 @@ KHI KHÔNG CÓ MẠNG
 Nghe giọng nói và trò chuyện AI thường cần mạng.
 
 SỬA FILE VỀ SAU
-Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v26" thành "robot-v27" (và mọi số 26 đó trong index.html: "Bản 26", "?v=26") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
+Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v27" thành "robot-v28" (và mọi số 27 đó trong index.html: "Bản 27", "?v=27") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
 
 BIỂU CẢM
 Tí có 18 nét mặt. Cài đặt > Biểu cảm: chạm một hình để xem, hoặc bấm "Diễn hết các biểu cảm". Nói: "làm mặt giận", "cười lên", "nháy mắt". Vuốt lên mặt thì Tí ngượng rồi thích, giữ ngón tay thì cười vì nhột, lắc máy thì chóng mặt. Chạm nhanh một cái vẫn là nói chuyện.
@@ -36,6 +36,11 @@ Khi đang trò chuyện, thanh nút tự ẩn. Chạm mặt một cái để hi�
 LUYỆN NÓI TIẾNG ANH
 Bấm "Tiếng Anh" hoặc nói "luyện nói tiếng Anh". Chọn trình độ, tình huống rồi bấm "Bắt đầu nói". Tí nói trước, sửa mỗi lần một lỗi và hiện câu đúng kèm nghĩa ở mép dưới. Bí thì nói tiếng Việt, hoặc chạm mặt rồi bấm "Gợi ý", "Nói chậm lại". Bấm "Kết thúc" để xem số phút và các câu cần nhớ, chạm vào câu để nghe lại.
 Cần mạng và khóa Gemini. Google chỉ cho người từ 18 tuổi dùng khóa này, nên người lớn cần đứng ra dùng.
+
+TRÔNG NGƯỜI TÉ NGÃ
+Cài đặt > Té ngã > "Xem Tí nhìn dáng người" để thử Tí có thấy người nằm không. Bật "Trông người té ngã", hoặc nói "trông ông bà giúp mình".
+Tí thấy người nằm vài giây thì hỏi "Ông bà ơi, có sao không?". Đáp "không sao" hoặc đứng dậy thì thôi. Kêu "cứu", "đau" hoặc không trả lời thì Tí báo động. Nói "đang nằm nghỉ" thì Tí im 30 phút.
+Tập té phải có nệm, có người lớn đỡ, đừng để ông bà tập té. Đừng bấm "Gọi 115" khi đang thử.
 
 CANH LỬA BẰNG CAMERA
 Cài đặt > Canh lửa > "Dạy Tí nhận ra lửa". Người lớn thắp nến trên đĩa sứ, để máy đứng yên cách khoảng nửa mét, bấm "Đây là LỬA" rồi chờ 8 giây. Sau đó cho Tí nhìn đèn vàng, áo cam, ti vi và bấm "KHÔNG phải lửa". Mỗi loại dạy ít nhất 3 lần, đổi góc và khoảng cách.
