@@ -26,7 +26,7 @@ KHI KHÔNG CÓ MẠNG
 Nghe giọng nói và trò chuyện AI thường cần mạng.
 
 SỬA FILE VỀ SAU
-Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v32" thành "robot-v33" (và mọi số 32 đó trong index.html: "Bản 32", "?v=32") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
+Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v33" thành "robot-v34" (và mọi số 33 đó trong index.html: "Bản 33", "?v=33") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
 
 BIỂU CẢM
 Tí có 18 nét mặt. Cài đặt > Biểu cảm: chạm một hình để xem, hoặc bấm "Diễn hết các biểu cảm". Nói: "làm mặt giận", "cười lên", "nháy mắt". Vuốt lên mặt thì Tí ngượng rồi thích, giữ ngón tay thì cười vì nhột, lắc máy thì chóng mặt. Chạm nhanh một cái vẫn là nói chuyện.
@@ -44,6 +44,10 @@ Nói chuyện: trên máy xem bấm "Gọi về nhà". Tí đổ chuông, ngư�
 Nói "nhắm mắt lại" hoặc bấm "Nhắm mắt" là ngắt ngay trong 30 phút. Nhập sai PIN 5 lần thì Tí khóa 10 phút.
 Dùng 4G không nối được: tạo tài khoản miễn phí ở metered.ca/tools/openrelay, chép đoạn "ICE Servers" dán vào ô "Máy chủ trung chuyển".
 Khi sửa kenhxa.js nhớ đổi số ?v= trong cả xem.html.
+
+NHÌN NGƯỜI VÀ ĐỒ VẬT (nhin.js)
+Hỏi "em thấy gì", "có bao nhiêu người", "đây là cái gì", "đọc chữ này giúp". Có khóa AI và có mạng thì gửi một tấm hình cho Gemini. Không có thì Tí tự nhìn bằng model/ssdlite-coco (SSDLite MobileNet v2, TensorFlow, giấy phép Apache 2.0), nhận 80 loại vật.
+Cài đặt > Nhìn vật: xem khung nhận diện, hỏi thử, tắt việc gửi hình.
 
 TRÔNG NGƯỜI TÉ NGÃ
 Cài đặt > Té ngã > "Xem Tí nhìn dáng người" để thử Tí có thấy người nằm không. Bật "Trông người té ngã", hoặc nói "trông ông bà giúp mình".

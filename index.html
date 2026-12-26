@@ -63,6 +63,7 @@ input[type=tel]{width:100%;min-height:46px;padding:8px 12px;border-radius:10px;b
 
 /* Té ngã */
 #ng{position:fixed;inset:0;z-index:4;background:#000}#ngcv{width:100%;height:100%;object-fit:contain;display:block}#ngtt{position:absolute;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top));background:rgba(0,0,0,.78);padding:8px 18px;border-radius:14px;font-size:clamp(18px,6vmin,30px);max-width:64vw;text-align:center}#ngthoat{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top))}
+#nh{position:fixed;inset:0;z-index:4;background:#000}#nhcv{width:100%;height:100%;object-fit:contain;display:block}#nhtt{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.78);padding:8px 16px calc(10px + env(safe-area-inset-bottom));font-size:clamp(17px,5.4vmin,26px);line-height:1.3;text-align:center}#nhthoat{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top))}
 #nghoi{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff3d6;color:#2b1a00;padding:14px 18px calc(16px + env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:center;text-align:center;border-top:6px solid #ff9d2e}#nghoi h2{font-size:clamp(24px,8vmin,44px);line-height:1.15;margin:0}#nghoi p{color:#5a3a00;font-size:18px}#nghoi .hang{justify-content:center}#nghoi button{min-height:62px;padding:10px 22px;font-size:20px;font-weight:700;background:#fff;color:#2b1a00;border:2px solid #b87400}#nghoi #nghon{background:#147a3d;color:#fff;border-color:transparent}#nghoi #nghgiup{background:#c41e0a;color:#fff;border-color:transparent}
 
 /* Xem từ xa */
@@ -251,6 +252,7 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
   <canvas id="clanh"></canvas>
 </div>
 
+<div id="nh" hidden role="dialog" aria-label="Tí nhìn người và đồ vật"><canvas id="nhcv"></canvas><b id="nhtt" aria-live="off"></b><button id="nhthoat">Thoát</button></div>
 <div id="ng" hidden role="dialog" aria-label="Tí nhìn dáng người"><canvas id="ngcv"></canvas><b id="ngtt" aria-live="polite"></b><button id="ngthoat">Thoát</button></div>
 <div id="nghoi" hidden role="alertdialog" aria-labelledby="nghchu"><h2 id="nghchu"></h2><p id="nghdem"></p><div class="hang"><button id="nghon">Tôi không sao</button><button id="nghgiup">Cần giúp</button><button id="nghnghi">Tôi nằm nghỉ</button></div></div>
 
@@ -318,6 +320,14 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
       <button id="tnthu">Thử chuông báo té ngã</button>
       <p>Tí chỉ thấy người trong tầm nhìn của camera và khi trang đang mở. Chỗ tối, bị bàn ghế che, hoặc người nằm chĩa thẳng đầu hay chân về phía Tí thì dễ bỏ sót. Đây là phần minh họa, không thay người chăm sóc.</p>
     </section>
+    <section data-t="Nhìn vật" hidden>
+      <p>Hỏi Tí: "Tí ơi, em thấy gì?", "Có bao nhiêu người?", "Thầy đang cầm gì?", "Đọc chữ này giúp".</p>
+      <button id="nhxem" class="chinh">Xem Tí nhìn người và đồ vật</button>
+      <button id="nhthu">Hỏi thử: Tí đang thấy gì?</button>
+      <p id="nhkq" aria-live="polite"></p>
+      <label class="ngang"><input type="checkbox" id="nhgui">Gửi hình cho AI khi có người hỏi</label>
+      <p>Bật: mỗi câu hỏi gửi một tấm hình cho Google để trả lời kỹ hơn. Tắt: Tí tự nhìn, hình không rời máy, chỉ biết 80 loại vật quen thuộc.</p>
+    </section>
     <section data-t="Xem từ xa" hidden>
       <label class="ngang"><input type="checkbox" id="mxbat">Cho người nhà xem camera từ xa</label>
       <p id="mxtt" aria-live="polite"></p>
@@ -364,26 +374,26 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
     <p id="ttkhoa">Chưa có? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ở Google AI Studio</a></p>
   </div>
   <button id="batdau" class="chinh">Đánh thức robot</button>
-  <p id="phienban">Bản 32 · <a href="moi.html">Lấy bản mới nhất</a></p>
+  <p id="phienban">Bản 33 · <a href="moi.html">Lấy bản mới nhất</a></p>
 </div>
 <button id="banmoi" hidden>Có bản mới, bấm để cập nhật</button>
 <script src="lib/face-api.js"></script>
-<script src="tructiep.js?v=32"></script>
-<script src="app.js?v=32"></script>
-<script src="matti.js?v=32"></script>
-<script src="canh.js?v=32"></script>
-<script src="tienganh.js?v=32"></script>
-<script src="lualoi.js?v=32"></script>
-<script src="canhlua.js?v=32"></script>
-<script src="dangloi.js?v=32"></script>
-<script src="tenga.js?v=32"></script>
+<script src="tructiep.js?v=33"></script>
+<script src="app.js?v=33"></script>
+<script src="matti.js?v=33"></script>
+<script src="canh.js?v=33"></script>
+<script src="tienganh.js?v=33"></script>
+<script src="lualoi.js?v=33"></script>
+<script src="canhlua.js?v=33"></script>
+<script src="dangloi.js?v=33"></script>
+<script src="tenga.js?v=33"></script>
 <script src="lib/qrcode.js"></script>
-<script src="kenhxa.js?v=32"></script>
-<script src="mattuxa.js?v=32"></script>
-<script src="bien_hinh.js?v=32"></script>
-<script src="dongho.js?v=32"></script>
-<script src="hocbai.js?v=32"></script>
-<script src="thuao.js?v=32"></script>
-<script src="beca.js?v=32"></script>
+<script src="kenhxa.js?v=33"></script>
+<script src="mattuxa.js?v=33"></script><script src="nhin.js?v=33"></script>
+<script src="bien_hinh.js?v=33"></script>
+<script src="dongho.js?v=33"></script>
+<script src="hocbai.js?v=33"></script>
+<script src="thuao.js?v=33"></script>
+<script src="beca.js?v=33"></script>
 </body>
 </html>

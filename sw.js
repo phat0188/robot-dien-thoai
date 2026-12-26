@@ -1,9 +1,9 @@
 // Lưu sẵn mọi file để robot mở được khi không có mạng.
 // Sửa index.html hoặc app.js thì tăng số phiên bản này.
-const BO_NHO = 'robot-v32';
-const FILES = ['./', 'index.html', 'app.js', 'tructiep.js', 'micro.js', 'beca.js', 'dongho.js', 'thuao.js', 'hocbai.js', 'matti.js', 'canh.js', 'tienganh.js', 'lualoi.js', 'canhlua.js', 'dangloi.js', 'tenga.js', 'kenhxa.js', 'mattuxa.js', 'xem.html', 'bien_hinh.js', 'manifest.webmanifest', 'icon.svg', 'lib/face-api.js', 'lib/qrcode.js',
+const BO_NHO = 'robot-v33';
+const FILES = ['./', 'index.html', 'app.js', 'tructiep.js', 'micro.js', 'beca.js', 'dongho.js', 'thuao.js', 'hocbai.js', 'matti.js', 'canh.js', 'tienganh.js', 'lualoi.js', 'canhlua.js', 'dangloi.js', 'tenga.js', 'kenhxa.js', 'mattuxa.js', 'nhin.js', 'xem.html', 'bien_hinh.js', 'manifest.webmanifest', 'icon.svg', 'lib/face-api.js', 'lib/qrcode.js',
   ...['nang', 'may', 'mua', 'dong', 'suong', 'dem', 'bieutuong'].map(t => `troi/${t}.webp`),
-  'model/movenet-lightning.bin', 'model/movenet-lightning.json',
+  'model/ssdlite-coco.bin', 'model/ssdlite-coco.json', 'model/movenet-lightning.bin', 'model/movenet-lightning.json',
   ...['tiny_face_detector_model', 'face_landmark_68_tiny_model', 'face_recognition_model']
     .flatMap(m => [`model/${m}.bin`, `model/${m}-weights_manifest.json`])];
 // File nặng ít đổi thì chép lại từ bản cũ cho nhanh. Nếu thay nội dung của chúng, hãy đổi luôn tên file.

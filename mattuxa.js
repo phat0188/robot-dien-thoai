@@ -82,5 +82,5 @@ const matXa = (() => {
     setInterval(() => { for (const x of nguoiXem.values()) if (x.noi) tinh(x); if (chuong && !chuong.dang && khan()) nghe3(true); if (cuoc) { const s = Math.floor((performance.now() - cuoc.tu) / 1000); $('mxgio').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; } if (!$('bang').hidden) ve(); }, 1500); addEventListener('online', () => S.bat && !kenh?.song && moMang()); document.addEventListener('visibilitychange', () => { if (document.hidden) for (const id of [...nguoiXem.keys()]) ngat(id, 'ngu'); }); ve(); if (S.bat) moMang();
   }
   addEventListener('DOMContentLoaded', gan); if (document.readyState !== 'loading') gan();
-  return { lenh, nghe: nghe2, traLoi, get chuong() { return !!chuong; }, get goi() { return !!cuoc; }, thu: { S, docTurn, moMang, lienKet, datBat, get song() { return kenh?.song || 0; }, get xem() { return [...nguoiXem.values()]; }, get khoaDen() { return khoaDen; }, moKhoaSai() { khoaDen = 0; } } };
+  return { lenh, nghe: nghe2, traLoi, get chuong() { return !!chuong; }, get goi() { return !!cuoc; }, get nham() { return performance.now() < nham; }, thu: { S, docTurn, moMang, lienKet, datBat, get song() { return kenh?.song || 0; }, get xem() { return [...nguoiXem.values()]; }, get khoaDen() { return khoaDen; }, moKhoaSai() { khoaDen = 0; } } };
 })();

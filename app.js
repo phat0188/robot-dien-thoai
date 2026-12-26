@@ -93,6 +93,7 @@ async function xuLyCau(cau, tuDong) {
   { const h = canhDien.nghe(cau); if (h != null) return h && noi(h); }
   { const h = matTi.nghe(cau); if (h != null) return h && noi(h); }
   { const h = hocBai.nghe(cau); if (h != null) return h && noi(h); }
+  { const h = await matNhin.nghe(cau); if (h != null) return h && noi(h); }
   if (co('theo tôi', 'theo mình', 'theo thầy', 'theo cô', 'theo em', 'theo tớ', 'đi theo')) return batTheo();
   if (co('quay trái', 'rẽ trái', 'sang trái')) return chayNgan('trai', 600, 'Mình quay trái.');
   if (co('quay phải', 'rẽ phải', 'sang phải')) return chayNgan('phai', 600, 'Mình quay phải.');

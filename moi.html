@@ -9,7 +9,7 @@
     await fetch('sw.js', { cache: 'reload' }).then(r => { if (!r.ok) throw 0; });     // chưa có mạng thì giữ nguyên bản cũ
     for (const r of await navigator.serviceWorker?.getRegistrations() ?? []) if (r.scope === new URL('./', location).href) await r.unregister();
     for (const k of await caches.keys()) if (k.startsWith('robot-')) await caches.delete(k);
-    await Promise.all(['./', 'index.html', 'app.js', 'tructiep.js', 'micro.js', 'beca.js', 'dongho.js', 'thuao.js', 'hocbai.js', 'matti.js', 'canh.js', 'tienganh.js', 'lualoi.js', 'canhlua.js', 'dangloi.js', 'tenga.js', 'kenhxa.js', 'mattuxa.js', 'xem.html', 'bien_hinh.js'].map(f => fetch(f, { cache: 'reload' }).then(r => r.arrayBuffer())));
+    await Promise.all(['./', 'index.html', 'app.js', 'tructiep.js', 'micro.js', 'beca.js', 'dongho.js', 'thuao.js', 'hocbai.js', 'matti.js', 'canh.js', 'tienganh.js', 'lualoi.js', 'canhlua.js', 'dangloi.js', 'tenga.js', 'kenhxa.js', 'mattuxa.js', 'nhin.js', 'xem.html', 'bien_hinh.js'].map(f => fetch(f, { cache: 'reload' }).then(r => r.arrayBuffer())));
     location.replace('./?moi=' + Date.now());
   } catch { document.getElementById('t').innerHTML = 'Chưa lấy được bản mới. Kiểm tra mạng rồi <a href="moi.html">thử lại</a>.'; }
 })();
