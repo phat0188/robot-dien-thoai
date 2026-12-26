@@ -82,6 +82,7 @@ async function xuLyCau(cau, tuDong) {
   const co = (...ds) => ds.some(t => coTu(cau, t));
   if (coTu(cau, 'tạm dừng') && hocBai.khoa()) { dungHan(); return noi(hocBai.nghe(cau)); }
   if (coLenhDung(cau)) { dungHan(); return noi('Dạ, mình dừng rồi.'); }
+  { const h = canhLua.nghe(cau); if (h != null) return h && noi(h); }
   { const h = tiengAnh.nghe(cau); if (h != null) return h && noi(h); }
   { const h = canhDien.nghe(cau); if (h != null) return h && noi(h); }
   { const h = matTi.nghe(cau); if (h != null) return h && noi(h); }

@@ -1,7 +1,7 @@
 // Lưu sẵn mọi file để robot mở được khi không có mạng.
 // Sửa index.html hoặc app.js thì tăng số phiên bản này.
-const BO_NHO = 'robot-v25';
-const FILES = ['./', 'index.html', 'app.js', 'tructiep.js', 'micro.js', 'beca.js', 'dongho.js', 'thuao.js', 'hocbai.js', 'matti.js', 'canh.js', 'tienganh.js', 'bien_hinh.js', 'manifest.webmanifest', 'icon.svg', 'lib/face-api.js',
+const BO_NHO = 'robot-v26';
+const FILES = ['./', 'index.html', 'app.js', 'tructiep.js', 'micro.js', 'beca.js', 'dongho.js', 'thuao.js', 'hocbai.js', 'matti.js', 'canh.js', 'tienganh.js', 'lualoi.js', 'canhlua.js', 'bien_hinh.js', 'manifest.webmanifest', 'icon.svg', 'lib/face-api.js',
   ...['nang', 'may', 'mua', 'dong', 'suong', 'dem', 'bieutuong'].map(t => `troi/${t}.webp`),
   ...['tiny_face_detector_model', 'face_landmark_68_tiny_model', 'face_recognition_model']
     .flatMap(m => [`model/${m}.bin`, `model/${m}-weights_manifest.json`])];

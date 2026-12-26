@@ -51,6 +51,16 @@ button.do{background:var(--do);color:#2a0500;border-color:transparent;font-weigh
 
 #ta.xong header,#ta.xong #taloi{order:-2}#ta.xong #tanho{order:-1}@media(orientation:portrait){.dangta #thanh{gap:6px;padding:0 6px}.dangta #thanh button{padding:6px 9px;font-size:15px}}
 
+/* Canh lửa */
+input[type=tel]{width:100%;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--vien);background:#0b0e0f}
+#cl{position:fixed;inset:0;z-index:4;background:#0d0b0a;overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 28px calc(16px + env(safe-area-inset-left))}
+#cl header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}#cl h2{font-size:22px;margin:0}#cl h3{font-size:16px;margin:4px 0 0}#cl p{color:#d3c8c0}
+#clcot{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}#clphai{display:grid;gap:10px}#clhinh{position:sticky;top:0;display:grid;gap:6px}#clcv{width:100%;max-height:calc(100vh - 110px);object-fit:contain;object-position:left top;border-radius:12px;aspect-ratio:4/3}
+#clmuc{min-height:1.4em}#clhai button{flex:1 1 130px;min-height:58px;font-weight:700;padding:8px}#cllua{background:#ff6a2b;color:#260a00;border-color:transparent}#clkhong{background:#4fe3c1;color:#04201a;border-color:transparent}#cl.thu #clhai button{opacity:.45;pointer-events:none}#cltt{color:#ffe58a!important}#cltt:empty{display:none}#cl button:disabled{opacity:.45}
+#clbao{position:fixed;inset:0;z-index:20;background:#b80f00;color:#fff;display:flex;align-items:center;justify-content:center;gap:24px;padding:16px;text-align:center;overflow:auto;box-shadow:inset 0 0 0 10px #ffd23e}#clbao>div{display:grid;gap:12px;justify-items:center}#clbao h1{font-size:clamp(44px,17vmin,92px);line-height:1;margin:0;color:#ffe94a}#clbao p{color:#fff;font-size:clamp(16px,5vmin,24px)}#clbao .hang{justify-content:center}
+#clbao a,#clbao button{min-height:52px;padding:12px 20px;border-radius:12px;border:2px solid #fff;background:#fff;color:#8a0b00;font-weight:700;text-decoration:none;font-size:18px;line-height:1.4}#clbao button{background:#7d0a00;color:#fff}#clanh{width:min(34vw,300px);border-radius:12px;border:3px solid #fff;transform:scaleX(-1)}
+@media(orientation:portrait){#clcot{grid-template-columns:1fr}#clhinh{position:static}#clcv{max-height:42vh}#clbao{flex-direction:column}#clanh{width:min(60vw,280px)}}
+
 /* Bảng cài đặt */
 #bang{position:fixed;inset:0 0 0 auto;width:min(480px,100%);background:var(--bang);border-left:1px solid var(--vien);display:flex;flex-direction:column;z-index:5}
 #bang header{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--vien)}
@@ -207,6 +217,30 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
   <div id="tanho"><h3>Câu cần nhớ</h3><div id="tacau"></div></div>
 </div>
 
+<div id="cl" hidden role="dialog" aria-label="Dạy Tí nhận ra lửa">
+  <header><h2>Dạy Tí nhận ra lửa</h2><button id="clthoat">Thoát</button></header>
+  <div id="clcot">
+    <div id="clhinh"><canvas id="clcv"></canvas><b id="clmuc" aria-live="polite"></b></div>
+    <div id="clphai">
+      <div class="hang" id="clhai"><button id="cllua">Đây là LỬA</button><button id="clkhong">KHÔNG phải lửa</button></div>
+      <p id="cltt" aria-live="polite"></p>
+      <p id="clso"></p>
+      <h3>Độ nhạy</h3><div id="clnhay" class="tachip"></div>
+      <label class="ngang"><input type="checkbox" id="clbat2">Canh lửa khi thoát màn hình này</label>
+      <p><b>Dạy lửa:</b> người lớn thắp nến trên đĩa sứ, xa rèm và giấy, có sẵn nước. Để máy đứng yên cách khoảng nửa mét, bấm nút rồi chờ 8 giây.</p>
+      <p><b>Dạy không phải lửa:</b> cho Tí nhìn đèn vàng, áo cam, ti vi, nắng trên sàn gỗ, mỗi thứ một lần.</p>
+      <div class="hang"><button id="clbo">Bỏ lần gần nhất</button><button id="clxoa">Xóa hết mẫu</button></div>
+      <p>Tí chỉ lưu các con số đo được, không lưu hình.</p>
+    </div>
+  </div>
+</div>
+<div id="clbao" hidden role="alertdialog" aria-label="Báo động có lửa">
+  <div><h1>CÓ LỬA!</h1><p>Mọi người tránh xa và ra ngoài ngay.</p><p id="clgio"></p>
+  <div class="hang"><a id="clnha" href="tel:">Gọi người nhà</a><a id="cl114" href="tel:114">Gọi 114</a></div>
+  <div class="hang"><button id="cltat">Tắt chuông</button><button id="clnham">Báo nhầm, dạy Tí</button></div></div>
+  <canvas id="clanh"></canvas>
+</div>
+
 <div id="gh" hidden><div id="ghm"></div></div>
 
 <aside id="bang" hidden aria-label="Cài đặt">
@@ -248,6 +282,14 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
       <label>Tên mô hình hỏi đáp thường<input type="text" id="c-mohinh" autocomplete="off"></label>
       <p>Khóa chỉ lưu trong điện thoại này. Đừng ghi khóa vào file rồi đưa lên GitHub. Không có khóa, robot vẫn hiểu các lệnh di chuyển và vài câu cơ bản.</p>
     </section>
+    <section data-t="Canh lửa" hidden>
+      <label class="ngang"><input type="checkbox" id="clbat">Canh lửa bằng camera</label>
+      <p>Thấy lửa vài giây liền, Tí dừng bánh, hú chuông và gọi mọi người. Chỉ canh khi trang đang mở, màn hình sáng và camera nhìn thấy ngọn lửa.</p>
+      <button id="clday" class="chinh">Dạy Tí nhận ra lửa</button>
+      <label>Số điện thoại người nhà<input type="tel" id="clsdt" maxlength="16" autocomplete="off" placeholder="Hiện nút gọi khi báo động"></label>
+      <button id="clthu">Thử chuông báo động</button>
+      <p>Đây là phần minh họa, không thay được đầu báo cháy, đầu báo khói và người trông bếp.</p>
+    </section>
     <section data-t="Biểu cảm" hidden>
       <p>Chạm một hình để Tí làm mặt đó.</p>
       <button id="bcdien">Diễn hết các biểu cảm</button>
@@ -279,19 +321,21 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
     <p id="ttkhoa">Chưa có? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ở Google AI Studio</a></p>
   </div>
   <button id="batdau" class="chinh">Đánh thức robot</button>
-  <p id="phienban">Bản 25 · <a href="moi.html">Lấy bản mới nhất</a></p>
+  <p id="phienban">Bản 26 · <a href="moi.html">Lấy bản mới nhất</a></p>
 </div>
 <button id="banmoi" hidden>Có bản mới, bấm để cập nhật</button>
 <script src="lib/face-api.js"></script>
-<script src="tructiep.js?v=25"></script>
-<script src="app.js?v=25"></script>
-<script src="matti.js?v=25"></script>
-<script src="canh.js?v=25"></script>
-<script src="tienganh.js?v=25"></script>
-<script src="bien_hinh.js?v=25"></script>
-<script src="dongho.js?v=25"></script>
-<script src="hocbai.js?v=25"></script>
-<script src="thuao.js?v=25"></script>
-<script src="beca.js?v=25"></script>
+<script src="tructiep.js?v=26"></script>
+<script src="app.js?v=26"></script>
+<script src="matti.js?v=26"></script>
+<script src="canh.js?v=26"></script>
+<script src="tienganh.js?v=26"></script>
+<script src="lualoi.js?v=26"></script>
+<script src="canhlua.js?v=26"></script>
+<script src="bien_hinh.js?v=26"></script>
+<script src="dongho.js?v=26"></script>
+<script src="hocbai.js?v=26"></script>
+<script src="thuao.js?v=26"></script>
+<script src="beca.js?v=26"></script>
 </body>
 </html>

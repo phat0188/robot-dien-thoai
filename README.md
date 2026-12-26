@@ -41,3 +41,7 @@ Hướng dẫn chi tiết nằm trong [HUONG_DAN.txt](HUONG_DAN.txt).
 `x,<bánh trái>,<bánh phải>,<servo xoay>,<servo gật>`
 
 Bánh xe từ -99 đến 99, servo xoay từ 20 đến 160, servo gật từ 80 đến 115. Mạch phải tự dừng bánh nếu quá 0,8 giây không nhận được lệnh.
+
+## Canh lửa
+
+`lualoi.js` tìm vùng có màu lửa, đo 20 đặc trưng trong khoảng 1,6 giây rồi chấm điểm bằng hồi quy logistic. Phần học sẵn dùng [FURG Fire Dataset](https://github.com/steffensbola/furg-fire-dataset) (Hüttner, Steffens và cộng sự) và [Intel sample-videos](https://github.com/intel-iot-devkit/sample-videos). Chỉ là phần minh họa, không thay đầu báo cháy.
