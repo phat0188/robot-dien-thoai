@@ -72,5 +72,5 @@ const teNga = (() => {
   }
   addEventListener('DOMContentLoaded', gan); if (document.readyState !== 'loading') gan();
   const keuCuu = c => ['cứu tôi', 'cứu với', 'cứu bà', 'cứu ông', 'cứu con', 'cứu mẹ', 'cứu ba'].some(x => coTu(c, x));
-  return { lenh, nghe: nghe2, keuCuu, moXem, get hoi() { return !!hoi; }, thu: { S, get p() { return p; }, get nam() { return nam; }, get dong() { return dong2; }, get toc() { return tocDo; }, get mang() { return !!mang; } } };
+  return { lenh, nghe: nghe2, keuCuu, moXem, get hoi() { return !!hoi; }, get bat() { return S.bat; }, thu: { S, get p() { return p; }, get nam() { return nam; }, get dong() { return dong2; }, get toc() { return tocDo; }, get mang() { return !!mang; } } };
 })();

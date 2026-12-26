@@ -26,7 +26,7 @@ KHI KHÔNG CÓ MẠNG
 Nghe giọng nói và trò chuyện AI thường cần mạng.
 
 SỬA FILE VỀ SAU
-Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v27" thành "robot-v28" (và mọi số 27 đó trong index.html: "Bản 27", "?v=27") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
+Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v28" thành "robot-v29" (và mọi số 28 đó trong index.html: "Bản 28", "?v=28") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
 
 BIỂU CẢM
 Tí có 18 nét mặt. Cài đặt > Biểu cảm: chạm một hình để xem, hoặc bấm "Diễn hết các biểu cảm". Nói: "làm mặt giận", "cười lên", "nháy mắt". Vuốt lên mặt thì Tí ngượng rồi thích, giữ ngón tay thì cười vì nhột, lắc máy thì chóng mặt. Chạm nhanh một cái vẫn là nói chuyện.
@@ -36,6 +36,13 @@ Khi đang trò chuyện, thanh nút tự ẩn. Chạm mặt một cái để hi�
 LUYỆN NÓI TIẾNG ANH
 Bấm "Tiếng Anh" hoặc nói "luyện nói tiếng Anh". Chọn trình độ, tình huống rồi bấm "Bắt đầu nói". Tí nói trước, sửa mỗi lần một lỗi và hiện câu đúng kèm nghĩa ở mép dưới. Bí thì nói tiếng Việt, hoặc chạm mặt rồi bấm "Gợi ý", "Nói chậm lại". Bấm "Kết thúc" để xem số phút và các câu cần nhớ, chạm vào câu để nghe lại.
 Cần mạng và khóa Gemini. Google chỉ cho người từ 18 tuổi dùng khóa này, nên người lớn cần đứng ra dùng.
+
+XEM CAMERA CỦA TÍ TỪ XA
+Trên máy của Tí: Cài đặt > Xem từ xa > bật "Cho người nhà xem camera từ xa". Dùng điện thoại khác quét mã QR, nhập tên và mã PIN. Quét một lần, lần sau chỉ cần nhập PIN.
+Trang của Tí phải đang mở, màn hình sáng, có mạng. Mỗi lần xem tối đa 15 phút, nhiều nhất 2 người.
+Nói "nhắm mắt lại" hoặc bấm "Nhắm mắt" là ngắt ngay trong 30 phút. Nhập sai PIN 5 lần thì Tí khóa 10 phút.
+Dùng 4G không nối được: tạo tài khoản miễn phí ở metered.ca/tools/openrelay, chép đoạn "ICE Servers" dán vào ô "Máy chủ trung chuyển".
+Khi sửa kenhxa.js nhớ đổi số ?v= trong cả xem.html.
 
 TRÔNG NGƯỜI TÉ NGÃ
 Cài đặt > Té ngã > "Xem Tí nhìn dáng người" để thử Tí có thấy người nằm không. Bật "Trông người té ngã", hoặc nói "trông ông bà giúp mình".

@@ -49,3 +49,7 @@ Bánh xe từ -99 đến 99, servo xoay từ 20 đến 160, servo gật từ 80 
 ## Trông người té ngã
 
 `dangloi.js` dùng MoveNet Lightning (Google, Apache 2.0; bản chuyển đổi trong [@vladmandic/human-models](https://github.com/vladmandic/human-models), MIT) để tìm 17 điểm trên cơ thể, rồi hồi quy logistic trên 9 con số tả tư thế. Phần phân biệt nằm được học và thử trên video té ngã mô phỏng. `tenga.js` hỏi thăm trước khi báo động. Chỉ là phần minh họa, không thay người chăm sóc.
+
+## Xem từ xa
+
+`xem.html` nhận hình từ robot bằng WebRTC. Hai máy tìm nhau qua máy chủ MQTT công cộng (EMQX, HiveMQ), tin nhắn mã hóa AES-GCM bằng khóa tạo từ mã ghép đôi và mã PIN. Robot luôn báo khi có người xem. Mã QR: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), MIT.

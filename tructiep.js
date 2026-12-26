@@ -15,6 +15,7 @@ const LENH_AI = [{ functionDeclarations: [
     parameters: { type: 'OBJECT', properties: { viec: { type: 'STRING', enum: ['sinh_nhat', 'thoi_nen', 'phun_nuoc', 'lam_viec', 'dong'], description: 'sinh_nhat: bánh kem, nến, cờ; thoi_nen: tắt nến; phun_nuoc: hai pháo nước đồ chơi; lam_viec: bàn làm việc; dong: cất đồ' }, ten: { type: 'STRING', description: 'tên người có sinh nhật' } }, required: ['viec'] } },
   { name: 'luyen_tieng_anh', description: 'Bắt đầu chế độ luyện giao tiếp tiếng Anh hằng ngày. Chỉ gọi khi người dùng muốn luyện nói, không gọi khi chỉ hỏi nghĩa một từ.',
     parameters: { type: 'OBJECT', properties: { chu_de: { type: 'STRING', enum: ['chao', 'nha', 'truong', 'an', 'mua', 'duong', 'ngay', 'thich', 'troi', 'kham', 'dt', 'tudo'], description: 'chao: làm quen; nha: gia đình; truong: trường học; an: gọi món; mua: mua sắm; duong: hỏi đường; ngay: một ngày của tôi; thich: sở thích; troi: thời tiết; kham: đi khám bệnh; dt: gọi điện thoại; tudo: nói tự do' }, muc: { type: 'STRING', enum: ['de', 'vua', 'kho'] } } } },
+  { name: 'mat_tu_xa', description: 'Người nhà xem camera robot từ xa. nham: ngắt ngay và không cho xem 30 phút, gọi khi có người bảo nhắm mắt lại hoặc không muốn bị nhìn; mo: cho xem lại; xem: hỏi có ai đang xem không.', parameters: { type: 'OBJECT', properties: { viec: { type: 'STRING', enum: ['nham', 'mo', 'xem'] } }, required: ['viec'] } },
   { name: 'te_nga', description: 'Trông người té ngã bằng camera. Khi robot đang hỏi thăm người nằm trên sàn: họ nói ổn thì gọi khong_sao, họ kêu đau hoặc cần giúp thì gọi can_giup ngay, họ chỉ nằm nghỉ thì gọi nghi.', parameters: { type: 'OBJECT', properties: { viec: { type: 'STRING', enum: ['bat', 'tat', 'xem', 'khong_sao', 'can_giup', 'nghi'] } }, required: ['viec'] } },
   { name: 'canh_lua', description: 'Canh lửa bằng camera của robot: bật, tắt, mở màn hình dạy nhận lửa, hoặc hỏi hiện có thấy lửa không.', parameters: { type: 'OBJECT', properties: { viec: { type: 'STRING', enum: ['bat', 'tat', 'day', 'xem'] } }, required: ['viec'] } },
   { name: 'thoi_tiet', description: 'Xem giờ, ngày dương, ngày âm và thời tiết thật (hiện tại, vài giờ tới, 5 ngày). Luôn gọi công cụ này khi được hỏi về thời tiết, mưa nắng, nhiệt độ hoặc ngày âm lịch, và chỉ trả lời theo kết quả.',
@@ -122,6 +123,7 @@ async function lamLenh(ds) {
     else if (f.name === 'be_ca') kq = beCa.lenh(f.args?.viec, f.args?.ten, f.args?.ten_moi);
     else if (f.name === 'dien_canh') kq = canhDien.lenh(f.args?.viec, f.args?.ten);
     else if (['luyen_tieng_anh', 'the_cau', 'ket_thuc_luyen'].includes(f.name)) kq = tiengAnh.lenh(f.name, f.args || {});
+    else if (f.name === 'mat_tu_xa') kq = matXa.lenh(f.args?.viec);
     else if (f.name === 'te_nga') kq = teNga.lenh(f.args?.viec);
     else if (f.name === 'canh_lua') kq = canhLua.lenh(f.args?.viec);
     else if (f.name === 'doi_cam_xuc') matTi.dat(f.args?.cam_xuc in matTi.thu.B ? f.args.cam_xuc : 'vui', 5000);
