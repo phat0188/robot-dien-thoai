@@ -67,7 +67,7 @@ input[type=tel]{width:100%;min-height:46px;padding:8px 12px;border-radius:10px;b
 
 /* Xem từ xa */
 #mxbao{position:fixed;z-index:14;right:calc(12px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;background:#a81200;color:#fff;border-radius:14px;padding:6px 8px 6px 14px;max-width:80vw;font-weight:600}#mxbao i{flex:none;width:12px;height:12px;border-radius:50%;background:#fff;animation:mxnhay 1.6s infinite}@keyframes mxnhay{50%{opacity:.25}}#mxbao button{min-height:44px;padding:6px 12px;background:#fff;color:#7d0a00;border:0;font-weight:700}
-#mxco{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}#mxqr{width:min(46vw,190px);border-radius:10px}.mxchu{display:grid;gap:8px}#mxpin{font-size:30px;letter-spacing:.06em;color:var(--mat);font-variant-numeric:tabular-nums;user-select:text}
+#mxkq{white-space:pre-line;color:#ffe58a}#mxkq:empty{display:none}#mxco{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}#mxqr{width:min(46vw,190px);border-radius:10px}.mxchu{display:grid;gap:8px}#mxpin{font-size:30px;letter-spacing:.06em;color:var(--mat);font-variant-numeric:tabular-nums;user-select:text}
 
 /* Bảng cài đặt */
 #bang{position:fixed;inset:0 0 0 auto;width:min(480px,100%);background:var(--bang);border-left:1px solid var(--vien);display:flex;flex-direction:column;z-index:5}
@@ -322,7 +322,8 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
         <canvas id="mxqr" role="img" aria-label="Mã QR ghép đôi"></canvas>
         <div class="mxchu"><p>1. Dùng điện thoại của người nhà quét mã này.</p><p>2. Nhập mã PIN:</p><b id="mxpin"></b></div>
       </div>
-      <div class="hang"><button id="mxchep">Gửi liên kết</button><button id="mxdoipin">Đổi mã PIN</button><button id="mxdoima">Đổi mã QR</button></div>
+      <div class="hang" id="mxnut"><button id="mxkt">Kiểm tra mạng</button><button id="mxchep">Gửi liên kết</button><button id="mxdoipin">Đổi mã PIN</button><button id="mxdoima">Đổi mã QR</button></div>
+      <p id="mxkq" aria-live="polite"></p>
       <p>Đừng gửi liên kết và mã PIN chung một tin nhắn. Khi có người xem, màn hình hiện nhãn đỏ và Tí nói cho cả nhà biết. Nói "Tí ơi, nhắm mắt lại" là ngắt ngay.</p>
       <label>Máy chủ trung chuyển, khi 4G không nối được<input type="text" id="mxturn" autocomplete="off" placeholder="Dán đoạn ICE Servers"></label>
       <p id="mxtt2"></p>
@@ -358,26 +359,26 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
     <p id="ttkhoa">Chưa có? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ở Google AI Studio</a></p>
   </div>
   <button id="batdau" class="chinh">Đánh thức robot</button>
-  <p id="phienban">Bản 28 · <a href="moi.html">Lấy bản mới nhất</a></p>
+  <p id="phienban">Bản 29 · <a href="moi.html">Lấy bản mới nhất</a></p>
 </div>
 <button id="banmoi" hidden>Có bản mới, bấm để cập nhật</button>
 <script src="lib/face-api.js"></script>
-<script src="tructiep.js?v=28"></script>
-<script src="app.js?v=28"></script>
-<script src="matti.js?v=28"></script>
-<script src="canh.js?v=28"></script>
-<script src="tienganh.js?v=28"></script>
-<script src="lualoi.js?v=28"></script>
-<script src="canhlua.js?v=28"></script>
-<script src="dangloi.js?v=28"></script>
-<script src="tenga.js?v=28"></script>
+<script src="tructiep.js?v=29"></script>
+<script src="app.js?v=29"></script>
+<script src="matti.js?v=29"></script>
+<script src="canh.js?v=29"></script>
+<script src="tienganh.js?v=29"></script>
+<script src="lualoi.js?v=29"></script>
+<script src="canhlua.js?v=29"></script>
+<script src="dangloi.js?v=29"></script>
+<script src="tenga.js?v=29"></script>
 <script src="lib/qrcode.js"></script>
-<script src="kenhxa.js?v=28"></script>
-<script src="mattuxa.js?v=28"></script>
-<script src="bien_hinh.js?v=28"></script>
-<script src="dongho.js?v=28"></script>
-<script src="hocbai.js?v=28"></script>
-<script src="thuao.js?v=28"></script>
-<script src="beca.js?v=28"></script>
+<script src="kenhxa.js?v=29"></script>
+<script src="mattuxa.js?v=29"></script>
+<script src="bien_hinh.js?v=29"></script>
+<script src="dongho.js?v=29"></script>
+<script src="hocbai.js?v=29"></script>
+<script src="thuao.js?v=29"></script>
+<script src="beca.js?v=29"></script>
 </body>
 </html>

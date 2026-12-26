@@ -5,7 +5,7 @@
 :root{--mat:#4fe3c1}*{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;min-height:100vh;min-height:100dvh;background:#07100f;color:#eef4f3;font:17px/1.45 system-ui,Roboto,sans-serif}
 button,input{font:inherit;color:inherit}button{min-height:50px;padding:10px 20px;border-radius:12px;border:1px solid #35504b;background:#132321;cursor:pointer}button.chinh{background:var(--mat);color:#04201a;border-color:transparent;font-weight:700}:focus-visible{outline:3px solid #fff;outline-offset:2px}button:disabled{opacity:.5}
-#vao{min-height:100vh;min-height:100dvh;display:grid;place-content:center;padding:20px;width:min(440px,100%);margin:0 auto;gap:14px}h1{font-size:30px;line-height:1.15;margin:0}p{margin:0;color:#b9cbc7}label{display:grid;gap:6px}input{width:100%;min-height:52px;padding:8px 14px;border-radius:12px;border:1px solid #35504b;background:#030807}#pin{font-size:28px;letter-spacing:.3em;font-variant-numeric:tabular-nums}#loi{color:#ffd65c;min-height:1.4em}
+#vao{min-height:100vh;min-height:100dvh;display:grid;place-content:center;padding:20px;width:min(440px,100%);margin:0 auto;gap:14px}h1{font-size:30px;line-height:1.15;margin:0}p{margin:0;color:#b9cbc7}label{display:grid;gap:6px}input{width:100%;min-height:52px;padding:8px 14px;border-radius:12px;border:1px solid #35504b;background:#030807}#pin{font-size:28px;letter-spacing:.3em;font-variant-numeric:tabular-nums}#loi{color:#ffd65c;min-height:1.4em}#kq{white-space:pre-line;color:#ffe58a}
 #hinh{position:fixed;inset:0;background:#000}#v{width:100%;height:100%;object-fit:contain;display:block}
 #tren{position:absolute;left:0;right:0;top:0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 8px calc(14px + env(safe-area-inset-left));background:rgba(0,0,0,.62);font-size:15px}#tren b{color:var(--mat)}
 #duoi{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;padding:0 12px}#duoi button{padding:8px 14px;font-size:16px;white-space:nowrap;background:rgba(10,24,22,.86)}#duoi #ngat{background:#ff6b57;color:#2a0500;border-color:transparent;font-weight:700}
@@ -15,9 +15,13 @@ button,input{font:inherit;color:inherit}button{min-height:50px;padding:10px 20px
   <h1>Mắt của Tí</h1><p id="moi">Xem camera của Tí từ xa. Người trong nhà sẽ được Tí báo là bạn đang xem.</p>
   <form id="f"><div style="display:grid;gap:14px"><label>Tên bạn<input id="ten" maxlength="20" autocomplete="name" placeholder="Ví dụ: Phát"></label><label>Mã PIN 6 số<input id="pin" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="000000"></label><button class="chinh" id="xem">Xem camera</button></div></form>
   <p id="loi" role="status"></p>
+  <button id="cach" class="chinh" hidden>Thử cách nối khác</button>
+  <p id="cachtt" hidden>Máy sẽ xin quyền micro. Chrome chỉ cho hai máy thấy địa chỉ của nhau khi có quyền này. Tí không nhận tiếng của bạn.</p>
+  <button id="kt">Kiểm tra mạng</button>
+  <p id="kq" role="status"></p>
 </main>
 <div id="hinh" hidden><video id="v" playsinline autoplay muted></video><div id="cho">Đang nhận hình…</div><div id="bao" hidden role="alert"></div><div id="tren"><b id="rb">Tí</b><span id="tt"></span><span id="mang"></span></div><div id="duoi"><button id="day">Toàn màn hình</button><button id="chup">Chụp hình</button><button id="ngat">Ngừng xem</button></div></div>
-<script src="kenhxa.js?v=28"></script>
+<script src="kenhxa.js?v=29"></script>
 <script>
 'use strict';
 const $ = i => document.getElementById(i), DE = 'robot.xemtuxa'; let L = {}; try { L = JSON.parse(localStorage[DE] || '{}'); } catch {}
@@ -28,20 +32,23 @@ $('ten').value = L.ten || ''; if (!L.ma) { $('f').hidden = true; $('moi').textCo
 let kenh = null, pc = null, khoa = null, phong = '', id = '', hen = [], dangXem = false, nhip = 0, thuc = null, byte0 = 0, am = null;
 const LY = { nham: 'Người trong nhà đang để Tí nhắm mắt. Hãy gọi điện hỏi thăm, hoặc thử lại sau.', ngu: 'Tí chưa thức. Cần có người mở trang của Tí và bấm "Đánh thức robot".', dong: 'Đang có đủ 2 người xem rồi.', hetgio: 'Đã xem 15 phút. Bấm "Xem camera" nếu muốn xem tiếp.', tat: 'Tí vừa tắt chức năng xem từ xa.' };
 function ngat(loi = '') { dangXem = false; hen.forEach(clearTimeout); hen = []; clearInterval(nhip); try { dc?.readyState === 'open' && dc.send('bye'); } catch {} const p = pc; setTimeout(() => p?.close(), 200); pc = null; dc = null; const k = kenh; kenh = null; setTimeout(() => k?.dong(), 300); thuc?.release?.().catch(() => {}); thuc = null; $('v').srcObject = null; $('hinh').hidden = true; $('vao').hidden = false; $('loi').textContent = loi; $('xem').disabled = false; $('xem').textContent = 'Xem camera'; if (document.fullscreenElement) document.exitFullscreen(); }
-let dc = null;
+let dc = null, pinNho = '', daThuMic = false;
+const hongIce = chu => { ngat(chu); if (!daThuMic) $('cach').hidden = $('cachtt').hidden = false; };
+$('cach').onclick = async () => { daThuMic = true; $('cach').hidden = $('cachtt').hidden = true; try { const s = await navigator.mediaDevices.getUserMedia({ audio: true }); setTimeout(() => s.getTracks().forEach(t => t.stop()), 25000); } catch { return $('loi').textContent = 'Chưa được cấp quyền micro nên chưa thử được cách này.'; } $('pin').value = pinNho; $('f').requestSubmit(); };
+$('kt').onclick = async () => { $('kq').textContent = 'Đang kiểm tra…'; $('kq').textContent = (await kenhXa.kiemTra()).dong.join('\n'); };
 const gui = async o => kenh?.gui(phong + '/r', { i: id, d: await kenhXa.khoaLai(khoa, { i: id, ...o }) });
 $('f').onsubmit = async e => {
-  e.preventDefault(); const pin = $('pin').value.replace(/\D/g, ''); L.ten = $('ten').value.trim(); luu(); if (pin.length !== 6) return $('loi').textContent = 'Mã PIN có 6 số, xem trên màn hình của Tí.'; if (!navigator.onLine) return $('loi').textContent = 'Máy đang mất mạng.';
+  e.preventDefault(); const pin = $('pin').value.replace(/\D/g, ''); L.ten = $('ten').value.trim(); luu(); if (pin.length !== 6) return $('loi').textContent = 'Mã PIN có 6 số, xem trên màn hình của Tí.'; pinNho = pin; $('cach').hidden = $('cachtt').hidden = true; if (!navigator.onLine) return $('loi').textContent = 'Máy đang mất mạng.';
   try { am ??= new AudioContext(); am.resume(); } catch {} $('xem').disabled = true; $('xem').textContent = 'Đang tìm Tí…'; $('loi').textContent = ''; id = kenhXa.ngau(9); khoa = await kenhXa.taoKhoa(L.ma, pin); phong = await kenhXa.taoPhong(L.ma); let gap = false, daChao = false;
   kenh = kenhXa.moKenh(phong + '/' + id, async o => {
     if (o.x === 'sai') return ngat(`Mã PIN chưa đúng.${o.c > 0 ? ` Còn ${o.c} lần thử.` : ''}`); if (o.x === 'khoa') return ngat(`Tí đang khóa vì nhập sai nhiều lần. Thử lại sau ${+o.p || 10} phút.`); let m; try { m = await kenhXa.moKhoa(khoa, o.d); } catch { return; } gap = true;
     if (m.v === 'tuchoi') return ngat(LY[m.ly] || 'Tí chưa cho xem lúc này.'); if (m.v !== 'moi' || pc) return; $('xem').textContent = 'Đã gặp Tí, đang lấy hình…'; $('rb').textContent = m.robot || 'Tí';
     pc = new RTCPeerConnection({ iceServers: m.ice }); pc.ontrack = t => { $('v').srcObject = t.streams[0]; }; pc.ondatachannel = t => { dc = t.channel; dc.onmessage = q => tin(JSON.parse(q.data)); };
-    pc.onconnectionstatechange = () => { const c = pc?.connectionState; if (c === 'connected' && !dangXem) batDau(); else if (c === 'failed') ngat(dangXem ? 'Mất kết nối với Tí. Bấm "Xem camera" để nối lại.' : 'Gặp được Tí nhưng hai mạng không nối thẳng được. Thử đổi giữa Wi-Fi và 4G, hoặc thêm máy chủ trung chuyển trong Cài đặt của Tí.'); };
+    pc.onconnectionstatechange = () => { const c = pc?.connectionState; if (c === 'connected' && !dangXem) batDau(); else if (c === 'failed') { if (dangXem) ngat('Mất kết nối với Tí. Bấm "Xem camera" để nối lại.'); else hongIce('Đã gặp Tí nhưng hai mạng không nối thẳng được. Cho hai máy dùng chung Wi-Fi, hoặc thêm máy chủ trung chuyển trong Cài đặt của Tí.'); }; };
     await pc.setRemoteDescription({ type: 'offer', sdp: m.sdp }); await pc.setLocalDescription(await pc.createAnswer()); await kenhXa.xongIce(pc); if (pc) gui({ v: 'dap', sdp: pc.localDescription.sdp });
   }, n => { if (n && !gap && !daChao) { daChao = true; gui({ v: 'chao', ten: L.ten }); } });
   nhip = setInterval(() => !gap && kenh?.song && gui({ v: 'chao', ten: L.ten }), 4000);
-  hen.push(setTimeout(() => { if (!gap) ngat(kenh?.song ? 'Không thấy Tí trả lời. Kiểm tra trang của Tí có đang mở, có Wi-Fi và đã bật "Xem từ xa" chưa.' : 'Không nối được máy chủ. Kiểm tra mạng rồi thử lại.'); }, 22000), setTimeout(() => { if (!dangXem && gap) ngat('Hai mạng chưa nối được với nhau. Thử đổi giữa Wi-Fi và 4G.'); }, 45000));
+  hen.push(setTimeout(() => { if (!gap) ngat(kenh?.song ? 'Không thấy Tí trả lời. Trên máy của Tí: trang phải đang mở, ô "Cho người nhà xem camera từ xa" đang bật. Nếu Tí vừa đổi mã QR thì quét lại.' : 'Không nối được máy chủ. Kiểm tra mạng rồi thử lại.'); }, 22000), setTimeout(() => { if (!dangXem && gap) hongIce('Đã gặp Tí nhưng chưa nhận được hình. Cho hai máy dùng chung Wi-Fi rồi thử lại.'); }, 45000));
 };
 function batDau() { dangXem = true; hen.forEach(clearTimeout); clearInterval(nhip); $('pin').value = ''; $('vao').hidden = true; $('hinh').hidden = false; $('cho').hidden = false; navigator.wakeLock?.request('screen').then(w => thuc = w).catch(() => {}); nhip = setInterval(doMang, 2000); }
 $('v').onplaying = () => $('cho').hidden = true;

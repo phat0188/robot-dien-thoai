@@ -32,5 +32,12 @@ const kenhXa = (() => {
     return { gui(phong, o) { const t = goi(0x30, [...chuoi(phong), ...ma.encode(JSON.stringify({ n: ngau(9), ...o }))]); for (const i of song) if (ws[i].readyState === 1) ws[i].send(t); }, get song() { return song.size; }, dong() { dong = true; ws.forEach(w => w?.close()); } };
   }
   const xongIce = (pc, ms = 3500) => pc.iceGatheringState === 'complete' ? Promise.resolve() : new Promise(r => { const t = setTimeout(r, ms); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); r(); } }); });
-  return { ngau, taoKhoa, taoPhong, khoaLai, moKhoa, moKenh, xongIce, STUN, thuMayChu(ds) { MAY_CHU = ds; } };
+  // Thử từng chặng để biết kẹt ở đâu: hai máy chủ nhắn tin, rồi đường đi của hình
+  async function kiemTra(ice = STUN) {
+    const ten = u => u.includes('emqx') ? 'EMQX' : u.includes('hivemq') ? 'HiveMQ' : u, thuMay = u => new Promise(r => { const t0 = performance.now(), w = new WebSocket(u, ['mqtt']), het = v => { clearTimeout(t); r(v); try { w.close(); } catch {} }, t = setTimeout(() => het(0), 8000); w.binaryType = 'arraybuffer'; w.onopen = () => w.send(goi(0x10, [...chuoi('MQTT'), 4, 2, 0, 50, ...chuoi('ti' + ngau(9))])); w.onmessage = e => het(new Uint8Array(e.data)[3] === 0 ? Math.round(performance.now() - t0) : 0); w.onerror = () => het(0); });
+    const kq = await Promise.all(MAY_CHU.map(thuMay)), dong = MAY_CHU.map((u, i) => `Máy chủ ${ten(u)}: ${kq[i] ? `tốt (${kq[i]} ms)` : 'không nối được'}`); let hinh = 'bị chặn, mạng này không cho gửi hình';
+    try { const pc = new RTCPeerConnection({ iceServers: ice }), ds = []; pc.onicecandidate = e => e.candidate && ds.push(e.candidate); pc.createDataChannel('x'); await pc.setLocalDescription(await pc.createOffer()); await xongIce(pc, 6000); pc.close(); const s = ds.filter(c => c.type === 'srflx'), v6 = s.some(c => c.address?.includes(':')), v4 = s.filter(c => c.address && !c.address.includes(':')), cong = {}; for (const c of v4) (cong[c.relatedPort] ??= new Set()).add(c.port); const kho = Object.values(cong).some(x => x.size > 1); if (ds.some(c => c.type === 'relay')) hinh = 'tốt, có máy chủ trung chuyển'; else if (v6) hinh = 'tốt'; else if (v4.length) hinh = kho ? 'khó nối thẳng, có thể cần máy chủ trung chuyển' : 'khá tốt'; } catch {}
+    return { dong: [...dong, `Đường gửi hình: ${hinh}`], tot: kq.some(Boolean) };
+  }
+  return { kiemTra, ngau, taoKhoa, taoPhong, khoaLai, moKhoa, moKenh, xongIce, STUN, thuMayChu(ds) { MAY_CHU = ds; } };
 })();
