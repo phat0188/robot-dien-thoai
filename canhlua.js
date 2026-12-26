@@ -33,8 +33,10 @@ const canhLua = (() => {
     if (dangBao) { if (k === LUA && kieu !== LUA) tatBao(0); else return; } kieu = k; $('clten').textContent = k.ten; $('clphu').textContent = k.phu; $('cl114').textContent = 'Gọi ' + k.so; $('cl114').href = 'tel:' + k.so; $('clnham').textContent = k.nham; $('clbao').setAttribute('aria-label', k.ten); dangBao = performance.now(); baoDong.f = gan2.slice(-24); dungHan(); if (live.bat) tatLive(k.ten); canhDien.dong(); $('bang').hidden = true; navigator.vibrate?.([400, 150, 400, 150, 400]);
     try { const c = $('clanh'); c.width = cam.videoWidth || 320; c.height = cam.videoHeight || 240; if (mayAnh) c.getContext('2d').drawImage(cam, 0, 0); } catch {}
     $('clgio').textContent = (thuThoi ? 'Báo động thử lúc ' : k.gio) + new Date().toLocaleTimeString('vi-VN'); $('clnha').hidden = !S.sdt; $('clnha').href = 'tel:' + S.sdt; $('clnham').hidden = thuThoi; $('clbao').hidden = false; $('cltat').focus();
-    const vong = () => { coi(); setTimeout(() => dangBao && noiGap(), 2100); }; vong(); nhip = setInterval(() => performance.now() - dangBao > 300000 ? clearInterval(nhip) : vong(), 7000);
+    keu();
   }
+  function keu() { if (!dangBao) return; const vong = () => { coi(); setTimeout(() => dangBao && !matXa.goi && noiGap(), 2100); }; clearInterval(nhip); vong(); nhip = setInterval(() => performance.now() - dangBao > 300000 ? clearInterval(nhip) : vong(), 7000); }
+  function imChuong() { clearInterval(nhip); window.speechSynthesis?.cancel(); }      // tắt tiếng để nói chuyện, màn hình đỏ vẫn còn
   function tatBao(cho = 60000) { if (!dangBao) return; dangBao = 0; clearInterval(nhip); window.speechSynthesis?.cancel(); $('clbao').hidden = true; nghiDen = Math.max(nghiDen, performance.now() + (kieu === LUA ? cho : 0)); kieu.khiTat?.(); diem.clear(); may.xoa(); gan2 = []; }
   function baoNham() { if (kieu.khiNham) { const x = kieu.khiNham; tatBao(0); return x(); } const f = baoDong.f || []; tatBao(15000); if (f.length) { themBuoi(false, f); noi('Mình nhớ rồi, lần sau mình không nhầm cái đó nữa.'); } }
 
@@ -64,5 +66,5 @@ const canhLua = (() => {
     $('cltat').onclick = () => tatBao(); $('clnham').onclick = baoNham; $('clthu').onclick = () => { dong(); baoDong(true); }; ve(); setInterval(nhinLua, 110);
   }
   addEventListener('DOMContentLoaded', gan); if (document.readyState !== 'loading') gan();
-  return { mo, dong, lenh, nghe: nghe2, tatBao, baoDong, get sdt() { return S.sdt; }, datSdt(v) { $('clsdt').value = v; $('clsdt').onchange({ target: { value: v } }); }, get dangBao() { return !!dangBao; }, get bat() { return S.bat; }, thu: { S, thiThu, get cao() { return cao; }, get thay() { return thay; }, get w() { return w; } } };
+  return { mo, dong, lenh, nghe: nghe2, tatBao, imChuong, keuLai: keu, baoDong, get sdt() { return S.sdt; }, datSdt(v) { $('clsdt').value = v; $('clsdt').onchange({ target: { value: v } }); }, get dangBao() { return !!dangBao; }, get bat() { return S.bat; }, thu: { S, thiThu, get cao() { return cao; }, get thay() { return thay; }, get w() { return w; } } };
 })();

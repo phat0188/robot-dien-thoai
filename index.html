@@ -70,6 +70,8 @@ input[type=tel]{width:100%;min-height:46px;padding:8px 12px;border-radius:10px;b
 #mxkq{white-space:pre-line;color:#ffe58a}#mxkq:empty{display:none}#mxco{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}#mxqr{width:min(46vw,190px);border-radius:10px}.mxchu{display:grid;gap:8px}#mxpin{font-size:30px;letter-spacing:.06em;color:var(--mat);font-variant-numeric:tabular-nums;user-select:text}
 
 /* Bảng cài đặt */
+#mxchuong{position:fixed;inset:0;z-index:16;background:#062a22;color:#fff;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px}#mxchuong h2{font-size:clamp(30px,9vmin,60px);line-height:1.15;margin:0}#mxchuong p{margin:0;font-size:20px;color:#cfe6df}#mxchuong div{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}#mxchuong button{min-height:72px;min-width:150px;font-size:26px;font-weight:700;border-radius:18px;border:0;background:#fff;color:#7d0a00}#mxchuong #mxnghe{background:#3ddc84;color:#00260f}
+#mxgoi{position:fixed;z-index:21;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top));width:max-content;max-width:94vw;display:flex;align-items:center;gap:12px;background:#0a5c3c;color:#fff;border:2px solid #fff;border-radius:16px;padding:6px 8px 6px 16px;font-size:18px;font-weight:700}#mxgoi i{width:12px;height:12px;flex:none;border-radius:50%;background:#7dffb8}body:has(#mxgoi:not([hidden])) #clbao{padding-top:calc(78px + env(safe-area-inset-top));align-items:flex-start}@media(orientation:portrait){body:has(#mxgoi:not([hidden])) #clbao{padding-top:100px;align-items:center}}#mxcup{white-space:nowrap}#mxgio{font-variant-numeric:tabular-nums}#mxcup{min-height:48px;background:#fff;color:#8a0b00;border:0;border-radius:12px;padding:8px 16px;font-weight:700}
 #bang{position:fixed;inset:0 0 0 auto;width:min(480px,100%);background:var(--bang);border-left:1px solid var(--vien);display:flex;flex-direction:column;z-index:5}
 #bang header{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--vien)}
 #tab{display:flex;overflow-x:auto;gap:4px;flex:1}
@@ -252,6 +254,8 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
 <div id="ng" hidden role="dialog" aria-label="Tí nhìn dáng người"><canvas id="ngcv"></canvas><b id="ngtt" aria-live="polite"></b><button id="ngthoat">Thoát</button></div>
 <div id="nghoi" hidden role="alertdialog" aria-labelledby="nghchu"><h2 id="nghchu"></h2><p id="nghdem"></p><div class="hang"><button id="nghon">Tôi không sao</button><button id="nghgiup">Cần giúp</button><button id="nghnghi">Tôi nằm nghỉ</button></div></div>
 
+<div id="mxchuong" hidden role="alertdialog" aria-labelledby="mxai"><h2 id="mxai"></h2><p>Bấm "Nghe" hoặc nói "nghe máy"</p><div><button id="mxnghe">Nghe</button><button id="mxtu">Từ chối</button></div></div>
+<div id="mxgoi" hidden role="status"><i></i><span id="mxvoi"></span><span id="mxgio"></span><button id="mxcup">Kết thúc</button></div><audio id="mxloa" autoplay></audio>
 <div id="mxbao" hidden role="status"><i></i><span id="mxten"></span><button id="mxnham">Nhắm mắt</button></div>
 
 <div id="gh" hidden><div id="ghm"></div></div>
@@ -317,6 +321,7 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
     <section data-t="Xem từ xa" hidden>
       <label class="ngang"><input type="checkbox" id="mxbat">Cho người nhà xem camera từ xa</label>
       <p id="mxtt" aria-live="polite"></p>
+      <label class="ngang"><input type="checkbox" id="mxtunhan">Tự nhận cuộc gọi khi đang báo động té ngã hoặc có lửa</label>
       <button id="mxmo" hidden>Mở mắt lại</button>
       <div id="mxco">
         <canvas id="mxqr" role="img" aria-label="Mã QR ghép đôi"></canvas>
@@ -359,26 +364,26 @@ video{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0
     <p id="ttkhoa">Chưa có? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy khóa ở Google AI Studio</a></p>
   </div>
   <button id="batdau" class="chinh">Đánh thức robot</button>
-  <p id="phienban">Bản 31 · <a href="moi.html">Lấy bản mới nhất</a></p>
+  <p id="phienban">Bản 32 · <a href="moi.html">Lấy bản mới nhất</a></p>
 </div>
 <button id="banmoi" hidden>Có bản mới, bấm để cập nhật</button>
 <script src="lib/face-api.js"></script>
-<script src="tructiep.js?v=31"></script>
-<script src="app.js?v=31"></script>
-<script src="matti.js?v=31"></script>
-<script src="canh.js?v=31"></script>
-<script src="tienganh.js?v=31"></script>
-<script src="lualoi.js?v=31"></script>
-<script src="canhlua.js?v=31"></script>
-<script src="dangloi.js?v=31"></script>
-<script src="tenga.js?v=31"></script>
+<script src="tructiep.js?v=32"></script>
+<script src="app.js?v=32"></script>
+<script src="matti.js?v=32"></script>
+<script src="canh.js?v=32"></script>
+<script src="tienganh.js?v=32"></script>
+<script src="lualoi.js?v=32"></script>
+<script src="canhlua.js?v=32"></script>
+<script src="dangloi.js?v=32"></script>
+<script src="tenga.js?v=32"></script>
 <script src="lib/qrcode.js"></script>
-<script src="kenhxa.js?v=31"></script>
-<script src="mattuxa.js?v=31"></script>
-<script src="bien_hinh.js?v=31"></script>
-<script src="dongho.js?v=31"></script>
-<script src="hocbai.js?v=31"></script>
-<script src="thuao.js?v=31"></script>
-<script src="beca.js?v=31"></script>
+<script src="kenhxa.js?v=32"></script>
+<script src="mattuxa.js?v=32"></script>
+<script src="bien_hinh.js?v=32"></script>
+<script src="dongho.js?v=32"></script>
+<script src="hocbai.js?v=32"></script>
+<script src="thuao.js?v=32"></script>
+<script src="beca.js?v=32"></script>
 </body>
 </html>

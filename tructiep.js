@@ -31,7 +31,7 @@ const dungLive = () => cd.nhanh && !!cd.khoa.trim();
 const dangPhat = () => live.nguon.size > 0;
 
 async function batLive() {
-  if (live.bat) return;
+  if (live.bat || matXa.goi || matXa.chuong) return;
   live.bat = true; live.lanDau = false; live.lan = 0; live.phien = null; veNutNoi(); bao('Đang nối…', 0);
   if (rec) { try { rec.abort(); } catch {} }
   try {

@@ -28,7 +28,7 @@ const teNga = (() => {
       let k; try { k = await may.xem(); } catch (e) { console.warn(e); await nghiMs(1500); continue; } const nay = performance.now(), dt = Math.min(1500, nay - (truoc || t)); truoc = nay; tocDo = tocDo * .7 + (nay - t) * .3; dang = k;
       if (k) { matLuc = nay; k.p = loiDang.namKhong(k.f); p += (k.p - p) * (1 - Math.exp(-dt / 800)); if (k.p > .5) doDong(k.b, W, H); } else if (nay - matLuc > 2500) p *= .7;
       if (p > .6) { nam ||= nay; day = 0; } else if (p < .4) { nam = 0; if (k) day ||= nay; else day = 0; }
-      if (S.bat && !mo && !hoi && !canhLua.dangBao && nam && nay > nghiDen && nay - nam > S.cho * 1000 && k && k.p > .5) hoiTham(); if (hoi && day && nay - day > 2000) xongHoi(`May quá, ${goi()} dậy được rồi!`, 15000); if (mo) ve(k, W, H);
+      if (S.bat && !mo && !hoi && !matXa.goi && !canhLua.dangBao && nam && nay > nghiDen && nay - nam > S.cho * 1000 && k && k.p > .5) hoiTham(); if (hoi && day && nay - day > 2000) xongHoi(`May quá, ${goi()} dậy được rồi!`, 15000); if (mo) ve(k, W, H);
     }
   }
 
@@ -72,5 +72,5 @@ const teNga = (() => {
   }
   addEventListener('DOMContentLoaded', gan); if (document.readyState !== 'loading') gan();
   const keuCuu = c => ['cứu tôi', 'cứu với', 'cứu bà', 'cứu ông', 'cứu con', 'cứu mẹ', 'cứu ba'].some(x => coTu(c, x));
-  return { lenh, nghe: nghe2, keuCuu, moXem, get hoi() { return !!hoi; }, get bat() { return S.bat; }, thu: { S, get p() { return p; }, get nam() { return nam; }, get dong() { return dong2; }, get toc() { return tocDo; }, get mang() { return !!mang; } } };
+  return { ngungHoi() { dongHoi(); nghiDen = performance.now() + 60000; }, lenh, nghe: nghe2, keuCuu, moXem, get hoi() { return !!hoi; }, get bat() { return S.bat; }, thu: { S, get p() { return p; }, get nam() { return nam; }, get dong() { return dong2; }, get toc() { return tocDo; }, get mang() { return !!mang; } } };
 })();

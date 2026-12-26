@@ -26,7 +26,7 @@ KHI KHÔNG CÓ MẠNG
 Nghe giọng nói và trò chuyện AI thường cần mạng.
 
 SỬA FILE VỀ SAU
-Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v31" thành "robot-v32" (và mọi số 31 đó trong index.html: "Bản 31", "?v=31") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
+Sửa index.html hoặc app.js xong, mở sw.js đổi "robot-v32" thành "robot-v33" (và mọi số 32 đó trong index.html: "Bản 32", "?v=32") để điện thoại nhận bản mới. Máy nào còn kẹt bản cũ thì mở trang moi.html.
 
 BIỂU CẢM
 Tí có 18 nét mặt. Cài đặt > Biểu cảm: chạm một hình để xem, hoặc bấm "Diễn hết các biểu cảm". Nói: "làm mặt giận", "cười lên", "nháy mắt". Vuốt lên mặt thì Tí ngượng rồi thích, giữ ngón tay thì cười vì nhột, lắc máy thì chóng mặt. Chạm nhanh một cái vẫn là nói chuyện.
@@ -40,6 +40,7 @@ Cần mạng và khóa Gemini. Google chỉ cho người từ 18 tuổi dùng kh
 XEM CAMERA CỦA TÍ TỪ XA
 Trên máy của Tí: Cài đặt > Xem từ xa > bật "Cho người nhà xem camera từ xa". Dùng điện thoại khác quét mã QR, nhập tên và mã PIN. Quét một lần, lần sau chỉ cần nhập PIN.
 Trang của Tí phải đang mở, màn hình sáng, có mạng. Mỗi lần xem tối đa 15 phút, nhiều nhất 2 người.
+Nói chuyện: trên máy xem bấm "Gọi về nhà". Tí đổ chuông, người nhà bấm "Nghe" hoặc nói "nghe máy". Giữ nút "Giữ để nói" khi nói, hoặc bấm "Rảnh tay". Khi đang báo động té ngã hay có lửa thì Tí tự nhận cuộc gọi, tắt được trong Cài đặt > Xem từ xa.
 Nói "nhắm mắt lại" hoặc bấm "Nhắm mắt" là ngắt ngay trong 30 phút. Nhập sai PIN 5 lần thì Tí khóa 10 phút.
 Dùng 4G không nối được: tạo tài khoản miễn phí ở metered.ca/tools/openrelay, chép đoạn "ICE Servers" dán vào ô "Máy chủ trung chuyển".
 Khi sửa kenhxa.js nhớ đổi số ?v= trong cả xem.html.

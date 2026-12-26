@@ -27,6 +27,7 @@ function bao(chu, ms = 4500) { $('loi').textContent = chu; clearTimeout(bao.t); 
 const NhanGiong = window.SpeechRecognition || window.webkitSpeechRecognition;
 let dangNoi = false, dangNghe = false, rec = null, chatDen = 0;
 function noi(chu) {
+  if (matXa.goi) { bao(chu); return Promise.resolve(); }     // đang có cuộc gọi thì robot không chen lời
   if (live.bat) { bao(chu); return Promise.resolve(); }      // đang trò chuyện trực tiếp thì để AI nói
   return new Promise(xong => {
     bao(chu, 0);
@@ -49,6 +50,7 @@ function noi(chu) {
   });
 }
 function nghe(tuDong = false) {
+  if (matXa.goi) { if (!tuDong) bao('Đang nói chuyện với người nhà. Bấm "Kết thúc" để ngừng.', 3000); return; }
   if (live.bat) return;
   if (!NhanGiong) { if (!tuDong) bao('Trình duyệt này không nghe được. Hãy mở bằng Chrome.'); return; }
   if (dangNghe || dangNoi) return;
@@ -73,6 +75,7 @@ const coTu = (cau, tu) => (` ${cau.toLowerCase().normalize('NFC').replace(/[^\p{
 const coLenhDung = c => ['dừng', 'dừng lại', 'đứng lại', 'stop'].some(t => coTu(c, t));
 
 async function xuLyCau(cau, tuDong) {
+  if (matXa.chuong && !teNga.hoi && !teNga.keuCuu(cau)) { bao(cau, 2500); matXa.traLoi(cau); return; }                    // đang đổ chuông thì chỉ nghe câu nhận hay từ chối
   if (teNga.hoi || teNga.keuCuu(cau)) { bao(cau, 2500); teNga.nghe(cau); return; }      // đang hỏi thăm người nằm thì không cần gọi tên robot
   if (tuDong) {
     const goi = coTu(cau, cd.tenrobot) || coTu(cau, 'robot') || coTu(cau, 'rô bốt');
@@ -372,7 +375,7 @@ async function hoiAI(cau) {
   let tl; try { tl = await goiGemini(cau); } catch (e) { tl = e.message; }
   dangHoi = false; await noi(tl); chatDen = performance.now() + 15000;
 }
-setInterval(() => { if (cd.tunghe && !canhDien.mo.startsWith('sinh') && !dungLive() && mayAnh && !document.hidden && !dangNoi && !dangNghe && !dangHoi && $('bang').hidden) nghe(true); }, 700);
+setInterval(() => { if (cd.tunghe && !matXa.goi && !matXa.chuong && !canhDien.mo.startsWith('sinh') && !dungLive() && mayAnh && !document.hidden && !dangNoi && !dangNghe && !dangHoi && $('bang').hidden) nghe(true); }, 700);
 
 // ---------- 8. Giao diện ----------
 function veNut() { $('theo').setAttribute('aria-pressed', cheDoTheo); }
