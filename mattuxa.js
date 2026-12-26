@@ -22,7 +22,7 @@ const matXa = (() => {
     if (m.i !== id) return; if (m.v === 'chao') return chao(id, m); const x = nguoiXem.get(id); if (!x) return; if (m.v === 'dap' && x.pc.signalingState === 'have-local-offer') { try { await x.pc.setRemoteDescription({ type: 'answer', sdp: m.sdp }); } catch { ngat(id); } } else if (m.v === 'bye') ngat(id);
   }
   async function chao(id, m) {
-    if (nguoiXem.has(id)) return; tinCuoi = `Lúc ${new Date().toLocaleTimeString('vi-VN')} có máy đang xin xem…`; ve(); const tu = v => gui(id, { v: 'tuchoi', ly: v }); if (performance.now() < nham) return tu('nham'); if (!mayAnh || document.hidden) return tu('ngu'); if (nguoiXem.size >= TOI_DA) return tu('dong');
+    if (nguoiXem.has(id)) return; tinCuoi = `Lúc ${new Date().toLocaleTimeString('vi-VN')} có máy đang xin xem…`; ve(); const tu = v => { tinCuoi = ''; ve(); return gui(id, { v: 'tuchoi', ly: v }); }; if (performance.now() < nham) return tu('nham'); if (!mayAnh || document.hidden) return tu('ngu'); if (nguoiXem.size >= TOI_DA) return tu('dong');
     // ---------- 3. Gửi hình ----------
     const pc = new RTCPeerConnection({ iceServers: ice() }), x = { pc, ten: String(m.ten || '').replace(/[<>]/g, '').trim().slice(0, 20) || 'Người nhà', noi: false }; nguoiXem.set(id, x); x.hen = setTimeout(() => !x.noi && ngat(id), 40000);
     try {
