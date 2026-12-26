@@ -52,4 +52,4 @@ Bánh xe từ -99 đến 99, servo xoay từ 20 đến 160, servo gật từ 80 
 
 ## Xem từ xa
 
-`xem.html` nhận hình từ robot bằng WebRTC. Hai máy tìm nhau qua máy chủ MQTT công cộng (EMQX, HiveMQ), tin nhắn mã hóa AES-GCM bằng khóa tạo từ mã ghép đôi và mã PIN. Robot luôn báo khi có người xem. Mã QR: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), MIT.
+`xem.html` nhận hình từ robot bằng WebRTC. Hai máy tìm nhau qua máy chủ MQTT công cộng (EMQX, HiveMQ, Eclipse), tin nhắn mã hóa AES-GCM bằng khóa tạo từ mã ghép đôi và mã PIN. Robot luôn báo khi có người xem. Mã QR: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), MIT.
